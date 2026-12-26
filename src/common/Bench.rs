@@ -19,17 +19,8 @@ pub fn measureBatch(iterations: i64, expected: i64, action: UnknownType) -> f64 
     let act = std::hint::black_box(action).unwrap_func1();
     let mut result = 0;
     let start = std::time::Instant::now();
-    match &act {
-        purust_core::Func1::Static(f) => {
-            for _ in 0..iterations {
-                result = std::hint::black_box(f(crate::Value::Unit).unwrap_int());
-            }
-        }
-        purust_core::Func1::Shared(f) => {
-            for _ in 0..iterations {
-                result = std::hint::black_box(f(crate::Value::Unit).unwrap_int());
-            }
-        }
+    for _ in 0..iterations {
+        result = std::hint::black_box(act(crate::Value::Unit).unwrap_int());
     }
     let elapsed = start.elapsed().as_secs_f64() * 1_000_000.0;
     assert_eq!(result, expected, "Unstable benchmark result");
