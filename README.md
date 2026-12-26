@@ -65,7 +65,7 @@ The benchmark suite runs a **wide variety** of computationally intensive tasks: 
 > - **Status:** **Stable** = optimized · **WIP** = in progress.
 > - **Charts (SVGs):** each target section's charts cover its **Stable** benchmarks (or **WIP** when a section has 0 Stable benchmarks); the `C (reference)` summary compares full-suite totals.
 > - **Runners (`bin/*/run`):** run **Stable** benchmarks by default; pass `--wip-included` to include **WIP**.
-> - **Ratios:** `/C` (idiomatic C11, `clang -O3`) · `/JS` (1st JS column) · `/PHP` (PHP reference) — **`< 1x` faster, `> 1x` slower**.
+> - **Ratios:** `/C` (idiomatic C11, `clang -O3`) · `/JS` (1st JS column) · `/PHP` (PHP reference) · `/Go` (Go reference) · `/Rust` (Rust reference): **`< 1x` faster, `> 1x` slower**.
 > - **Stats:** `μ` = mean · `Q₂` = median · `G` = geometric mean · `Q₄` = max (worst case) — matched cases only, from raw timings.
 > - **Totals:** sum of per-test medians (unmeasured `—` rows excluded).
 > - **Symbols:** `—` = N/A or unavailable (never 0) · `n=a/b` = measured / listed cases.
@@ -5292,7 +5292,7 @@ App scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/p
 
 ### Rewrite benchmark results
 
-**Rewrite benchmarks (TODO roadmap & compiler stress tests)** track real-world open-source tools rewritten in pure PureScript and measured against their original hand-written implementations. Chasing parity with battle-tested codebases (as [typurs](https://github.com/0x000000000000000000001/typurs) does against TypeScript 7, driving major improvements in `purust`) exposes structural compiler bottlenecks that micro-benchmarks miss: lexers, large ADT ASTs, arenas/ownership, bitstreams, regex engines, template compilers, and VMs. Rows marked `(TODO)` are planned targets, listed with the main compiler dimensions they stress.
+**Rewrite benchmarks (TODO roadmap & compiler stress tests)** track real-world open-source tools rewritten in pure PureScript and measured against their original hand-written implementations. Chasing parity with battle-tested codebases (as [typurs](https://github.com/0x000000000000000000001/typurs) does against TypeScript 7, driving major improvements in `purust`) exposes structural compiler bottlenecks that micro-benchmarks miss: lexers, large ADT ASTs, arenas/ownership, bitstreams, regex engines, template compilers, and VMs. Rows marked `(TODO)` are planned targets, listed with the main compiler dimensions they stress. Measured **WIP** rows below report per-iteration medians from 7-round quiet sequential runs on Apple M4 Pro (all PureScript targets built with `--release` and verified for exact output parity against their upstream references).
 
 #### From PHP
 
@@ -5328,61 +5328,124 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 
 #### From Go
 
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Go (lower is better)](docs/assets/charts/rewrites-go.svg?v=1409444b)
+
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Go (ratio vs Go, lower is better)](docs/assets/charts/rewrites-go-ratio-go.svg?v=f957170b)
+
 <details>
-<summary>Planned targets (TODO)</summary>
+<summary>Detailed results</summary>
 
 Tool | Hand-written Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
 --- | --- | --- | --- | --- |
+| | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
+| | | <div align="center">**WIP**<br>↓</div> | | |
+[yuin/goldmark](https://github.com/yuin/goldmark) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 2.72 ms | 20.66 ms | 42.78 ms | 16.55 ms |
+↳ /Go | — | 7.60x | 15.73x | 6.08x |
+[pelletier/go-toml](https://github.com/pelletier/go-toml) → `purs-toml`:<br>TOML v1.0 parse+encode (37.7 KB, 1 iter) | 0.80 ms | 3.64 ms | 3.51 ms | 2.05 ms |
+↳ /Go | — | 4.52x | 4.36x | 2.55x |
+[itchyny/gojq](https://github.com/itchyny/gojq) → `purs-jq`:<br>4-query suite (orders agg, tree walk, VM qsort, paths) | 4.75 ms | 96.55 ms | 26.26 ms | 14.67 ms |
+↳ /Go | — | 20.31x | 5.52x | 3.09x |
+| | | <div align="center">**TODO**<br>↓</div> | | |
 [microsoft/typescript-go](https://github.com/microsoft/typescript-go) (TypeScript 7) → [typurs](https://github.com/0x000000000000000000001/typurs)<br>(TS lexer, parser, binder, checker, emitter: large ASTs, interning, multicore checking) | (WIP) | (TODO) | (TODO) | (WIP) |
 [evanw/esbuild](https://github.com/evanw/esbuild)<br>(JS/TS bundler & minifier: byte lexing, parallel AST walks, VLQ source maps) | (TODO) | (TODO) | (TODO) | (TODO) |
-[yuin/goldmark](https://github.com/yuin/goldmark)<br>(CommonMark parser: zero-copy byte-slice scanning, buffered HTML emission) | (TODO) | (TODO) | (TODO) | (TODO) |
-[pelletier/go-toml](https://github.com/pelletier/go-toml)<br>(TOML v1.0 parser & encoder: state-machine lexing, UTF-8 validation, numeric parsing) | (TODO) | (TODO) | (TODO) | (TODO) |
-[itchyny/gojq](https://github.com/itchyny/gojq)<br>(`jq` JSON query engine: dynamic value interpreter, backtracking streams, bytecode VM) | (TODO) | (TODO) | (TODO) | (TODO) |
+**Total** | <strong>8.28 ms</strong> | <strong>120.85 ms</strong> | <strong>72.55 ms</strong> | <strong>33.26 ms</strong> |
+↳ /Go | — | <strong>14.60x</strong> | <strong>8.76x</strong> | <strong>4.02x</strong> |
+↳ μ/Go | — | <strong>10.81x</strong> | <strong>8.54x</strong> | <strong>3.91x</strong> |
+↳ Q₂/Go | — | <strong>7.60x</strong> | <strong>5.52x</strong> | <strong>3.09x</strong> |
+↳ Q₄/Go | — | <strong>20.31x</strong> | <strong>15.73x</strong> | <strong>6.08x</strong> |
+↳ G/Go | — | <strong>8.87x</strong> | <strong>7.24x</strong> | <strong>3.63x</strong> |
 
 </details>
 
 #### From JavaScript / TypeScript
 
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written JS / TS (lower is better)](docs/assets/charts/rewrites-js.svg?v=5eda18a1)
+
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written JS / TS (ratio vs JS, lower is better)](docs/assets/charts/rewrites-js-ratio-js.svg?v=4468309a)
+
 <details>
-<summary>Planned targets (TODO)</summary>
+<summary>Detailed results</summary>
 
 Tool | Hand-written JS / TS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
 --- | --- | --- | --- | --- |
-[prettier/prettier](https://github.com/prettier/prettier)<br>(Doc IR formatter: Wadler-Lindig layout trees, backtracking fits, string ropes) | (TODO) | (TODO) | (TODO) | (TODO) |
+| | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
+| | | <div align="center">**WIP**<br>↓</div> | | |
+[prettier/prettier](https://github.com/prettier/prettier) → `purs-prettier`:<br>Doc IR formatter (JSON+TS @ width 80 & 40, exact parity) | 230.86 ms | 137.06 ms | 83.07 ms | 164.88 ms |
+↳ /JS | — | 0.59x | 0.36x | 0.71x |
+[markedjs/marked](https://github.com/markedjs/marked) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 5.95 ms | 20.66 ms | 42.78 ms | 16.55 ms |
+↳ /JS | — | 3.47x | 7.19x | 2.78x |
+| | | <div align="center">**TODO**<br>↓</div> | | |
 [acornjs/acorn](https://github.com/acornjs/acorn)<br>(ECMAScript parser: recursive-descent lexing, hot char-code loops, AST allocation) | (TODO) | (TODO) | (TODO) | (TODO) |
-[markedjs/marked](https://github.com/markedjs/marked)<br>(Markdown compiler: sticky regex tokenization, inline rule dispatch, string builders) | (TODO) | (TODO) | (TODO) | (TODO) |
 [ajv-validator/ajv](https://github.com/ajv-validator/ajv)<br>(JSON Schema validator: schema compilation, dynamic JSON traversal, `Either` errors) | (TODO) | (TODO) | (TODO) | (TODO) |
 [postcss/postcss](https://github.com/postcss/postcss)<br>(CSS tokenizer, AST & transforms: char-code scanning, tree rewrites, source maps) | (TODO) | (TODO) | (TODO) | (TODO) |
+**Total** | <strong>236.81 ms</strong> | <strong>157.72 ms</strong> | <strong>125.86 ms</strong> | <strong>181.42 ms</strong> |
+↳ /JS | — | <strong>0.67x</strong> | <strong>0.53x</strong> | <strong>0.77x</strong> |
+↳ μ/JS | — | <strong>2.03x</strong> | <strong>3.78x</strong> | <strong>1.75x</strong> |
+↳ Q₂/JS | — | <strong>2.03x</strong> | <strong>3.78x</strong> | <strong>1.75x</strong> |
+↳ Q₄/JS | — | <strong>3.47x</strong> | <strong>7.19x</strong> | <strong>2.78x</strong> |
+↳ G/JS | — | <strong>1.44x</strong> | <strong>1.61x</strong> | <strong>1.41x</strong> |
 
 </details>
 
 #### From Rust
 
+![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (lower is better)](docs/assets/charts/rewrites-rust.svg?v=82b2120e)
+
+![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (ratio vs Rust, lower is better)](docs/assets/charts/rewrites-rust-ratio-rust.svg?v=b3dd9855)
+
 <details>
-<summary>Planned targets (TODO)</summary>
+<summary>Detailed results</summary>
 
 Tool | Hand-written Rust<br>↓<br>rustc -O3 | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
 --- | --- | --- | --- |
-[serde-rs/json](https://github.com/serde-rs/json)<br>(JSON parser & serializer: UTF-8 byte-slice scanning, escape skipping, float formatting) | (TODO) | (TODO) | (TODO) |
-[pulldown-cmark/pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark)<br>(pull-parser CommonMark engine: streaming event iterators, compact enum state machines) | (TODO) | (TODO) | (TODO) |
+| | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
+| | | | <div align="center">**WIP**<br>↓</div> |
+[serde-rs/json](https://github.com/serde-rs/json) → `purs-json`:<br>DOM parse+stringify (twitter + citm + canada, 1 iter) | 12.23 ms | 130.44 ms | 93.93 ms |
+↳ /Rust | — | 10.67x | 7.68x |
+[pulldown-cmark/pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 0.62 ms | 42.78 ms | 16.55 ms |
+↳ /Rust | — | 69.14x | 26.74x |
+[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv) → `purs-csv`:<br>Streaming CSV parse (4.09 MB / 60k rows, 1 iter) | 2.91 ms | 35.89 ms | 35.56 ms |
+↳ /Rust | — | 12.35x | 12.24x |
+| | | | <div align="center">**TODO**<br>↓</div> |
 [oxc-project/oxc](https://github.com/oxc-project/oxc)<br>(JS/TS parser & linter: compact AST layouts, tight lexer tables, cache-friendly walks) | (TODO) | (TODO) | (TODO) |
 [parcel-bundler/lightningcss](https://github.com/parcel-bundler/lightningcss)<br>(CSS parser, minifier & bundler: huge enum ASTs, bitflags, color/calc constant folding) | (TODO) | (TODO) | (TODO) |
-[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv)<br>(streaming CSV parser/writer: byte-buffer DFA, zero-copy field splitting, tight loops) | (TODO) | (TODO) | (TODO) |
+**Total** | <strong>15.76 ms</strong> | <strong>209.11 ms</strong> | <strong>146.03 ms</strong> |
+↳ /Rust | — | <strong>13.27x</strong> | <strong>9.27x</strong> |
+↳ μ/Rust | — | <strong>30.72x</strong> | <strong>15.55x</strong> |
+↳ Q₂/Rust | — | <strong>12.35x</strong> | <strong>12.24x</strong> |
+↳ Q₄/Rust | — | <strong>69.14x</strong> | <strong>26.74x</strong> |
+↳ G/Rust | — | <strong>20.88x</strong> | <strong>13.59x</strong> |
 
 </details>
 
 #### From C / C++
 
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written C / C++ (lower is better)](docs/assets/charts/rewrites-c.svg?v=b1b83a99)
+
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written C / C++ (ratio vs C, lower is better)](docs/assets/charts/rewrites-c-ratio-c.svg?v=7d7058b1)
+
 <details>
-<summary>Planned targets (TODO)</summary>
+<summary>Detailed results</summary>
 
 Tool | Hand-written C / C++<br>↓<br>clang -O3 | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
 --- | --- | --- | --- | --- |
-[ebiggers/libdeflate](https://github.com/ebiggers/libdeflate) / [madler/zlib](https://github.com/madler/zlib)<br>(DEFLATE/gzip codec: bitstreams, Huffman lookup tables, LZ77 hash chains, sliding windows) | (TODO) | (TODO) | (TODO) | (TODO) |
-[lz4/lz4](https://github.com/lz4/lz4)<br>(LZ4 block/frame codec: hash-table match finding, tight branchless byte-copy loops) | (TODO) | (TODO) | (TODO) | (TODO) |
+| | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
+| | | <div align="center">**WIP**<br>↓</div> | | |
+[ebiggers/libdeflate](https://github.com/ebiggers/libdeflate) / [madler/zlib](https://github.com/madler/zlib) → `purs-deflate`:<br>DEFLATE/gzip L6 roundtrip+CRC32 (50.4 KiB, 1 iter; `libdeflate` ref, `zlib` = 0.93 ms) | 0.35 ms | 9.32 ms | 11.01 ms | 9.80 ms |
+↳ /C | — | 26.98x | 31.88x | 28.39x |
+[lz4/lz4](https://github.com/lz4/lz4) → `purs-lz4`:<br>LZ4 frame roundtrip+xxHash32 (512 KiB, 1 iter) | 0.67 ms | 21.21 ms | 17.13 ms | 9.51 ms |
+↳ /C | — | 31.74x | 25.63x | 14.23x |
+[lvandeve/lodepng](https://github.com/lvandeve/lodepng) → `purs-lodepng`:<br>PNG encode+decode+CRC32 (256x256 RGBA8, 1 iter in-RAM) | 7.44 ms | 22.90 ms | 26.13 ms | 16.65 ms |
+↳ /C | — | 3.08x | 3.51x | 2.24x |
+| | | <div align="center">**TODO**<br>↓</div> | | |
 [simdjson/simdjson](https://github.com/simdjson/simdjson)<br>(structural JSON indexer: bitmasks, branchless UTF-8 & number parsing, SIMD/SWAR) | (TODO) | (TODO) | (TODO) | (TODO) |
 [lua/lua](https://github.com/lua/lua)<br>(Lua 5.4 parser & register VM: bytecode dispatch loop, tagged values, hash tables, closures) | (TODO) | (TODO) | (TODO) | (TODO) |
-[lvandeve/lodepng](https://github.com/lvandeve/lodepng)<br>(PNG encoder/decoder: CRC32, scanline filtering, zlib pipeline, batch pixel buffers) | (TODO) | (TODO) | (TODO) | (TODO) |
+**Total** | <strong>8.46 ms</strong> | <strong>53.43 ms</strong> | <strong>54.27 ms</strong> | <strong>35.97 ms</strong> |
+↳ /C | — | <strong>6.32x</strong> | <strong>6.42x</strong> | <strong>4.25x</strong> |
+↳ μ/C | — | <strong>20.60x</strong> | <strong>20.34x</strong> | <strong>14.95x</strong> |
+↳ Q₂/C | — | <strong>26.98x</strong> | <strong>25.63x</strong> | <strong>14.23x</strong> |
+↳ Q₄/C | — | <strong>31.74x</strong> | <strong>31.88x</strong> | <strong>28.39x</strong> |
+↳ G/C | — | <strong>13.81x</strong> | <strong>14.21x</strong> | <strong>9.67x</strong> |
 
 </details>
 

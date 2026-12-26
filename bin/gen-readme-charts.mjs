@@ -201,6 +201,10 @@ function buildChartSpecs(tables) {
   const extT = findTable(tables, "#### Extended Results");
   const appGoT = findTable(tables, "#### Application Results");
   const rwPhpT = findTable(tables, "#### From PHP");
+  const rwGoT = findTable(tables, "#### From Go");
+  const rwJsT = findTable(tables, "#### From JavaScript / TypeScript");
+  const rwRustT = findTable(tables, "#### From Rust");
+  const rwCT = findTable(tables, "#### From C / C++");
   const feT = findTable(tables, "##### Frontend (");
   const b8xT = findTable(tables, "##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS");
   const compGoT = findTable(tables, "#### ... to Go");
@@ -296,6 +300,10 @@ function buildChartSpecs(tables) {
         return { suffix: "ratio-js", title: "Ratio /JS", refLabel: "1× JS", ariaDesc: "ratio vs purs JS" };
       case "/PHP":
         return { suffix: "ratio-php", title: "Ratio /PHP", refLabel: "1× PHP", ariaDesc: "ratio vs PHP" };
+      case "/Go":
+        return { suffix: "ratio-go", title: "Ratio /Go", refLabel: "1× Go", ariaDesc: "ratio vs Go" };
+      case "/Rust":
+        return { suffix: "ratio-rust", title: "Ratio /Rust", refLabel: "1× Rust", ariaDesc: "ratio vs Rust" };
       case "/purs":
         return { suffix: "ratio-purs", title: "Ratio /purs", refLabel: "1× purs", ariaDesc: "ratio vs purs official" };
       case "gopurs/googoo":
@@ -307,12 +315,13 @@ function buildChartSpecs(tables) {
     }
   };
 
-  const makeTableRatios = (baseId, titlePrefix, table, caption, colDefs, ratioLabels, rowIndex = totalRowIndexOf(table)) =>
+  const makeTableRatios = (baseId, titlePrefix, table, caption, colDefs, ratioLabels, rowIndex = totalRowIndexOf(table), ariaOverrides = {}) =>
     ratioLabels.map((ratioLabel) => {
       const m = ratioMeta(ratioLabel);
+      const ariaDesc = ariaOverrides[ratioLabel] || m.ariaDesc;
       return {
         id: `${baseId}-${m.suffix}`,
-        ariaLabel: `${titlePrefix} ${m.ariaDesc} (lower is better)`,
+        ariaLabel: `${titlePrefix} ${ariaDesc} (lower is better)`,
         unit: "x",
         title: m.title,
         refValue: 1,
@@ -480,6 +489,29 @@ function buildChartSpecs(tables) {
     [1, "PHP (FrankenPHP)"],
     [2, "gopurs (Go ext)"],
     [3, "purust (Rust ext)"],
+  ];
+  const rwGoCols = [
+    [1, "Go (native)"],
+    [2, "purjs (JS)"],
+    [3, "gopurs (Go)"],
+    [4, "purust (Rust)"],
+  ];
+  const rwJsCols = [
+    [1, "JS / TS (native)"],
+    [2, "purjs (JS)"],
+    [3, "gopurs (Go)"],
+    [4, "purust (Rust)"],
+  ];
+  const rwRustCols = [
+    [1, "Rust (native)"],
+    [2, "gopurs (Go)"],
+    [3, "purust (Rust)"],
+  ];
+  const rwCCols = [
+    [1, "C / C++ (-O3)"],
+    [2, "purjs (JS)"],
+    [3, "gopurs (Go)"],
+    [4, "purust (Rust)"],
   ];
   // Omit bpurs (n=2/5, fails on b8x which represents >90% of the total) from the
   // Frontend summary SVGs so the bar scale compares complete 5/5 frontends fairly.
@@ -764,6 +796,38 @@ function buildChartSpecs(tables) {
       rows: fromTotals(rwPhpT, "ms", rwPhpCols),
     },
     ...makeTableRatios("rewrites-php", "Rewrite benchmarks (Go & Rust ext vs PHP)", rwPhpT, `${countDataRows(rwPhpT)} tools`, rwPhpCols, ["/PHP"]),
+    {
+      id: "rewrites-go",
+      ariaLabel: "Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Go (lower is better)",
+      unit: "ms",
+      caption: `${countDataRows(rwGoT)} tools`,
+      rows: fromTotals(rwGoT, "ms", rwGoCols),
+    },
+    ...makeTableRatios("rewrites-go", "Rewrite benchmarks (PureScript vs Go)", rwGoT, `${countDataRows(rwGoT)} tools`, rwGoCols, ["/Go"]),
+    {
+      id: "rewrites-js",
+      ariaLabel: "Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written JS / TS (lower is better)",
+      unit: "ms",
+      caption: `${countDataRows(rwJsT)} tools`,
+      rows: fromTotals(rwJsT, "ms", rwJsCols),
+    },
+    ...makeTableRatios("rewrites-js", "Rewrite benchmarks (PureScript vs JS / TS)", rwJsT, `${countDataRows(rwJsT)} tools`, rwJsCols, ["/JS"], totalRowIndexOf(rwJsT), { "/JS": "ratio vs JS / TS" }),
+    {
+      id: "rewrites-rust",
+      ariaLabel: "Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (lower is better)",
+      unit: "ms",
+      caption: `${countDataRows(rwRustT)} tools`,
+      rows: fromTotals(rwRustT, "ms", rwRustCols),
+    },
+    ...makeTableRatios("rewrites-rust", "Rewrite benchmarks (PureScript vs Rust)", rwRustT, `${countDataRows(rwRustT)} tools`, rwRustCols, ["/Rust"]),
+    {
+      id: "rewrites-c",
+      ariaLabel: "Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written C / C++ (lower is better)",
+      unit: "ms",
+      caption: `${countDataRows(rwCT)} tools`,
+      rows: fromTotals(rwCT, "ms", rwCCols),
+    },
+    ...makeTableRatios("rewrites-c", "Rewrite benchmarks (PureScript vs C / C++)", rwCT, `${countDataRows(rwCT)} tools`, rwCCols, ["/C"]),
     {
       id: "compile-frontend",
       ariaLabel: "Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)",
