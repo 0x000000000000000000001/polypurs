@@ -564,6 +564,7 @@ function buildChartSpecs(tables) {
     [15, "PS → Rust, purust --dev --daemon"],
     [16, "PS → Python, pypurs"],
     [17, "PS → Python, pypurs --dev"],
+    [18, "PS → Python, pypurs --dev --daemon"],
   ];
   // Cold-only (--no-cache) table: keep one-shot Release and --dev only (no daemon, no --tier2).
   const compJsCols = [
