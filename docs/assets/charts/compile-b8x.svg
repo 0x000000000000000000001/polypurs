@@ -300,10 +300,10 @@
   <line x1="263.0" y1="67.3" x2="331.3" y2="67.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
   <rect x="258.8" y="65.8" width="76.7" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
   <rect x="258" y="99.0" width="574" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="258.8" y="99.8" width="155.2" height="18.4" rx="4.0" fill="none" stroke="#A3E635" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="258.8" y="99.8" width="155.2" height="18.4" rx="4.0" fill="url(#fill-lime)"/>
-  <line x1="263.0" y1="101.3" x2="409.8" y2="101.3" stroke="#BFF74A" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="258.8" y="99.8" width="155.2" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-lime)" stroke-width="1.5"/>
+  <rect x="258.8" y="99.8" width="140.6" height="18.4" rx="4.0" fill="none" stroke="#3AE8A7" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="258.8" y="99.8" width="140.6" height="18.4" rx="4.0" fill="url(#fill-green)"/>
+  <line x1="263.0" y1="101.3" x2="395.2" y2="101.3" stroke="#63F5BF" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="258.8" y="99.8" width="140.6" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-green)" stroke-width="1.5"/>
   <rect x="258" y="133.0" width="574" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
   <rect x="258.8" y="133.8" width="180.4" height="18.4" rx="4.0" fill="none" stroke="#A3E635" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
   <rect x="258.8" y="133.8" width="180.4" height="18.4" rx="4.0" fill="url(#fill-lime)"/>
@@ -375,15 +375,15 @@
   <line x1="263.0" y1="577.3" x2="588.3" y2="577.3" stroke="#FCAF5B" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
   <rect x="258.8" y="575.8" width="333.7" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-orange)" stroke-width="1.5"/>
   <rect x="258" y="609.0" width="574" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="258.8" y="609.8" width="373.9" height="18.4" rx="4.0" fill="none" stroke="#F87171" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="258.8" y="609.8" width="373.9" height="18.4" rx="4.0" fill="url(#fill-red)"/>
-  <line x1="263.0" y1="611.3" x2="628.5" y2="611.3" stroke="#FF8080" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="258.8" y="609.8" width="373.9" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-red)" stroke-width="1.5"/>
+  <rect x="258.8" y="609.8" width="371.2" height="18.4" rx="4.0" fill="none" stroke="#F87171" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="258.8" y="609.8" width="371.2" height="18.4" rx="4.0" fill="url(#fill-red)"/>
+  <line x1="263.0" y1="611.3" x2="625.8" y2="611.3" stroke="#FF8080" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="258.8" y="609.8" width="371.2" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-red)" stroke-width="1.5"/>
   <rect x="258" y="643.0" width="574" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
-  <rect x="258.8" y="643.8" width="377.3" height="18.4" rx="4.0" fill="none" stroke="#F87171" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
-  <rect x="258.8" y="643.8" width="377.3" height="18.4" rx="4.0" fill="url(#fill-red)"/>
-  <line x1="263.0" y1="645.3" x2="631.9" y2="645.3" stroke="#FF8080" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
-  <rect x="258.8" y="643.8" width="377.3" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-red)" stroke-width="1.5"/>
+  <rect x="258.8" y="643.8" width="372.0" height="18.4" rx="4.0" fill="none" stroke="#F87171" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
+  <rect x="258.8" y="643.8" width="372.0" height="18.4" rx="4.0" fill="url(#fill-red)"/>
+  <line x1="263.0" y1="645.3" x2="626.6" y2="645.3" stroke="#FF8080" stroke-opacity="0.20" stroke-width="0.9" stroke-linecap="round"/>
+  <rect x="258.8" y="643.8" width="372.0" height="18.4" rx="4.0" fill="none" stroke="url(#stroke-red)" stroke-width="1.5"/>
   <rect x="258" y="677.0" width="574" height="20" rx="4.5" fill="#0A121B" fill-opacity="0.65" stroke="#172838" stroke-width="0.75"/>
   <rect x="258.8" y="677.8" width="420.5" height="18.4" rx="4.0" fill="none" stroke="#F87171" stroke-width="2.5" stroke-opacity="0.58" filter="url(#neon-glow)"/>
   <rect x="258.8" y="677.8" width="420.5" height="18.4" rx="4.0" fill="url(#fill-red)"/>
@@ -399,7 +399,7 @@
   <text x="244" y="79.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → JS, purjs --dev</text>
   <text x="347.3" y="79.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">770.00 ms</text>
   <text x="244" y="113.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → IR, mu</text>
-  <text x="425.8" y="113.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">1.98 s</text>
+  <text x="411.2" y="113.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">1.66 s</text>
   <text x="244" y="147.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → Ruby, puruby --dev --daemon</text>
   <text x="451.0" y="147.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">2.68 s</text>
   <text x="244" y="181.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → Ruby, puruby --dev</text>
@@ -429,9 +429,9 @@
   <text x="244" y="589.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → Go, gopurs</text>
   <text x="604.3" y="589.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">16.97 s</text>
   <text x="244" y="623.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → Rust, purust --dev --daemon</text>
-  <text x="644.5" y="623.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">27.51 s</text>
+  <text x="641.8" y="623.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">26.63 s</text>
   <text x="244" y="657.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → Rust, purust --dev</text>
-  <text x="647.9" y="657.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">28.68 s</text>
+  <text x="642.6" y="657.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">26.90 s</text>
   <text x="244" y="691.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → JS, purs</text>
   <text x="691.1" y="691.3" text-anchor="start" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="12" font-weight="500" fill="#BACDE0">48.21 s</text>
   <text x="244" y="725.3" text-anchor="end" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#C4D5E5">PS → Rust, purust</text>

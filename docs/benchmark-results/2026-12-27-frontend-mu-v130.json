@@ -1,0 +1,71 @@
+{
+  "created_at_utc": "2026-12-26T23:46:23Z",
+  "rounds": 3,
+  "counts": {
+    "app": 289,
+    "appall": 431,
+    "b8x": 2705
+  },
+  "mu_bin": "/Users/0x1/Documents/htdocs/mu-purust/bin/mu",
+  "bpurs_bin": "/Users/0x1/.local/bin/bpurs",
+  "bpurs_b8x_error": "Could not match kind Row Type with kind Type | See https://github.com/purescript/documentation/blob/master/errors/KindsDoNotUnify.md for more information. | ... (11 more Error(s); run with --json-errors for full output)",
+  "raw_rounds": {
+    "mu_rust": [
+      {
+        "app_cold": 0.1344,
+        "appall_cold": 0.1763,
+        "b8x_cold": 1.3345,
+        "b8x_inc_entry_literal": 0.1197,
+        "b8x_inc_entry_structural": 0.1121,
+        "b8x_inc_shared": 0.1016
+      },
+      {
+        "app_cold": 0.1395,
+        "appall_cold": 0.1863,
+        "b8x_cold": 1.462,
+        "b8x_inc_entry_literal": 0.1103,
+        "b8x_inc_entry_structural": 0.1394,
+        "b8x_inc_shared": 0.104
+      },
+      {
+        "app_cold": 0.1443,
+        "appall_cold": 0.1785,
+        "b8x_cold": 1.3178,
+        "b8x_inc_entry_literal": 0.1118,
+        "b8x_inc_entry_structural": 0.1114,
+        "b8x_inc_shared": 0.0998
+      }
+    ],
+    "bpurs": [
+      {
+        "app_cold": 0.0689,
+        "appall_cold": 0.1188
+      },
+      {
+        "app_cold": 0.0686,
+        "appall_cold": 0.099
+      },
+      {
+        "app_cold": 0.0691,
+        "appall_cold": 0.0967
+      }
+    ]
+  },
+  "medians": {
+    "mu_rust": {
+      "app_cold": 0.1395,
+      "appall_cold": 0.1785,
+      "b8x_cold": 1.3345,
+      "b8x_inc_entry_literal": 0.1118,
+      "b8x_inc_entry_structural": 0.1121,
+      "b8x_inc_shared": 0.1016,
+      "frontend_total": 1.8659,
+      "b8x_focus_total": 1.66
+    },
+    "bpurs": {
+      "app_cold": 0.0689,
+      "appall_cold": 0.099,
+      "frontend_total_2of5": 0.1679
+    }
+  }
+}

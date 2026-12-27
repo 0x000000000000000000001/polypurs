@@ -1,0 +1,781 @@
+{
+  "date": "2026-12-27",
+  "generated_at": "2026-12-27T05:08:34.895489+00:00",
+  "protocol": {
+    "rounds": "1 warmup + 3 measured (median reported)",
+    "platform": "macOS-26.1-arm64-arm-64bit",
+    "purust_version": "purust 1.3.0",
+    "purust_native_sha256": "a62a9ea36cdb1786b96a914708332392e9c64788dbd2deb0a0ecee8adc9ccf57",
+    "workspace_modules": 2711,
+    "entrypoint": "Test.Main",
+    "shared_module": "Util.Json.String",
+    "cargo_dev_invocation": "cargo build --manifest-path output/purust_output/Cargo.toml",
+    "cargo_release_invocation": "cargo build --release --manifest-path output/purust_output/Cargo.toml"
+  },
+  "results": {
+    "release": {
+      "cold": {
+        "fe_s": 0.915,
+        "be_s": 10.200458,
+        "cargo_s": 83.616955,
+        "total_s": 94.598105,
+        "samples": [
+          {
+            "fe_s": 0.894,
+            "be_s": 10.08715,
+            "cargo_s": 83.616955,
+            "total_s": 94.598105,
+            "phases": {
+              "mu frontend": 894,
+              "optimize + generate": 7220,
+              "finalize + emit": 1442,
+              "backend total": 10949
+            },
+            "loadavg_after": [
+              16.48,
+              12.78,
+              8.59
+            ]
+          },
+          {
+            "fe_s": 0.915,
+            "be_s": 10.200458,
+            "cargo_s": 82.926361,
+            "total_s": 94.04182,
+            "phases": {
+              "mu frontend": 915,
+              "optimize + generate": 7331,
+              "finalize + emit": 1439,
+              "backend total": 11082
+            },
+            "loadavg_after": [
+              16.97,
+              14.36,
+              9.83
+            ]
+          },
+          {
+            "fe_s": 0.931,
+            "be_s": 11.159963,
+            "cargo_s": 91.272358,
+            "total_s": 103.363321,
+            "phases": {
+              "mu frontend": 931,
+              "optimize + generate": 8196,
+              "finalize + emit": 1444,
+              "backend total": 12056
+            },
+            "loadavg_after": [
+              28.95,
+              19.99,
+              12.77
+            ]
+          }
+        ]
+      },
+      "inc_literal": {
+        "fe_s": 0.054,
+        "be_s": 0.368035,
+        "cargo_s": 0.910615,
+        "total_s": 1.332284,
+        "samples": [
+          {
+            "fe_s": 0.054,
+            "be_s": 0.368035,
+            "cargo_s": 0.910249,
+            "total_s": 1.332284,
+            "phases": {
+              "mu frontend": 54,
+              "optimize + generate": 32,
+              "finalize + emit": 80,
+              "backend total": 411
+            },
+            "loadavg_after": [
+              16.48,
+              12.78,
+              8.59
+            ]
+          },
+          {
+            "fe_s": 0.051,
+            "be_s": 0.341635,
+            "cargo_s": 0.910615,
+            "total_s": 1.30325,
+            "phases": {
+              "mu frontend": 51,
+              "optimize + generate": 32,
+              "finalize + emit": 76,
+              "backend total": 382
+            },
+            "loadavg_after": [
+              16.74,
+              14.36,
+              9.85
+            ]
+          },
+          {
+            "fe_s": 0.056,
+            "be_s": 0.371542,
+            "cargo_s": 0.983591,
+            "total_s": 1.411133,
+            "phases": {
+              "mu frontend": 56,
+              "optimize + generate": 34,
+              "finalize + emit": 86,
+              "backend total": 416
+            },
+            "loadavg_after": [
+              28.95,
+              19.99,
+              12.77
+            ]
+          }
+        ]
+      },
+      "inc_structural": {
+        "fe_s": 0.051,
+        "be_s": 0.358766,
+        "cargo_s": 0.962002,
+        "total_s": 1.397171,
+        "samples": [
+          {
+            "fe_s": 0.051,
+            "be_s": 0.352669,
+            "cargo_s": 0.928667,
+            "total_s": 1.332336,
+            "phases": {
+              "mu frontend": 51,
+              "optimize + generate": 34,
+              "finalize + emit": 86,
+              "backend total": 393
+            },
+            "loadavg_after": [
+              16.48,
+              12.78,
+              8.59
+            ]
+          },
+          {
+            "fe_s": 0.051,
+            "be_s": 0.384168,
+            "cargo_s": 0.962002,
+            "total_s": 1.397171,
+            "phases": {
+              "mu frontend": 51,
+              "optimize + generate": 36,
+              "finalize + emit": 90,
+              "backend total": 424
+            },
+            "loadavg_after": [
+              16.74,
+              14.36,
+              9.85
+            ]
+          },
+          {
+            "fe_s": 0.054,
+            "be_s": 0.358766,
+            "cargo_s": 1.011362,
+            "total_s": 1.424128,
+            "phases": {
+              "mu frontend": 54,
+              "optimize + generate": 34,
+              "finalize + emit": 84,
+              "backend total": 401
+            },
+            "loadavg_after": [
+              26.96,
+              19.73,
+              12.72
+            ]
+          }
+        ]
+      },
+      "inc_shared": {
+        "fe_s": 0.039,
+        "be_s": 5.460371,
+        "cargo_s": 36.159814,
+        "total_s": 41.659185,
+        "samples": [
+          {
+            "fe_s": 0.038,
+            "be_s": 5.149312,
+            "cargo_s": 35.293168,
+            "total_s": 40.480479,
+            "phases": {
+              "mu frontend": 38,
+              "optimize + generate": 3798,
+              "finalize + emit": 1111,
+              "backend total": 5167
+            },
+            "loadavg_after": [
+              15.32,
+              13.06,
+              8.91
+            ]
+          },
+          {
+            "fe_s": 0.039,
+            "be_s": 5.460371,
+            "cargo_s": 36.159814,
+            "total_s": 41.659185,
+            "phases": {
+              "mu frontend": 39,
+              "optimize + generate": 4057,
+              "finalize + emit": 1171,
+              "backend total": 5478
+            },
+            "loadavg_after": [
+              16.29,
+              14.59,
+              10.14
+            ]
+          },
+          {
+            "fe_s": 0.04,
+            "be_s": 5.497041,
+            "cargo_s": 36.79755,
+            "total_s": 42.334591,
+            "phases": {
+              "mu frontend": 40,
+              "optimize + generate": 4101,
+              "finalize + emit": 1156,
+              "backend total": 5514
+            },
+            "loadavg_after": [
+              24.02,
+              20.02,
+              13.16
+            ]
+          }
+        ]
+      }
+    },
+    "dev_oneshot": {
+      "cold": {
+        "fe_s": 0.908,
+        "be_s": 2.486134,
+        "cargo_s": 17.595561,
+        "total_s": 20.971803,
+        "samples": [
+          {
+            "fe_s": 0.901,
+            "be_s": 2.475242,
+            "cargo_s": 17.595561,
+            "total_s": 20.971803,
+            "phases": {
+              "mu frontend": 901,
+              "optimize + generate": 1694,
+              "finalize + emit": 601,
+              "backend total": 3353
+            },
+            "loadavg_after": [
+              10.61,
+              5.93,
+              5.0
+            ]
+          },
+          {
+            "fe_s": 0.908,
+            "be_s": 2.540165,
+            "cargo_s": 16.386646,
+            "total_s": 19.834811,
+            "phases": {
+              "mu frontend": 908,
+              "optimize + generate": 1722,
+              "finalize + emit": 600,
+              "backend total": 3425
+            },
+            "loadavg_after": [
+              9.49,
+              6.13,
+              5.11
+            ]
+          },
+          {
+            "fe_s": 0.94,
+            "be_s": 2.486134,
+            "cargo_s": 17.641898,
+            "total_s": 21.068033,
+            "phases": {
+              "mu frontend": 940,
+              "optimize + generate": 1725,
+              "finalize + emit": 581,
+              "backend total": 3403
+            },
+            "loadavg_after": [
+              13.49,
+              8.03,
+              5.92
+            ]
+          }
+        ]
+      },
+      "inc_literal": {
+        "fe_s": 0.053,
+        "be_s": 0.278311,
+        "cargo_s": 0.872438,
+        "total_s": 1.202809,
+        "samples": [
+          {
+            "fe_s": 0.052,
+            "be_s": 0.277311,
+            "cargo_s": 0.872438,
+            "total_s": 1.201749,
+            "phases": {
+              "mu frontend": 52,
+              "optimize + generate": 16,
+              "finalize + emit": 29,
+              "backend total": 319
+            },
+            "loadavg_after": [
+              10.61,
+              5.93,
+              5.0
+            ]
+          },
+          {
+            "fe_s": 0.053,
+            "be_s": 0.278311,
+            "cargo_s": 0.871498,
+            "total_s": 1.202809,
+            "phases": {
+              "mu frontend": 53,
+              "optimize + generate": 16,
+              "finalize + emit": 30,
+              "backend total": 321
+            },
+            "loadavg_after": [
+              9.49,
+              6.13,
+              5.11
+            ]
+          },
+          {
+            "fe_s": 0.053,
+            "be_s": 0.280457,
+            "cargo_s": 0.882977,
+            "total_s": 1.216433,
+            "phases": {
+              "mu frontend": 53,
+              "optimize + generate": 16,
+              "finalize + emit": 30,
+              "backend total": 323
+            },
+            "loadavg_after": [
+              13.49,
+              8.03,
+              5.92
+            ]
+          }
+        ]
+      },
+      "inc_structural": {
+        "fe_s": 0.052,
+        "be_s": 0.282602,
+        "cargo_s": 0.896634,
+        "total_s": 1.236118,
+        "samples": [
+          {
+            "fe_s": 0.052,
+            "be_s": 0.298182,
+            "cargo_s": 0.896634,
+            "total_s": 1.246816,
+            "phases": {
+              "mu frontend": 52,
+              "optimize + generate": 16,
+              "finalize + emit": 30,
+              "backend total": 340
+            },
+            "loadavg_after": [
+              11.2,
+              6.13,
+              5.08
+            ]
+          },
+          {
+            "fe_s": 0.052,
+            "be_s": 0.282602,
+            "cargo_s": 0.896002,
+            "total_s": 1.230604,
+            "phases": {
+              "mu frontend": 52,
+              "optimize + generate": 16,
+              "finalize + emit": 29,
+              "backend total": 325
+            },
+            "loadavg_after": [
+              9.49,
+              6.13,
+              5.11
+            ]
+          },
+          {
+            "fe_s": 0.052,
+            "be_s": 0.276698,
+            "cargo_s": 0.90742,
+            "total_s": 1.236118,
+            "phases": {
+              "mu frontend": 52,
+              "optimize + generate": 16,
+              "finalize + emit": 29,
+              "backend total": 318
+            },
+            "loadavg_after": [
+              13.49,
+              8.03,
+              5.92
+            ]
+          }
+        ]
+      },
+      "inc_shared": {
+        "fe_s": 0.038,
+        "be_s": 0.313534,
+        "cargo_s": 3.139726,
+        "total_s": 3.492598,
+        "samples": [
+          {
+            "fe_s": 0.038,
+            "be_s": 0.313263,
+            "cargo_s": 3.093418,
+            "total_s": 3.44468,
+            "phases": {
+              "mu frontend": 38,
+              "optimize + generate": 58,
+              "finalize + emit": 27,
+              "backend total": 341
+            },
+            "loadavg_after": [
+              11.2,
+              6.13,
+              5.08
+            ]
+          },
+          {
+            "fe_s": 0.038,
+            "be_s": 0.314872,
+            "cargo_s": 3.139726,
+            "total_s": 3.492598,
+            "phases": {
+              "mu frontend": 38,
+              "optimize + generate": 58,
+              "finalize + emit": 27,
+              "backend total": 343
+            },
+            "loadavg_after": [
+              9.29,
+              6.15,
+              5.12
+            ]
+          },
+          {
+            "fe_s": 0.038,
+            "be_s": 0.313534,
+            "cargo_s": 3.184656,
+            "total_s": 3.53619,
+            "phases": {
+              "mu frontend": 38,
+              "optimize + generate": 58,
+              "finalize + emit": 26,
+              "backend total": 341
+            },
+            "loadavg_after": [
+              12.65,
+              7.95,
+              5.9
+            ]
+          }
+        ]
+      }
+    },
+    "dev_daemon": {
+      "cold": {
+        "fe_s": 0.967,
+        "be_s": 2.809888,
+        "cargo_s": 16.953324,
+        "total_s": 20.707764,
+        "samples": [
+          {
+            "fe_s": 0.963,
+            "be_s": 2.79144,
+            "cargo_s": 16.953324,
+            "total_s": 20.707764,
+            "phases": {
+              "mu frontend": 963,
+              "optimize + generate": 1820,
+              "finalize + emit": 647,
+              "backend total": 3727
+            },
+            "loadavg_after": [
+              6.41,
+              4.79,
+              4.59
+            ]
+          },
+          {
+            "fe_s": 0.967,
+            "be_s": 2.809888,
+            "cargo_s": 17.111758,
+            "total_s": 20.888646,
+            "phases": {
+              "mu frontend": 967,
+              "optimize + generate": 1808,
+              "finalize + emit": 676,
+              "backend total": 3750
+            },
+            "loadavg_after": [
+              12.21,
+              7.04,
+              5.46
+            ]
+          },
+          {
+            "fe_s": 0.992,
+            "be_s": 2.854169,
+            "cargo_s": 16.571478,
+            "total_s": 20.417647,
+            "phases": {
+              "mu frontend": 992,
+              "optimize + generate": 1875,
+              "finalize + emit": 655,
+              "backend total": 3820
+            },
+            "loadavg_after": [
+              11.5,
+              7.26,
+              5.59
+            ]
+          }
+        ]
+      },
+      "inc_literal": {
+        "fe_s": 0.053,
+        "be_s": 0.196301,
+        "cargo_s": 0.880784,
+        "total_s": 1.130085,
+        "samples": [
+          {
+            "fe_s": 0.053,
+            "be_s": 0.196301,
+            "cargo_s": 0.880784,
+            "total_s": 1.130085,
+            "phases": {
+              "mu frontend": 53,
+              "optimize + generate": 17,
+              "finalize + emit": 29,
+              "backend total": 236
+            },
+            "loadavg_after": [
+              6.41,
+              4.79,
+              4.59
+            ]
+          },
+          {
+            "fe_s": 0.052,
+            "be_s": 0.194845,
+            "cargo_s": 0.878201,
+            "total_s": 1.125046,
+            "phases": {
+              "mu frontend": 52,
+              "optimize + generate": 17,
+              "finalize + emit": 29,
+              "backend total": 234
+            },
+            "loadavg_after": [
+              12.21,
+              7.04,
+              5.46
+            ]
+          },
+          {
+            "fe_s": 0.056,
+            "be_s": 0.198917,
+            "cargo_s": 0.898742,
+            "total_s": 1.153659,
+            "phases": {
+              "mu frontend": 56,
+              "optimize + generate": 17,
+              "finalize + emit": 28,
+              "backend total": 242
+            },
+            "loadavg_after": [
+              11.06,
+              7.24,
+              5.59
+            ]
+          }
+        ]
+      },
+      "inc_structural": {
+        "fe_s": 0.037,
+        "be_s": 0.192679,
+        "cargo_s": 0.925589,
+        "total_s": 1.155853,
+        "samples": [
+          {
+            "fe_s": 0.037,
+            "be_s": 0.192679,
+            "cargo_s": 0.972051,
+            "total_s": 1.20173,
+            "phases": {
+              "mu frontend": 37,
+              "optimize + generate": 16,
+              "finalize + emit": 30,
+              "backend total": 219
+            },
+            "loadavg_after": [
+              6.41,
+              4.79,
+              4.59
+            ]
+          },
+          {
+            "fe_s": 0.037,
+            "be_s": 0.193264,
+            "cargo_s": 0.925589,
+            "total_s": 1.155853,
+            "phases": {
+              "mu frontend": 37,
+              "optimize + generate": 17,
+              "finalize + emit": 30,
+              "backend total": 220
+            },
+            "loadavg_after": [
+              12.21,
+              7.04,
+              5.46
+            ]
+          },
+          {
+            "fe_s": 0.038,
+            "be_s": 0.19005,
+            "cargo_s": 0.919626,
+            "total_s": 1.147675,
+            "phases": {
+              "mu frontend": 38,
+              "optimize + generate": 16,
+              "finalize + emit": 29,
+              "backend total": 218
+            },
+            "loadavg_after": [
+              11.06,
+              7.24,
+              5.59
+            ]
+          }
+        ]
+      },
+      "inc_shared": {
+        "fe_s": 0.037,
+        "be_s": 0.224283,
+        "cargo_s": 3.372376,
+        "total_s": 3.632658,
+        "samples": [
+          {
+            "fe_s": 0.037,
+            "be_s": 0.222541,
+            "cargo_s": 3.237542,
+            "total_s": 3.497083,
+            "phases": {
+              "mu frontend": 37,
+              "optimize + generate": 58,
+              "finalize + emit": 27,
+              "backend total": 248
+            },
+            "loadavg_after": [
+              7.65,
+              5.08,
+              4.69
+            ]
+          },
+          {
+            "fe_s": 0.037,
+            "be_s": 0.227296,
+            "cargo_s": 3.434075,
+            "total_s": 3.698371,
+            "phases": {
+              "mu frontend": 37,
+              "optimize + generate": 63,
+              "finalize + emit": 26,
+              "backend total": 253
+            },
+            "loadavg_after": [
+              11.4,
+              6.96,
+              5.44
+            ]
+          },
+          {
+            "fe_s": 0.036,
+            "be_s": 0.224283,
+            "cargo_s": 3.372376,
+            "total_s": 3.632658,
+            "phases": {
+              "mu frontend": 36,
+              "optimize + generate": 60,
+              "finalize + emit": 27,
+              "backend total": 249
+            },
+            "loadavg_after": [
+              10.73,
+              7.24,
+              5.6
+            ]
+          }
+        ]
+      }
+    },
+    "noop": {
+      "daemon_with_bin_ms": {
+        "median": 7.5,
+        "samples": [
+          8.41,
+          8.09,
+          7.9,
+          7.24,
+          7.41,
+          7.4,
+          7.62,
+          7.46,
+          7.5
+        ]
+      },
+      "daemon_emit_only_ms": {
+        "median": 7.58,
+        "samples": [
+          8.59,
+          7.63,
+          7.53,
+          7.41,
+          7.69,
+          7.49,
+          7.49,
+          7.58,
+          7.74
+        ]
+      },
+      "oneshot_with_bin_ms": {
+        "median": 437.66,
+        "samples": [
+          437.66,
+          382.89,
+          494.28,
+          453.2,
+          407.98
+        ]
+      },
+      "oneshot_emit_only_ms": {
+        "median": 224.52,
+        "samples": [
+          224.65,
+          226.42,
+          222.8,
+          224.21,
+          224.52
+        ]
+      }
+    }
+  }
+}
