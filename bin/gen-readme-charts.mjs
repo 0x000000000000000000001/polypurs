@@ -205,6 +205,7 @@ function buildChartSpecs(tables) {
   const rwJsT = findTable(tables, "#### From JavaScript / TypeScript");
   const rwRustT = findTable(tables, "#### From Rust");
   const rwCT = findTable(tables, "#### From C / C++");
+  const rwPyT = findTable(tables, "#### From Python");
   const feT = findTable(tables, "##### Frontend (");
   const b8xT = findTable(tables, "##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS");
   const compGoT = findTable(tables, "#### ... to Go");
@@ -304,6 +305,8 @@ function buildChartSpecs(tables) {
         return { suffix: "ratio-go", title: "Ratio /Go", refLabel: "1× Go", ariaDesc: "ratio vs Go" };
       case "/Rust":
         return { suffix: "ratio-rust", title: "Ratio /Rust", refLabel: "1× Rust", ariaDesc: "ratio vs Rust" };
+      case "/Python":
+        return { suffix: "ratio-python", title: "Ratio /Python", refLabel: "1× Python", ariaDesc: "ratio vs Python" };
       case "/purs":
         return { suffix: "ratio-purs", title: "Ratio /purs", refLabel: "1× purs", ariaDesc: "ratio vs purs official" };
       case "gopurs/googoo":
@@ -509,6 +512,12 @@ function buildChartSpecs(tables) {
   ];
   const rwCCols = [
     [1, "C / C++ (-O3)"],
+    [2, "purjs (JS)"],
+    [3, "gopurs (Go)"],
+    [4, "purust (Rust)"],
+  ];
+  const rwPyCols = [
+    [1, "Python (CPython)"],
     [2, "purjs (JS)"],
     [3, "gopurs (Go)"],
     [4, "purust (Rust)"],
@@ -828,6 +837,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(rwCT, "ms", rwCCols),
     },
     ...makeTableRatios("rewrites-c", "Rewrite benchmarks (PureScript vs C / C++)", rwCT, `${countDataRows(rwCT)} tools`, rwCCols, ["/C"]),
+    {
+      id: "rewrites-python",
+      ariaLabel: "Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Python (lower is better)",
+      unit: "ms",
+      caption: `${countDataRows(rwPyT)} tools`,
+      rows: fromTotals(rwPyT, "ms", rwPyCols),
+    },
+    ...makeTableRatios("rewrites-python", "Rewrite benchmarks (PureScript vs Python)", rwPyT, `${countDataRows(rwPyT)} tools`, rwPyCols, ["/Python"]),
     {
       id: "compile-frontend",
       ariaLabel: "Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)",
