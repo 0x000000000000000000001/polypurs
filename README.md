@@ -5328,9 +5328,9 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 
 #### From Go
 
-![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Go (lower is better)](docs/assets/charts/rewrites-go.svg?v=23795136)
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Go (lower is better)](docs/assets/charts/rewrites-go.svg?v=b975d6a3)
 
-![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Go (ratio vs Go, lower is better)](docs/assets/charts/rewrites-go-ratio-go.svg?v=d2a64b6b)
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Go (ratio vs Go, lower is better)](docs/assets/charts/rewrites-go-ratio-go.svg?v=4cdd488b)
 
 <details>
 <summary>Detailed results</summary>
@@ -5339,29 +5339,29 @@ Tool | Hand-written Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[p
 --- | --- | --- | --- | --- |
 | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
 | | | <div align="center">**WIP**<br>↓</div> | | |
-[yuin/goldmark](https://github.com/yuin/goldmark) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 2.67 ms | 5.39 ms | 2.70 ms | 2.08 ms |
-↳ /Go | — | 2.02x | 1.01x | 0.78x |
-[pelletier/go-toml](https://github.com/pelletier/go-toml) → `purs-toml`:<br>TOML v1.0 parse+encode (37.7 KB, 1 iter) | 0.75 ms | 1.05 ms | 1.14 ms | 0.70 ms |
-↳ /Go | — | 1.40x | 1.52x | 0.94x |
-[itchyny/gojq](https://github.com/itchyny/gojq) → `purs-jq`:<br>4-query suite (orders agg, tree walk, VM qsort, paths) | 5.09 ms | 70.64 ms | 9.21 ms | 4.24 ms |
-↳ /Go | — | 13.87x | 1.81x | 0.83x |
+[yuin/goldmark](https://github.com/yuin/goldmark) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 3.11 ms | 5.89 ms | 2.41 ms | 1.65 ms |
+↳ /Go | — | 1.89x | 0.77x | 0.53x |
+[pelletier/go-toml](https://github.com/pelletier/go-toml) → `purs-toml`:<br>TOML v1.0 parse+encode (37.7 KB, 1 iter) | 0.81 ms | 1.10 ms | 1.01 ms | 0.68 ms |
+↳ /Go | — | 1.36x | 1.25x | 0.84x |
+[itchyny/gojq](https://github.com/itchyny/gojq) → `purs-jq`:<br>4-query suite (orders agg, tree walk, VM qsort, paths) | 6.42 ms | 73.47 ms | 10.48 ms | 4.71 ms |
+↳ /Go | — | 11.44x | 1.63x | 0.73x |
 | | | <div align="center">**TODO**<br>↓</div> | | |
 [microsoft/typescript-go](https://github.com/microsoft/typescript-go) (TypeScript 7) → [typurs](https://github.com/0x000000000000000000001/typurs)<br>(TS lexer, parser, binder, checker, emitter: large ASTs, interning, multicore checking) | (WIP) | (TODO) | (TODO) | (WIP) |
 [evanw/esbuild](https://github.com/evanw/esbuild)<br>(JS/TS bundler & minifier: byte lexing, parallel AST walks, VLQ source maps) | (TODO) | (TODO) | (TODO) | (TODO) |
-**Total** | <strong>8.50 ms</strong> | <strong>77.07 ms</strong> | <strong>13.04 ms</strong> | <strong>7.03 ms</strong> |
-↳ /Go | — | <strong>9.06x</strong> | <strong>1.53x</strong> | <strong>0.83x</strong> |
-↳ μ/Go | — | <strong>5.77x</strong> | <strong>1.45x</strong> | <strong>0.85x</strong> |
-↳ Q₂/Go | — | <strong>2.02x</strong> | <strong>1.52x</strong> | <strong>0.83x</strong> |
-↳ Q₄/Go | — | <strong>13.87x</strong> | <strong>1.81x</strong> | <strong>0.94x</strong> |
-↳ G/Go | — | <strong>3.40x</strong> | <strong>1.41x</strong> | <strong>0.85x</strong> |
+**Total** | <strong>10.34 ms</strong> | <strong>80.46 ms</strong> | <strong>13.90 ms</strong> | <strong>7.04 ms</strong> |
+↳ /Go | — | <strong>7.78x</strong> | <strong>1.34x</strong> | <strong>0.68x</strong> |
+↳ μ/Go | — | <strong>4.90x</strong> | <strong>1.22x</strong> | <strong>0.70x</strong> |
+↳ Q₂/Go | — | <strong>1.89x</strong> | <strong>1.25x</strong> | <strong>0.73x</strong> |
+↳ Q₄/Go | — | <strong>11.44x</strong> | <strong>1.63x</strong> | <strong>0.84x</strong> |
+↳ G/Go | — | <strong>3.09x</strong> | <strong>1.17x</strong> | <strong>0.69x</strong> |
 
 </details>
 
 #### From JavaScript / TypeScript
 
-![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written JS / TS (lower is better)](docs/assets/charts/rewrites-js.svg?v=71fb4ad1)
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written JS / TS (lower is better)](docs/assets/charts/rewrites-js.svg?v=74859470)
 
-![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written JS / TS (ratio vs JS, lower is better)](docs/assets/charts/rewrites-js-ratio-js.svg?v=b222f31e)
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written JS / TS (ratio vs JS, lower is better)](docs/assets/charts/rewrites-js-ratio-js.svg?v=7876a3fe)
 
 <details>
 <summary>Detailed results</summary>
@@ -5370,30 +5370,30 @@ Tool | Hand-written JS / TS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br
 --- | --- | --- | --- | --- |
 | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
 | | | <div align="center">**WIP**<br>↓</div> | | |
-[prettier/prettier](https://github.com/prettier/prettier) → `purs-prettier`:<br>Doc IR formatter (JSON+TS @ width 80 & 40, exact parity) | 225.69 ms | 108.71 ms | 58.00 ms | 38.04 ms |
-↳ /JS | — | 0.48x | 0.26x | 0.17x |
-[markedjs/marked](https://github.com/markedjs/marked) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 5.37 ms | 5.39 ms | 2.70 ms | 2.08 ms |
-↳ /JS | — | 1.00x | 0.50x | 0.39x |
-[acornjs/acorn](https://github.com/acornjs/acorn) → `purs-acorn`:<br>ES2022 ESTree parse (150.8 KB bundle, 30,589 nodes, 1 iter) | 6.34 ms | 2.84 ms | 2.12 ms | 1.24 ms |
-↳ /JS | — | 0.45x | 0.33x | 0.20x |
-[ajv-validator/ajv](https://github.com/ajv-validator/ajv) → `purs-ajv`:<br>JSON Schema Draft-07 validation (4 schemas, 2,000 docs, 1 iter) | 1.19 ms | 0.58 ms | 0.47 ms | 0.35 ms |
-↳ /JS | — | 0.49x | 0.40x | 0.30x |
-[postcss/postcss](https://github.com/postcss/postcss) → `purs-postcss`:<br>CSS parse+transform+stringify (130.5 KB stylesheet, 1 iter) | 3.76 ms | 0.97 ms | 0.83 ms | 0.54 ms |
-↳ /JS | — | 0.26x | 0.22x | 0.14x |
-**Total** | <strong>242.34 ms</strong> | <strong>118.49 ms</strong> | <strong>64.13 ms</strong> | <strong>42.26 ms</strong> |
-↳ /JS | — | <strong>0.49x</strong> | <strong>0.26x</strong> | <strong>0.17x</strong> |
-↳ μ/JS | — | <strong>0.54x</strong> | <strong>0.34x</strong> | <strong>0.24x</strong> |
-↳ Q₂/JS | — | <strong>0.48x</strong> | <strong>0.33x</strong> | <strong>0.20x</strong> |
-↳ Q₄/JS | — | <strong>1.00x</strong> | <strong>0.50x</strong> | <strong>0.39x</strong> |
-↳ G/JS | — | <strong>0.49x</strong> | <strong>0.33x</strong> | <strong>0.22x</strong> |
+[prettier/prettier](https://github.com/prettier/prettier) → `purs-prettier`:<br>Doc IR formatter (JSON+TS @ width 80 & 40, exact parity) | 231.81 ms | 113.10 ms | 62.48 ms | 38.39 ms |
+↳ /JS | — | 0.49x | 0.27x | 0.17x |
+[markedjs/marked](https://github.com/markedjs/marked) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 5.93 ms | 5.89 ms | 2.41 ms | 1.65 ms |
+↳ /JS | — | 0.99x | 0.41x | 0.28x |
+[acornjs/acorn](https://github.com/acornjs/acorn) → `purs-acorn`:<br>ES2022 ESTree parse (150.8 KB bundle, 30,589 nodes, 1 iter) | 6.69 ms | 2.98 ms | 2.20 ms | 1.24 ms |
+↳ /JS | — | 0.45x | 0.33x | 0.19x |
+[ajv-validator/ajv](https://github.com/ajv-validator/ajv) → `purs-ajv`:<br>JSON Schema Draft-07 validation (4 schemas, 2,000 docs, 1 iter) | 1.20 ms | 0.59 ms | 0.49 ms | 0.48 ms |
+↳ /JS | — | 0.49x | 0.41x | 0.40x |
+[postcss/postcss](https://github.com/postcss/postcss) → `purs-postcss`:<br>CSS parse+transform+stringify (130.5 KB stylesheet, 1 iter) | 3.69 ms | 0.91 ms | 0.65 ms | 0.52 ms |
+↳ /JS | — | 0.25x | 0.18x | 0.14x |
+**Total** | <strong>249.31 ms</strong> | <strong>123.47 ms</strong> | <strong>68.23 ms</strong> | <strong>42.28 ms</strong> |
+↳ /JS | — | <strong>0.50x</strong> | <strong>0.27x</strong> | <strong>0.17x</strong> |
+↳ μ/JS | — | <strong>0.53x</strong> | <strong>0.32x</strong> | <strong>0.23x</strong> |
+↳ Q₂/JS | — | <strong>0.49x</strong> | <strong>0.33x</strong> | <strong>0.19x</strong> |
+↳ Q₄/JS | — | <strong>0.99x</strong> | <strong>0.41x</strong> | <strong>0.40x</strong> |
+↳ G/JS | — | <strong>0.48x</strong> | <strong>0.30x</strong> | <strong>0.22x</strong> |
 
 </details>
 
 #### From Rust
 
-![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (lower is better)](docs/assets/charts/rewrites-rust.svg?v=e3dfe4e0)
+![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (lower is better)](docs/assets/charts/rewrites-rust.svg?v=eeaa0a6b)
 
-![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (ratio vs Rust, lower is better)](docs/assets/charts/rewrites-rust-ratio-rust.svg?v=7caa3f24)
+![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (ratio vs Rust, lower is better)](docs/assets/charts/rewrites-rust-ratio-rust.svg?v=143749b7)
 
 <details>
 <summary>Detailed results</summary>
@@ -5402,29 +5402,29 @@ Tool | Hand-written Rust<br>↓<br>rustc -O3 | Hand-written PureScript<br>↓<br
 --- | --- | --- | --- |
 | | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
 | | | | <div align="center">**WIP**<br>↓</div> |
-[serde-rs/json](https://github.com/serde-rs/json) → `purs-json`:<br>DOM parse+stringify (twitter + citm + canada, 1 iter) | 11.40 ms | 26.73 ms | 24.97 ms |
-↳ /Rust | — | 2.35x | 2.19x |
-[pulldown-cmark/pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 0.63 ms | 2.70 ms | 2.08 ms |
-↳ /Rust | — | 4.29x | 3.31x |
-[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv) → `purs-csv`:<br>Streaming CSV parse (4.09 MB / 60k rows, 1 iter) | 2.91 ms | 15.33 ms | 7.24 ms |
-↳ /Rust | — | 5.26x | 2.49x |
+[serde-rs/json](https://github.com/serde-rs/json) → `purs-json`:<br>DOM parse+stringify (twitter + citm + canada, 1 iter) | 12.04 ms | 17.12 ms | 11.38 ms |
+↳ /Rust | — | 1.42x | 0.95x |
+[pulldown-cmark/pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 0.62 ms | 2.41 ms | 1.65 ms |
+↳ /Rust | — | 3.86x | 2.64x |
+[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv) → `purs-csv`:<br>Streaming CSV parse (4.09 MB / 60k rows, 1 iter) | 2.98 ms | 3.49 ms | 1.57 ms |
+↳ /Rust | — | 1.17x | 0.53x |
 | | | | <div align="center">**TODO**<br>↓</div> |
 [oxc-project/oxc](https://github.com/oxc-project/oxc)<br>(JS/TS parser & linter: compact AST layouts, tight lexer tables, cache-friendly walks) | (TODO) | (TODO) | (TODO) |
 [parcel-bundler/lightningcss](https://github.com/parcel-bundler/lightningcss)<br>(CSS parser, minifier & bundler: huge enum ASTs, bitflags, color/calc constant folding) | (TODO) | (TODO) | (TODO) |
-**Total** | <strong>14.94 ms</strong> | <strong>44.76 ms</strong> | <strong>34.30 ms</strong> |
-↳ /Rust | — | <strong>3.00x</strong> | <strong>2.30x</strong> |
-↳ μ/Rust | — | <strong>3.97x</strong> | <strong>2.66x</strong> |
-↳ Q₂/Rust | — | <strong>4.29x</strong> | <strong>2.49x</strong> |
-↳ Q₄/Rust | — | <strong>5.26x</strong> | <strong>3.31x</strong> |
-↳ G/Rust | — | <strong>3.76x</strong> | <strong>2.62x</strong> |
+**Total** | <strong>15.64 ms</strong> | <strong>23.02 ms</strong> | <strong>14.60 ms</strong> |
+↳ /Rust | — | <strong>1.47x</strong> | <strong>0.93x</strong> |
+↳ μ/Rust | — | <strong>2.15x</strong> | <strong>1.37x</strong> |
+↳ Q₂/Rust | — | <strong>1.42x</strong> | <strong>0.95x</strong> |
+↳ Q₄/Rust | — | <strong>3.86x</strong> | <strong>2.64x</strong> |
+↳ G/Rust | — | <strong>1.86x</strong> | <strong>1.10x</strong> |
 
 </details>
 
 #### From C / C++
 
-![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written C / C++ (lower is better)](docs/assets/charts/rewrites-c.svg?v=6e667f14)
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written C / C++ (lower is better)](docs/assets/charts/rewrites-c.svg?v=7c2a70fb)
 
-![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written C / C++ (ratio vs C, lower is better)](docs/assets/charts/rewrites-c-ratio-c.svg?v=8b0d5dd7)
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written C / C++ (ratio vs C, lower is better)](docs/assets/charts/rewrites-c-ratio-c.svg?v=dbd7ccc8)
 
 <details>
 <summary>Detailed results</summary>
@@ -5433,28 +5433,28 @@ Tool | Hand-written C / C++<br>↓<br>clang -O3 | Hand-written PureScript<br>↓
 --- | --- | --- | --- | --- |
 | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
 | | | <div align="center">**WIP**<br>↓</div> | | |
-[ebiggers/libdeflate](https://github.com/ebiggers/libdeflate) / [madler/zlib](https://github.com/madler/zlib) → `purs-deflate`:<br>DEFLATE/gzip L6 roundtrip+CRC32 (50.5 KiB, 1 iter; `libdeflate` ref, `zlib` = 0.86 ms) | 0.29 ms | 2.59 ms | 1.42 ms | 1.24 ms |
-↳ /C | — | 8.90x | 4.88x | 4.24x |
-[lz4/lz4](https://github.com/lz4/lz4) → `purs-lz4`:<br>LZ4 frame roundtrip+xxHash32 (512 KiB, 1 iter) | 0.45 ms | 6.23 ms | 1.86 ms | 1.74 ms |
-↳ /C | — | 13.69x | 4.09x | 3.82x |
-[lvandeve/lodepng](https://github.com/lvandeve/lodepng) → `purs-lodepng`:<br>PNG encode+decode+CRC32 (256x256 RGBA8, 1 iter in-RAM) | 6.87 ms | 6.28 ms | 4.05 ms | 2.38 ms |
-↳ /C | — | 0.91x | 0.59x | 0.35x |
-[simdjson/simdjson](https://github.com/simdjson/simdjson) → `purs-simdjson`:<br>Flat-tape JSON parse+walk (twitter + citm + canada, 1 iter) | 2.44 ms | 10.26 ms | 6.37 ms | 5.52 ms |
-↳ /C | — | 4.21x | 2.61x | 2.26x |
+[ebiggers/libdeflate](https://github.com/ebiggers/libdeflate) / [madler/zlib](https://github.com/madler/zlib) → `purs-deflate`:<br>DEFLATE/gzip L6 roundtrip+CRC32 (50.5 KiB, 1 iter; `libdeflate` ref, `zlib` = 0.94 ms) | 0.30 ms | 2.92 ms | 1.59 ms | 1.31 ms |
+↳ /C | — | 9.78x | 5.33x | 4.37x |
+[lz4/lz4](https://github.com/lz4/lz4) → `purs-lz4`:<br>LZ4 frame roundtrip+xxHash32 (512 KiB, 1 iter) | 0.50 ms | 6.54 ms | 1.80 ms | 1.73 ms |
+↳ /C | — | 13.11x | 3.61x | 3.47x |
+[lvandeve/lodepng](https://github.com/lvandeve/lodepng) → `purs-lodepng`:<br>PNG encode+decode+CRC32 (256x256 RGBA8, 1 iter in-RAM) | 7.16 ms | 6.40 ms | 4.21 ms | 2.31 ms |
+↳ /C | — | 0.89x | 0.59x | 0.32x |
+[simdjson/simdjson](https://github.com/simdjson/simdjson) → `purs-simdjson`:<br>Flat-tape JSON parse+walk (twitter + citm + canada, 1 iter) | 2.47 ms | 7.80 ms | 5.15 ms | 3.67 ms |
+↳ /C | — | 3.16x | 2.09x | 1.49x |
 | | | <div align="center">**TODO**<br>↓</div> | | |
 [lua/lua](https://github.com/lua/lua)<br>(Lua 5.4 parser & register VM: bytecode dispatch loop, tagged values, hash tables, closures) | (TODO) | (TODO) | (TODO) | (TODO) |
-**Total** | <strong>10.05 ms</strong> | <strong>25.36 ms</strong> | <strong>13.70 ms</strong> | <strong>10.87 ms</strong> |
-↳ /C | — | <strong>2.52x</strong> | <strong>1.36x</strong> | <strong>1.08x</strong> |
-↳ μ/C | — | <strong>6.93x</strong> | <strong>3.04x</strong> | <strong>2.67x</strong> |
-↳ Q₂/C | — | <strong>6.55x</strong> | <strong>3.35x</strong> | <strong>3.04x</strong> |
-↳ Q₄/C | — | <strong>13.69x</strong> | <strong>4.88x</strong> | <strong>4.24x</strong> |
-↳ G/C | — | <strong>4.65x</strong> | <strong>2.35x</strong> | <strong>1.89x</strong> |
+**Total** | <strong>10.43 ms</strong> | <strong>23.67 ms</strong> | <strong>12.76 ms</strong> | <strong>9.03 ms</strong> |
+↳ /C | — | <strong>2.27x</strong> | <strong>1.22x</strong> | <strong>0.87x</strong> |
+↳ μ/C | — | <strong>6.73x</strong> | <strong>2.90x</strong> | <strong>2.41x</strong> |
+↳ Q₂/C | — | <strong>6.47x</strong> | <strong>2.85x</strong> | <strong>2.48x</strong> |
+↳ Q₄/C | — | <strong>13.11x</strong> | <strong>5.33x</strong> | <strong>4.37x</strong> |
+↳ G/C | — | <strong>4.36x</strong> | <strong>2.20x</strong> | <strong>1.64x</strong> |
 
 </details>
 
 #### From Python
 
-![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Python (lower is better)](docs/assets/charts/rewrites-python.svg?v=7af88a38)
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Python (lower is better)](docs/assets/charts/rewrites-python.svg?v=0e8772a2)
 
 ![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Python (ratio vs Python, lower is better)](docs/assets/charts/rewrites-python-ratio-python.svg?v=df57bb50)
 
@@ -5465,20 +5465,20 @@ Tool | Hand-written Python<br>↓<br>CPython | Hand-written PureScript<br>↓<br
 --- | --- | --- | --- | --- |
 | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
 | | | <div align="center">**WIP**<br>↓</div> | | |
-[pygments/pygments](https://github.com/pygments/pygments) → `purs-pygments`:<br>Syntax highlighting HTML (100.7 KB Py+JSON+JS corpus, 1 iter) | 57.75 ms | 3.20 ms | 2.29 ms | 2.55 ms |
-↳ /Python | — | 0.06x | 0.04x | 0.04x |
-[pallets/jinja](https://github.com/pallets/jinja) → `purs-jinja`:<br>Jinja2 template rendering (base+partials+macros+240 items, 151 KB HTML, 1 iter) | 4.89 ms | 1.50 ms | 1.62 ms | 1.26 ms |
-↳ /Python | — | 0.31x | 0.33x | 0.26x |
-[yaml/pyyaml](https://github.com/yaml/pyyaml) → `purs-symfony-yaml`:<br>YAML parse+dump (40 KB, 3 docs / 4,028 nodes, 1 iter; `SafeLoader` ref, C `CSafeLoader` = 12.12 ms) | 95.74 ms | 3.68 ms | 8.39 ms | 3.59 ms |
+[pygments/pygments](https://github.com/pygments/pygments) → `purs-pygments`:<br>Syntax highlighting HTML (100.7 KB Py+JSON+JS corpus, 1 iter) | 58.13 ms | 3.32 ms | 1.95 ms | 2.22 ms |
+↳ /Python | — | 0.06x | 0.03x | 0.04x |
+[pallets/jinja](https://github.com/pallets/jinja) → `purs-jinja`:<br>Jinja2 template rendering (base+partials+macros+240 items, 151 KB HTML, 1 iter) | 4.94 ms | 1.59 ms | 1.42 ms | 1.27 ms |
+↳ /Python | — | 0.32x | 0.29x | 0.26x |
+[yaml/pyyaml](https://github.com/yaml/pyyaml) → `purs-symfony-yaml`:<br>YAML parse+dump (40 KB, 3 docs / 4,028 nodes, 1 iter; `SafeLoader` ref, C `CSafeLoader` = 12.74 ms) | 100.94 ms | 3.96 ms | 8.93 ms | 3.56 ms |
 ↳ /Python | — | 0.04x | 0.09x | 0.04x |
-[psf/black](https://github.com/psf/black) → `purs-black`:<br>Python 3 CST/AST formatter (85.3 KB codebase, line_length=88, 1 iter) | 470.79 ms | 5.84 ms | 15.81 ms | 5.70 ms |
+[psf/black](https://github.com/psf/black) → `purs-black`:<br>Python 3 CST/AST formatter (85.3 KB codebase, line_length=88, 1 iter) | 492.49 ms | 6.75 ms | 16.19 ms | 5.10 ms |
 ↳ /Python | — | 0.01x | 0.03x | 0.01x |
-**Total** | <strong>629.17 ms</strong> | <strong>14.20 ms</strong> | <strong>28.11 ms</strong> | <strong>13.09 ms</strong> |
+**Total** | <strong>656.50 ms</strong> | <strong>15.63 ms</strong> | <strong>28.49 ms</strong> | <strong>12.15 ms</strong> |
 ↳ /Python | — | <strong>0.02x</strong> | <strong>0.04x</strong> | <strong>0.02x</strong> |
-↳ μ/Python | — | <strong>0.10x</strong> | <strong>0.12x</strong> | <strong>0.09x</strong> |
+↳ μ/Python | — | <strong>0.11x</strong> | <strong>0.11x</strong> | <strong>0.08x</strong> |
 ↳ Q₂/Python | — | <strong>0.05x</strong> | <strong>0.06x</strong> | <strong>0.04x</strong> |
-↳ Q₄/Python | — | <strong>0.31x</strong> | <strong>0.33x</strong> | <strong>0.26x</strong> |
-↳ G/Python | — | <strong>0.05x</strong> | <strong>0.08x</strong> | <strong>0.05x</strong> |
+↳ Q₄/Python | — | <strong>0.32x</strong> | <strong>0.29x</strong> | <strong>0.26x</strong> |
+↳ G/Python | — | <strong>0.06x</strong> | <strong>0.07x</strong> | <strong>0.04x</strong> |
 
 </details>
 
