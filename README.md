@@ -5482,6 +5482,21 @@ Tool | Hand-written Python<br>↓<br>CPython | Hand-written PureScript<br>↓<br
 
 </details>
 
+#### From Haskell
+
+<details>
+<summary>Planned targets (TODO) & independent third-party studies</summary>
+
+Tool | Hand-written Haskell<br>↓<br>GHC -O2 | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+--- | --- | --- | --- | --- |
+[lucasdicioccio/salmon](https://github.com/lucasdicioccio/salmon) (`salmon-core` `foldDag` + `DagCompact`)<br>(100k to 5M-node DAG folding: `Cofree`/`Lazy`/`Later` sharing, `Data.Map`/`Set`, open-addressing `STArray`/`STRef` tables, conflict detection; see independent 4-round study on one Xeon core in containers, median of 5 runs, vs upstream untuned GHC 9.10.3 `-O1` `Map`/`Cofree` fold: [round 1](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-study.html), [round 2](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-round-two.html), [round 4 PR #502](https://github.com/lucasdicioccio/salmon/pull/502): `1.02x` to `2.34x` faster at same layout `round1`, `1.47x` to `6.75x` faster and `3x` to `140x` less RAM with flat-array `DagCompact`, which compares two layouts as well as two compilers) | (TODO on M4) | (TODO) | (TODO) | (TODO on M4) |
+[jgm/pandoc](https://github.com/jgm/pandoc)<br>(Markdown/CommonMark to Pandoc AST to HTML & AST filters: large recursive ADTs, text ropes, multi-pass generic traversals) | (TODO) | (TODO) | (TODO) | (TODO) |
+[dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell)<br>(Dhall parser, typechecker & NbE normalizer: typed lambda-calculus evaluation, higher-order closures, capture-avoiding substitution, semantic hashing) | (TODO) | (TODO) | (TODO) | (TODO) |
+[koalaman/shellcheck](https://github.com/koalaman/shellcheck)<br>(POSIX/Bash combinator parser & static analyzer: backtracking parsers, large ASTs, rule-engine dataflow passes) | (TODO) | (TODO) | (TODO) | (TODO) |
+[hadolint/hadolint](https://github.com/hadolint/hadolint)<br>(Dockerfile parser & rule linter: incremental directives AST, rule matching, diagnostics) | (TODO) | (TODO) | (TODO) | (TODO) |
+
+</details>
+
 ### Compilation times...
 
 #### ... to anything
