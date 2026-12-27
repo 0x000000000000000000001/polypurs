@@ -5391,9 +5391,9 @@ Tool | Hand-written JS / TS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br
 
 #### From Rust
 
-![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (lower is better)](docs/assets/charts/rewrites-rust.svg?v=eeaa0a6b)
+![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (lower is better)](docs/assets/charts/rewrites-rust.svg?v=2cec08c2)
 
-![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (ratio vs Rust, lower is better)](docs/assets/charts/rewrites-rust-ratio-rust.svg?v=143749b7)
+![Rewrite benchmarks: PureScript Go & Rust vs hand-written Rust (ratio vs Rust, lower is better)](docs/assets/charts/rewrites-rust-ratio-rust.svg?v=15f01301)
 
 <details>
 <summary>Detailed results</summary>
@@ -5402,21 +5402,21 @@ Tool | Hand-written Rust<br>↓<br>rustc -O3 | Hand-written PureScript<br>↓<br
 --- | --- | --- | --- |
 | | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
 | | | | <div align="center">**WIP**<br>↓</div> |
-[serde-rs/json](https://github.com/serde-rs/json) → `purs-json`:<br>DOM parse+stringify (twitter + citm + canada, 1 iter) | 12.04 ms | 17.12 ms | 11.38 ms |
-↳ /Rust | — | 1.42x | 0.95x |
+[serde-rs/json](https://github.com/serde-rs/json) → `purs-json`:<br>DOM parse+stringify (twitter + citm + canada, 1 iter) | 11.99 ms | 17.91 ms | 11.75 ms |
+↳ /Rust | — | 1.49x | 0.98x |
 [pulldown-cmark/pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) → `purs-cmark`:<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 0.62 ms | 2.41 ms | 1.65 ms |
 ↳ /Rust | — | 3.86x | 2.64x |
-[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv) → `purs-csv`:<br>Streaming CSV parse (4.09 MB / 60k rows, 1 iter) | 2.98 ms | 3.49 ms | 1.57 ms |
-↳ /Rust | — | 1.17x | 0.53x |
+[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv) → `purs-csv`:<br>Streaming CSV parse (4.09 MB / 60k rows, 1 iter) | 3.04 ms | 7.37 ms | 2.84 ms |
+↳ /Rust | — | 2.42x | 0.93x |
 | | | | <div align="center">**TODO**<br>↓</div> |
 [oxc-project/oxc](https://github.com/oxc-project/oxc)<br>(JS/TS parser & linter: compact AST layouts, tight lexer tables, cache-friendly walks) | (TODO) | (TODO) | (TODO) |
 [parcel-bundler/lightningcss](https://github.com/parcel-bundler/lightningcss)<br>(CSS parser, minifier & bundler: huge enum ASTs, bitflags, color/calc constant folding) | (TODO) | (TODO) | (TODO) |
-**Total** | <strong>15.64 ms</strong> | <strong>23.02 ms</strong> | <strong>14.60 ms</strong> |
-↳ /Rust | — | <strong>1.47x</strong> | <strong>0.93x</strong> |
-↳ μ/Rust | — | <strong>2.15x</strong> | <strong>1.37x</strong> |
-↳ Q₂/Rust | — | <strong>1.42x</strong> | <strong>0.95x</strong> |
+**Total** | <strong>15.65 ms</strong> | <strong>27.69 ms</strong> | <strong>16.24 ms</strong> |
+↳ /Rust | — | <strong>1.77x</strong> | <strong>1.04x</strong> |
+↳ μ/Rust | — | <strong>2.59x</strong> | <strong>1.52x</strong> |
+↳ Q₂/Rust | — | <strong>2.42x</strong> | <strong>0.98x</strong> |
 ↳ Q₄/Rust | — | <strong>3.86x</strong> | <strong>2.64x</strong> |
-↳ G/Rust | — | <strong>1.86x</strong> | <strong>1.10x</strong> |
+↳ G/Rust | — | <strong>2.41x</strong> | <strong>1.34x</strong> |
 
 </details>
 
