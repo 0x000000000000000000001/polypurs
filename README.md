@@ -5307,9 +5307,9 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 --- | --- | --- | --- |
 | | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
 | | | | <div align="center">**WIP**<br>↓</div> |
-[symfony/expression-language](https://github.com/symfony/expression-language) → [`purs-symfony-expression-language`](rewrites/purs-symfony-expression-language):<br>8 ops, JIT OFF | 237.71 μs | 68.97 μs | 47.13 μs |
+[symfony/expression-language](https://github.com/symfony/expression-language) ([rewrite](rewrites/purs-symfony-expression-language)):<br>8 ops, JIT OFF | 237.71 μs | 68.97 μs | 47.13 μs |
 ↳ /PHP | — | 0.29x | 0.20x |
-[symfony/expression-language](https://github.com/symfony/expression-language) → [`purs-symfony-expression-language`](rewrites/purs-symfony-expression-language):<br>8 ops, JIT ON | 164.85 μs | 63.57 μs | 45.46 μs |
+[symfony/expression-language](https://github.com/symfony/expression-language) ([rewrite](rewrites/purs-symfony-expression-language)):<br>8 ops, JIT ON | 164.85 μs | 63.57 μs | 45.46 μs |
 ↳ /PHP | — | 0.39x | 0.28x |
 | | | | <div align="center">**TODO**<br>↓</div> |
 [symfony/routing](https://github.com/symfony/routing) (radix/regex URL matcher: string slicing, prefix trees, zero-alloc dispatch) | (TODO) | (TODO) | (TODO) |
@@ -5339,11 +5339,11 @@ Tool | Hand-written Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[p
 --- | --- | --- | --- | --- |
 |  |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
 |  |  | <div align="center">**WIP**<br>↓</div> |  |  |
-[yuin/goldmark](https://github.com/yuin/goldmark) → [`purs-cmark`](rewrites/purs-cmark):<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 3.05 ms | 5.52 ms | 2.00 ms | 0.90 ms |
+[yuin/goldmark](https://github.com/yuin/goldmark) ([rewrite](rewrites/purs-cmark)):<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 3.05 ms | 5.52 ms | 2.00 ms | 0.90 ms |
 ↳ /Go | — | 1.81x | 0.65x | 0.29x |
-[pelletier/go-toml](https://github.com/pelletier/go-toml) → [`purs-toml`](rewrites/purs-toml):<br>TOML v1.0 parse+encode (37.7 KB, 1 iter) | 0.81 ms | 1.11 ms | 0.79 ms | 0.67 ms |
+[pelletier/go-toml](https://github.com/pelletier/go-toml) ([rewrite](rewrites/purs-toml)):<br>TOML v1.0 parse+encode (37.7 KB, 1 iter) | 0.81 ms | 1.11 ms | 0.79 ms | 0.67 ms |
 ↳ /Go | — | 1.37x | 0.97x | 0.83x |
-[itchyny/gojq](https://github.com/itchyny/gojq) → [`purs-jq`](rewrites/purs-jq):<br>4-query suite (orders agg, tree walk, VM qsort, paths) | 5.82 ms | 65.10 ms | 8.59 ms | 6.15 ms |
+[itchyny/gojq](https://github.com/itchyny/gojq) ([rewrite](rewrites/purs-jq)):<br>4-query suite (orders agg, tree walk, VM qsort, paths) | 5.82 ms | 65.10 ms | 8.59 ms | 6.15 ms |
 ↳ /Go | — | 11.18x | 1.48x | 1.06x |
 |  |  | <div align="center">**TODO**<br>↓</div> |  |  |
 [microsoft/typescript-go](https://github.com/microsoft/typescript-go) (TypeScript 7) → [typurs](https://github.com/0x000000000000000000001/typurs)<br>(TS lexer, parser, binder, checker, emitter: large ASTs, interning, multicore checking) | (WIP) | (TODO) | (TODO) | (WIP) |
@@ -5370,15 +5370,15 @@ Tool | Hand-written JS / TS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br
 --- | --- | --- | --- | --- |
 |  |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
 |  |  | <div align="center">**WIP**<br>↓</div> |  |  |
-[prettier/prettier](https://github.com/prettier/prettier) → [`purs-prettier`](rewrites/purs-prettier):<br>Doc IR formatter (JSON+TS @ width 80 & 40, exact parity) | 252.62 ms | 119.64 ms | 56.62 ms | 39.82 ms |
+[prettier/prettier](https://github.com/prettier/prettier) ([rewrite](rewrites/purs-prettier)):<br>Doc IR formatter (JSON+TS @ width 80 & 40, exact parity) | 252.62 ms | 119.64 ms | 56.62 ms | 39.82 ms |
 ↳ /JS | — | 0.47x | 0.22x | 0.16x |
-[markedjs/marked](https://github.com/markedjs/marked) → [`purs-cmark`](rewrites/purs-cmark):<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 6.12 ms | 5.52 ms | 2.00 ms | 0.90 ms |
+[markedjs/marked](https://github.com/markedjs/marked) ([rewrite](rewrites/purs-cmark)):<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 6.12 ms | 5.52 ms | 2.00 ms | 0.90 ms |
 ↳ /JS | — | 0.90x | 0.33x | 0.15x |
-[acornjs/acorn](https://github.com/acornjs/acorn) → [`purs-acorn`](rewrites/purs-acorn):<br>ES2022 ESTree parse (150.8 KB bundle, 30,589 nodes, 1 iter) | 6.87 ms | 3.02 ms | 2.34 ms | 1.04 ms |
+[acornjs/acorn](https://github.com/acornjs/acorn) ([rewrite](rewrites/purs-acorn)):<br>ES2022 ESTree parse (150.8 KB bundle, 30,589 nodes, 1 iter) | 6.87 ms | 3.02 ms | 2.34 ms | 1.04 ms |
 ↳ /JS | — | 0.44x | 0.34x | 0.15x |
-[ajv-validator/ajv](https://github.com/ajv-validator/ajv) → [`purs-ajv`](rewrites/purs-ajv):<br>JSON Schema Draft-07 validation (4 schemas, 2,000 docs, 1 iter) | 1.27 ms | 0.61 ms | 0.50 ms | 0.48 ms |
+[ajv-validator/ajv](https://github.com/ajv-validator/ajv) ([rewrite](rewrites/purs-ajv)):<br>JSON Schema Draft-07 validation (4 schemas, 2,000 docs, 1 iter) | 1.27 ms | 0.61 ms | 0.50 ms | 0.48 ms |
 ↳ /JS | — | 0.48x | 0.40x | 0.38x |
-[postcss/postcss](https://github.com/postcss/postcss) → [`purs-postcss`](rewrites/purs-postcss):<br>CSS parse+transform+stringify (130.5 KB stylesheet, 1 iter) | 3.86 ms | 0.87 ms | 0.77 ms | 0.51 ms |
+[postcss/postcss](https://github.com/postcss/postcss) ([rewrite](rewrites/purs-postcss)):<br>CSS parse+transform+stringify (130.5 KB stylesheet, 1 iter) | 3.86 ms | 0.87 ms | 0.77 ms | 0.51 ms |
 ↳ /JS | — | 0.23x | 0.20x | 0.13x |
 **Total** | <strong>270.73 ms</strong> | <strong>129.66 ms</strong> | <strong>62.23 ms</strong> | <strong>42.75 ms</strong> |
 ↳ /JS | — | <strong>0.48x</strong> | <strong>0.23x</strong> | <strong>0.16x</strong> |
@@ -5402,11 +5402,11 @@ Tool | Hand-written Rust<br>↓<br>rustc -O3 | Hand-written PureScript<br>↓<br
 --- | --- | --- | --- |
 |  |  |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
 |  |  |  | <div align="center">**WIP**<br>↓</div> |
-[serde-rs/json](https://github.com/serde-rs/json) → [`purs-json`](rewrites/purs-json):<br>DOM parse+stringify (twitter + citm + canada, 1 iter) | 12.03 ms | 15.64 ms | 11.68 ms |
+[serde-rs/json](https://github.com/serde-rs/json) ([rewrite](rewrites/purs-json)):<br>DOM parse+stringify (twitter + citm + canada, 1 iter) | 12.03 ms | 15.64 ms | 11.68 ms |
 ↳ /Rust | — | 1.30x | 0.97x |
-[pulldown-cmark/pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) → [`purs-cmark`](rewrites/purs-cmark):<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 0.65 ms | 2.00 ms | 0.90 ms |
+[pulldown-cmark/pulldown-cmark](https://github.com/pulldown-cmark/pulldown-cmark) ([rewrite](rewrites/purs-cmark)):<br>CommonMark 0.31.2 (115 KB corpus, 1 iter) | 0.65 ms | 2.00 ms | 0.90 ms |
 ↳ /Rust | — | 3.06x | 1.38x |
-[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv) → [`purs-csv`](rewrites/purs-csv):<br>Streaming CSV parse (4.09 MB / 60k rows, 1 iter) | 3.03 ms | 5.97 ms | 2.67 ms |
+[BurntSushi/rust-csv](https://github.com/BurntSushi/rust-csv) ([rewrite](rewrites/purs-csv)):<br>Streaming CSV parse (4.09 MB / 60k rows, 1 iter) | 3.03 ms | 5.97 ms | 2.67 ms |
 ↳ /Rust | — | 1.97x | 0.88x |
 |  |  |  | <div align="center">**TODO**<br>↓</div> |
 [oxc-project/oxc](https://github.com/oxc-project/oxc)<br>(JS/TS parser & linter: compact AST layouts, tight lexer tables, cache-friendly walks) | (TODO) | (TODO) | (TODO) |
@@ -5433,13 +5433,13 @@ Tool | Hand-written C / C++<br>↓<br>clang -O3 | Hand-written PureScript<br>↓
 --- | --- | --- | --- | --- |
 |  |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
 |  |  | <div align="center">**WIP**<br>↓</div> |  |  |
-[ebiggers/libdeflate](https://github.com/ebiggers/libdeflate) / [madler/zlib](https://github.com/madler/zlib) → [`purs-deflate`](rewrites/purs-deflate):<br>DEFLATE/gzip L6 roundtrip+CRC32 (54.5 KiB, 1 iter; `libdeflate` ref, `zlib` = 1.08 ms) | 0.37 ms | 2.33 ms | 1.45 ms | 0.85 ms |
+[ebiggers/libdeflate](https://github.com/ebiggers/libdeflate) / [madler/zlib](https://github.com/madler/zlib) ([rewrite](rewrites/purs-deflate)):<br>DEFLATE/gzip L6 roundtrip+CRC32 (54.5 KiB, 1 iter; `libdeflate` ref, `zlib` = 1.08 ms) | 0.37 ms | 2.33 ms | 1.45 ms | 0.85 ms |
 ↳ /C | — | 6.23x | 3.88x | 2.26x |
-[lz4/lz4](https://github.com/lz4/lz4) → [`purs-lz4`](rewrites/purs-lz4):<br>LZ4 frame roundtrip+xxHash32 (512 KiB, 1 iter) | 0.50 ms | 5.73 ms | 1.94 ms | 0.82 ms |
+[lz4/lz4](https://github.com/lz4/lz4) ([rewrite](rewrites/purs-lz4)):<br>LZ4 frame roundtrip+xxHash32 (512 KiB, 1 iter) | 0.50 ms | 5.73 ms | 1.94 ms | 0.82 ms |
 ↳ /C | — | 11.43x | 3.87x | 1.64x |
-[lvandeve/lodepng](https://github.com/lvandeve/lodepng) → [`purs-lodepng`](rewrites/purs-lodepng):<br>PNG encode+decode+CRC32 (256x256 RGBA8, 1 iter in-RAM) | 7.61 ms | 6.08 ms | 4.12 ms | 2.24 ms |
+[lvandeve/lodepng](https://github.com/lvandeve/lodepng) ([rewrite](rewrites/purs-lodepng)):<br>PNG encode+decode+CRC32 (256x256 RGBA8, 1 iter in-RAM) | 7.61 ms | 6.08 ms | 4.12 ms | 2.24 ms |
 ↳ /C | — | 0.80x | 0.54x | 0.29x |
-[simdjson/simdjson](https://github.com/simdjson/simdjson) → [`purs-simdjson`](rewrites/purs-simdjson):<br>Flat-tape JSON parse+walk (twitter + citm + canada, 1 iter) | 2.48 ms | 7.73 ms | 5.30 ms | 3.45 ms |
+[simdjson/simdjson](https://github.com/simdjson/simdjson) ([rewrite](rewrites/purs-simdjson)):<br>Flat-tape JSON parse+walk (twitter + citm + canada, 1 iter) | 2.48 ms | 7.73 ms | 5.30 ms | 3.45 ms |
 ↳ /C | — | 3.12x | 2.14x | 1.39x |
 |  |  | <div align="center">**TODO**<br>↓</div> |  |  |
 [lua/lua](https://github.com/lua/lua)<br>(Lua 5.4 parser & register VM: bytecode dispatch loop, tagged values, hash tables, closures) | (TODO) | (TODO) | (TODO) | (TODO) |
@@ -5465,13 +5465,13 @@ Tool | Hand-written Python<br>↓<br>CPython | Hand-written PureScript<br>↓<br
 --- | --- | --- | --- | --- |
 |  |  | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |  |  |
 |  |  | <div align="center">**WIP**<br>↓</div> |  |  |
-[pygments/pygments](https://github.com/pygments/pygments) → [`purs-pygments`](rewrites/purs-pygments):<br>Syntax highlighting HTML (100.7 KB Py+JSON+JS corpus, 1 iter) | 59.73 ms | 3.09 ms | 2.03 ms | 1.53 ms |
+[pygments/pygments](https://github.com/pygments/pygments) ([rewrite](rewrites/purs-pygments)):<br>Syntax highlighting HTML (100.7 KB Py+JSON+JS corpus, 1 iter) | 59.73 ms | 3.09 ms | 2.03 ms | 1.53 ms |
 ↳ /Python | — | 0.05x | 0.03x | 0.03x |
-[pallets/jinja](https://github.com/pallets/jinja) → [`purs-jinja`](rewrites/purs-jinja):<br>Jinja2 template rendering (base+partials+macros+240 items, 151 KB HTML, 1 iter) | 5.17 ms | 1.59 ms | 1.33 ms | 1.28 ms |
+[pallets/jinja](https://github.com/pallets/jinja) ([rewrite](rewrites/purs-jinja)):<br>Jinja2 template rendering (base+partials+macros+240 items, 151 KB HTML, 1 iter) | 5.17 ms | 1.59 ms | 1.33 ms | 1.28 ms |
 ↳ /Python | — | 0.31x | 0.26x | 0.25x |
-[yaml/pyyaml](https://github.com/yaml/pyyaml) → [`purs-symfony-yaml`](rewrites/purs-symfony-yaml):<br>YAML parse+dump (40 KB, 3 docs / 4,028 nodes, 1 iter; `SafeLoader` ref, C `CSafeLoader` = 12.83 ms) | 100.74 ms | 3.99 ms | 2.91 ms | 3.73 ms |
+[yaml/pyyaml](https://github.com/yaml/pyyaml) ([rewrite](rewrites/purs-symfony-yaml)):<br>YAML parse+dump (40 KB, 3 docs / 4,028 nodes, 1 iter; `SafeLoader` ref, C `CSafeLoader` = 12.83 ms) | 100.74 ms | 3.99 ms | 2.91 ms | 3.73 ms |
 ↳ /Python | — | 0.04x | 0.03x | 0.04x |
-[psf/black](https://github.com/psf/black) → [`purs-black`](rewrites/purs-black):<br>Python 3 CST/AST formatter (85.3 KB codebase, line_length=88, 1 iter) | 574.15 ms | 7.26 ms | 7.11 ms | 5.34 ms |
+[psf/black](https://github.com/psf/black) ([rewrite](rewrites/purs-black)):<br>Python 3 CST/AST formatter (85.3 KB codebase, line_length=88, 1 iter) | 574.15 ms | 7.26 ms | 7.11 ms | 5.34 ms |
 ↳ /Python | — | 0.01x | 0.01x | 0.01x |
 **Total** | <strong>739.79 ms</strong> | <strong>15.93 ms</strong> | <strong>13.38 ms</strong> | <strong>11.87 ms</strong> |
 ↳ /Python | — | <strong>0.02x</strong> | <strong>0.02x</strong> | <strong>0.02x</strong> |
@@ -5495,13 +5495,13 @@ Tool | Hand-written Haskell<br>↓<br>GHC -O2 | Hand-written PureScript<br>↓<b
 --- | --- | --- | --- | --- |
 | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
 | | | <div align="center">**WIP**<br>↓</div> | | |
-[lucasdicioccio/salmon](https://github.com/lucasdicioccio/salmon) → [`purs-salmon`](rewrites/purs-salmon):<br>8-graph 100k-node + `dense32` DAG fold (`DagCompact` flat-array vs GHC `salmon-core`, comparing two layouts as well as compilers; same-layout `round1`: `gopurs` 8101.70 ms / 0.66x, `purust` 11767.69 ms / 0.96x, `purjs` 6/8 due to 8 MB stack limit; see independent Xeon study [round 1](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-study.html), [round 2](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-round-two.html), [round 4 PR #502](https://github.com/lucasdicioccio/salmon/pull/502)) | 12267.01 ms | 2185.88 ms | 4462.98 ms | 6310.04 ms |
+[lucasdicioccio/salmon](https://github.com/lucasdicioccio/salmon) ([rewrite](rewrites/purs-salmon)):<br>8-graph 100k-node + `dense32` DAG fold (`DagCompact` flat-array vs GHC `salmon-core`, comparing two layouts as well as compilers; same-layout `round1`: `gopurs` 8101.70 ms / 0.66x, `purust` 11767.69 ms / 0.96x, `purjs` 6/8 due to 8 MB stack limit; see independent Xeon study [round 1](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-study.html), [round 2](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-round-two.html), [round 4 PR #502](https://github.com/lucasdicioccio/salmon/pull/502)) | 12267.01 ms | 2185.88 ms | 4462.98 ms | 6310.04 ms |
 ↳ /Haskell | — | 0.18x | 0.36x | 0.51x |
-[jgm/pandoc](https://github.com/jgm/pandoc) → [`purs-pandoc`](rewrites/purs-pandoc):<br>CommonMark → Pandoc AST → 4-pass generic `walk`/`query` filters → HTML5 (12 docs, 142.8 KB MD → 364.8 KB HTML5, byte-exact parity, 1 iter) | 78.45 ms | 20.40 ms | 13.10 ms | 14.20 ms |
+[jgm/pandoc](https://github.com/jgm/pandoc) ([rewrite](rewrites/purs-pandoc)):<br>CommonMark → Pandoc AST → 4-pass generic `walk`/`query` filters → HTML5 (12 docs, 142.8 KB MD → 364.8 KB HTML5, byte-exact parity, 1 iter) | 78.45 ms | 20.40 ms | 13.10 ms | 14.20 ms |
 ↳ /Haskell | — | 0.26x | 0.17x | 0.18x |
-[dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell) → [`purs-dhall`](rewrites/purs-dhall):<br>Dhall parse + dependent typecheck + NbE normalize + canonical CBOR/SHA-256 semantic hash (8 programs, 5,527 B CBOR, bit-exact SHA-256 parity, 1 iter) | 18.06 ms | 2.47 ms | 2.76 ms | 4.19 ms |
+[dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell) ([rewrite](rewrites/purs-dhall)):<br>Dhall parse + dependent typecheck + NbE normalize + canonical CBOR/SHA-256 semantic hash (8 programs, 5,527 B CBOR, bit-exact SHA-256 parity, 1 iter) | 18.06 ms | 2.47 ms | 2.76 ms | 4.19 ms |
 ↳ /Haskell | — | 0.14x | 0.15x | 0.23x |
-[hadolint/hadolint](https://github.com/hadolint/hadolint) → [`purs-hadolint`](rewrites/purs-hadolint):<br>Dockerfile combinator parser + 65 `DL*` lint rules (30 Dockerfiles, 95.4 KB, 348 exact diags, 1 iter; `dl-only` ref without ShellCheck, full `hadolint` = 941.04 ms) | 138.19 ms | 17.25 ms | 9.41 ms | 7.95 ms |
+[hadolint/hadolint](https://github.com/hadolint/hadolint) ([rewrite](rewrites/purs-hadolint)):<br>Dockerfile combinator parser + 65 `DL*` lint rules (30 Dockerfiles, 95.4 KB, 348 exact diags, 1 iter; `dl-only` ref without ShellCheck, full `hadolint` = 941.04 ms) | 138.19 ms | 17.25 ms | 9.41 ms | 7.95 ms |
 ↳ /Haskell | — | 0.12x | 0.07x | 0.06x |
 | | | <div align="center">**TODO**<br>↓</div> | | |
 [koalaman/shellcheck](https://github.com/koalaman/shellcheck)<br>(POSIX/Bash combinator parser & static analyzer: backtracking parsers, large ASTs, rule-engine dataflow passes) | (TODO) | (TODO) | (TODO) | (TODO) |
