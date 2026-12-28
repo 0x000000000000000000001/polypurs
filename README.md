@@ -40,6 +40,7 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [From C / C++](#from-c--c)
   - [From Python](#from-python)
   - [From Haskell](#from-haskell)
+  - [From Blood](#from-blood)
 - [Compilation times](#compilation-times)
   - [... to anything](#-to-anything)
     - [Frontend (`purs` vs `iris` vs `mu` vs `bpurs`)](#frontend-purescript--corefn--tast-target-agnostic)
@@ -5512,6 +5513,22 @@ Tool | Hand-written Haskell<br>↓<br>GHC -O2 | Hand-written PureScript<br>↓<b
 ↳ Q₂/Haskell | — | <strong>0.16x</strong> | <strong>0.16x</strong> | <strong>0.21x</strong> |
 ↳ Q₄/Haskell | — | <strong>0.26x</strong> | <strong>0.36x</strong> | <strong>0.51x</strong> |
 ↳ G/Haskell | — | <strong>0.17x</strong> | <strong>0.16x</strong> | <strong>0.19x</strong> |
+
+</details>
+
+#### From Blood
+
+<details>
+<summary>Planned targets (TODO)</summary>
+
+Tool | Hand-written Blood<br>↓<br>blood build<br>(LLVM) | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
+--- | --- | --- | --- | --- |
+[anomalyco/blood (`bgrep`)](https://github.com/anomalyco/blood/tree/dev/apps/bgrep)<br>(recursive searcher: byte & regex scanning, line framing, multi-core chunking) | (TODO) | (TODO) | (TODO) | (TODO) |
+[anomalyco/blood (`bjq`)](https://github.com/anomalyco/blood/tree/dev/apps/bjq)<br>(JSON/NDJSON filter processor: streaming parser, filter VM, compact values) | (TODO) | (TODO) | (TODO) | (TODO) |
+[anomalyco/blood (`bawk2`)](https://github.com/anomalyco/blood/tree/dev/apps/bawk2)<br>(POSIX awk interpreter: typed register bytecode VM, ERE regex engine, associative arrays) | (TODO) | (TODO) | (TODO) | (TODO) |
+[anomalyco/blood (`bcsv`)](https://github.com/anomalyco/blood/tree/dev/apps/bcsv)<br>(RFC 4180 CSV/TSV processor: streaming state machine, field slicing, aggregations) | (TODO) | (TODO) | (TODO) | (TODO) |
+[anomalyco/blood (`bmd`)](https://github.com/anomalyco/blood/tree/dev/apps/bmd)<br>(Markdown to HTML5/ANSI renderer: two-phase block/inline parsing, AST passes, escaping) | (TODO) | (TODO) | (TODO) | (TODO) |
+[anomalyco/blood (`btoml`)](https://github.com/anomalyco/blood/tree/dev/apps/btoml)<br>(TOML 1.1/1.0 parser, query & formatter: lossless CST, tables, string escaping) | (TODO) | (TODO) | (TODO) | (TODO) |
 
 </details>
 
