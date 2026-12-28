@@ -1,0 +1,1512 @@
+# Deterministic TOML v1.0.0 benchmark and stress fixture (37.7 KB)
+# Exercises tables, arrays of tables, dotted keys, inline tables,
+# basic/literal/multiline strings, Unicode escapes, Int64, IEEE-754 floats,
+# booleans, and RFC 3339 date/time values.
+
+title = "polypurs TOML v1.0.0 benchmark corpus"
+version = 1
+max_i64 = 9_223_372_036_854_775_807
+min_i64 = -9_223_372_036_854_775_808
+pi = 3.141592653589793
+neg_zero = -0.0
+created = 2026-12-25T12:00:00.123456Z
+
+[services.svc_000]
+name = "service-000-\u00E9-\U0001F980"
+path = '/opt/services/svc_000/bin/server'
+port = 8000
+hex_mask = 0x1000
+ratio = 0.125
+enabled = true
+updated = 2026-12-25T00:00:00+02:00
+window.start = 2026-01-01
+window.cutoff = 00:00:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-0"]
+
+[services.svc_001]
+name = "service-001-\u00E9-\U0001F980"
+path = '/opt/services/svc_001/bin/server'
+port = 8001
+hex_mask = 0x1011
+ratio = 1.125
+enabled = false
+updated = 2026-12-25T01:01:07+02:00
+window.start = 2026-01-02
+window.cutoff = 01:01:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-1"]
+
+[services.svc_002]
+name = "service-002-\u00E9-\U0001F980"
+path = '/opt/services/svc_002/bin/server'
+port = 8002
+hex_mask = 0x1022
+ratio = 2.125
+enabled = true
+updated = 2026-12-25T02:02:14+02:00
+window.start = 2026-01-03
+window.cutoff = 02:02:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-2"]
+
+[services.svc_003]
+name = "service-003-\u00E9-\U0001F980"
+path = '/opt/services/svc_003/bin/server'
+port = 8003
+hex_mask = 0x1033
+ratio = 3.125
+enabled = false
+updated = 2026-12-25T03:03:21+02:00
+window.start = 2026-01-04
+window.cutoff = 03:03:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-3"]
+
+[services.svc_004]
+name = "service-004-\u00E9-\U0001F980"
+path = '/opt/services/svc_004/bin/server'
+port = 8004
+hex_mask = 0x1044
+ratio = 4.125
+enabled = true
+updated = 2026-12-25T04:04:28+02:00
+window.start = 2026-01-05
+window.cutoff = 04:04:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-1", "zone-4"]
+
+[services.svc_005]
+name = "service-005-\u00E9-\U0001F980"
+path = '/opt/services/svc_005/bin/server'
+port = 8005
+hex_mask = 0x1055
+ratio = 5.125
+enabled = false
+updated = 2026-12-25T05:05:35+02:00
+window.start = 2026-01-06
+window.cutoff = 05:05:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-2", "zone-0"]
+
+[services.svc_006]
+name = "service-006-\u00E9-\U0001F980"
+path = '/opt/services/svc_006/bin/server'
+port = 8006
+hex_mask = 0x1066
+ratio = 6.125
+enabled = true
+updated = 2026-12-25T06:06:42+02:00
+window.start = 2026-01-07
+window.cutoff = 06:06:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-0", "zone-1"]
+
+[services.svc_007]
+name = "service-007-\u00E9-\U0001F980"
+path = '/opt/services/svc_007/bin/server'
+port = 8007
+hex_mask = 0x1077
+ratio = 7.125
+enabled = false
+updated = 2026-12-25T07:07:49+02:00
+window.start = 2026-01-08
+window.cutoff = 07:07:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-1", "zone-2"]
+
+[services.svc_008]
+name = "service-008-\u00E9-\U0001F980"
+path = '/opt/services/svc_008/bin/server'
+port = 8008
+hex_mask = 0x1088
+ratio = 8.125
+enabled = true
+updated = 2026-12-25T08:08:56+02:00
+window.start = 2026-01-09
+window.cutoff = 08:08:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-2", "zone-3"]
+
+[services.svc_009]
+name = "service-009-\u00E9-\U0001F980"
+path = '/opt/services/svc_009/bin/server'
+port = 8009
+hex_mask = 0x1099
+ratio = 9.125
+enabled = false
+updated = 2026-12-25T09:09:03+02:00
+window.start = 2026-01-10
+window.cutoff = 09:09:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-0", "zone-4"]
+
+[services.svc_010]
+name = "service-010-\u00E9-\U0001F980"
+path = '/opt/services/svc_010/bin/server'
+port = 8010
+hex_mask = 0x10AA
+ratio = 10.125
+enabled = true
+updated = 2026-12-25T10:10:10+02:00
+window.start = 2026-01-11
+window.cutoff = 10:10:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-1", "zone-0"]
+
+[services.svc_011]
+name = "service-011-\u00E9-\U0001F980"
+path = '/opt/services/svc_011/bin/server'
+port = 8011
+hex_mask = 0x10BB
+ratio = 11.125
+enabled = false
+updated = 2026-12-25T11:11:17+02:00
+window.start = 2026-01-12
+window.cutoff = 11:11:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-2", "zone-1"]
+
+[services.svc_012]
+name = "service-012-\u00E9-\U0001F980"
+path = '/opt/services/svc_012/bin/server'
+port = 8012
+hex_mask = 0x10CC
+ratio = 12.125
+enabled = true
+updated = 2026-12-25T12:12:24+02:00
+window.start = 2026-01-13
+window.cutoff = 12:12:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-2"]
+
+[services.svc_013]
+name = "service-013-\u00E9-\U0001F980"
+path = '/opt/services/svc_013/bin/server'
+port = 8013
+hex_mask = 0x10DD
+ratio = 13.125
+enabled = false
+updated = 2026-12-25T13:13:31+02:00
+window.start = 2026-01-14
+window.cutoff = 13:13:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-3"]
+
+[services.svc_014]
+name = "service-014-\u00E9-\U0001F980"
+path = '/opt/services/svc_014/bin/server'
+port = 8014
+hex_mask = 0x10EE
+ratio = 14.125
+enabled = true
+updated = 2026-12-25T14:14:38+02:00
+window.start = 2026-01-15
+window.cutoff = 14:14:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-4"]
+
+[services.svc_015]
+name = "service-015-\u00E9-\U0001F980"
+path = '/opt/services/svc_015/bin/server'
+port = 8015
+hex_mask = 0x10FF
+ratio = 15.125
+enabled = false
+updated = 2026-12-25T15:15:45+02:00
+window.start = 2026-01-16
+window.cutoff = 15:15:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-0"]
+
+[services.svc_016]
+name = "service-016-\u00E9-\U0001F980"
+path = '/opt/services/svc_016/bin/server'
+port = 8016
+hex_mask = 0x1110
+ratio = 16.125
+enabled = true
+updated = 2026-12-25T16:16:52+02:00
+window.start = 2026-01-17
+window.cutoff = 16:16:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-1", "zone-1"]
+
+[services.svc_017]
+name = "service-017-\u00E9-\U0001F980"
+path = '/opt/services/svc_017/bin/server'
+port = 8017
+hex_mask = 0x1121
+ratio = 17.125
+enabled = false
+updated = 2026-12-25T17:17:59+02:00
+window.start = 2026-01-18
+window.cutoff = 17:17:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-2", "zone-2"]
+
+[services.svc_018]
+name = "service-018-\u00E9-\U0001F980"
+path = '/opt/services/svc_018/bin/server'
+port = 8018
+hex_mask = 0x1132
+ratio = 18.125
+enabled = true
+updated = 2026-12-25T18:18:06+02:00
+window.start = 2026-01-19
+window.cutoff = 18:18:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-0", "zone-3"]
+
+[services.svc_019]
+name = "service-019-\u00E9-\U0001F980"
+path = '/opt/services/svc_019/bin/server'
+port = 8019
+hex_mask = 0x1143
+ratio = 19.125
+enabled = false
+updated = 2026-12-25T19:19:13+02:00
+window.start = 2026-01-20
+window.cutoff = 19:19:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-1", "zone-4"]
+
+[services.svc_020]
+name = "service-020-\u00E9-\U0001F980"
+path = '/opt/services/svc_020/bin/server'
+port = 8020
+hex_mask = 0x1154
+ratio = 20.125
+enabled = true
+updated = 2026-12-25T20:20:20+02:00
+window.start = 2026-01-21
+window.cutoff = 20:20:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-2", "zone-0"]
+
+[services.svc_021]
+name = "service-021-\u00E9-\U0001F980"
+path = '/opt/services/svc_021/bin/server'
+port = 8021
+hex_mask = 0x1165
+ratio = 21.125
+enabled = false
+updated = 2026-12-25T21:21:27+02:00
+window.start = 2026-01-22
+window.cutoff = 21:21:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-0", "zone-1"]
+
+[services.svc_022]
+name = "service-022-\u00E9-\U0001F980"
+path = '/opt/services/svc_022/bin/server'
+port = 8022
+hex_mask = 0x1176
+ratio = 22.125
+enabled = true
+updated = 2026-12-25T22:22:34+02:00
+window.start = 2026-01-23
+window.cutoff = 22:22:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-1", "zone-2"]
+
+[services.svc_023]
+name = "service-023-\u00E9-\U0001F980"
+path = '/opt/services/svc_023/bin/server'
+port = 8023
+hex_mask = 0x1187
+ratio = 23.125
+enabled = false
+updated = 2026-12-25T23:23:41+02:00
+window.start = 2026-01-24
+window.cutoff = 23:23:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-2", "zone-3"]
+
+[services.svc_024]
+name = "service-024-\u00E9-\U0001F980"
+path = '/opt/services/svc_024/bin/server'
+port = 8024
+hex_mask = 0x1198
+ratio = 24.125
+enabled = true
+updated = 2026-12-25T00:24:48+02:00
+window.start = 2026-01-25
+window.cutoff = 00:24:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-4"]
+
+[services.svc_025]
+name = "service-025-\u00E9-\U0001F980"
+path = '/opt/services/svc_025/bin/server'
+port = 8025
+hex_mask = 0x11A9
+ratio = 25.125
+enabled = false
+updated = 2026-12-25T01:25:55+02:00
+window.start = 2026-01-26
+window.cutoff = 01:25:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-0"]
+
+[services.svc_026]
+name = "service-026-\u00E9-\U0001F980"
+path = '/opt/services/svc_026/bin/server'
+port = 8026
+hex_mask = 0x11BA
+ratio = 26.125
+enabled = true
+updated = 2026-12-25T02:26:02+02:00
+window.start = 2026-01-27
+window.cutoff = 02:26:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-1"]
+
+[services.svc_027]
+name = "service-027-\u00E9-\U0001F980"
+path = '/opt/services/svc_027/bin/server'
+port = 8027
+hex_mask = 0x11CB
+ratio = 27.125
+enabled = false
+updated = 2026-12-25T03:27:09+02:00
+window.start = 2026-01-28
+window.cutoff = 03:27:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-2"]
+
+[services.svc_028]
+name = "service-028-\u00E9-\U0001F980"
+path = '/opt/services/svc_028/bin/server'
+port = 8028
+hex_mask = 0x11DC
+ratio = 28.125
+enabled = true
+updated = 2026-12-25T04:28:16+02:00
+window.start = 2026-01-01
+window.cutoff = 04:28:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-1", "zone-3"]
+
+[services.svc_029]
+name = "service-029-\u00E9-\U0001F980"
+path = '/opt/services/svc_029/bin/server'
+port = 8029
+hex_mask = 0x11ED
+ratio = 29.125
+enabled = false
+updated = 2026-12-25T05:29:23+02:00
+window.start = 2026-01-02
+window.cutoff = 05:29:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-2", "zone-4"]
+
+[services.svc_030]
+name = "service-030-\u00E9-\U0001F980"
+path = '/opt/services/svc_030/bin/server'
+port = 8030
+hex_mask = 0x11FE
+ratio = 30.125
+enabled = true
+updated = 2026-12-25T06:30:30+02:00
+window.start = 2026-01-03
+window.cutoff = 06:30:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-0", "zone-0"]
+
+[services.svc_031]
+name = "service-031-\u00E9-\U0001F980"
+path = '/opt/services/svc_031/bin/server'
+port = 8031
+hex_mask = 0x120F
+ratio = 31.125
+enabled = false
+updated = 2026-12-25T07:31:37+02:00
+window.start = 2026-01-04
+window.cutoff = 07:31:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-1", "zone-1"]
+
+[services.svc_032]
+name = "service-032-\u00E9-\U0001F980"
+path = '/opt/services/svc_032/bin/server'
+port = 8032
+hex_mask = 0x1220
+ratio = 32.125
+enabled = true
+updated = 2026-12-25T08:32:44+02:00
+window.start = 2026-01-05
+window.cutoff = 08:32:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-2", "zone-2"]
+
+[services.svc_033]
+name = "service-033-\u00E9-\U0001F980"
+path = '/opt/services/svc_033/bin/server'
+port = 8033
+hex_mask = 0x1231
+ratio = 33.125
+enabled = false
+updated = 2026-12-25T09:33:51+02:00
+window.start = 2026-01-06
+window.cutoff = 09:33:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-0", "zone-3"]
+
+[services.svc_034]
+name = "service-034-\u00E9-\U0001F980"
+path = '/opt/services/svc_034/bin/server'
+port = 8034
+hex_mask = 0x1242
+ratio = 34.125
+enabled = true
+updated = 2026-12-25T10:34:58+02:00
+window.start = 2026-01-07
+window.cutoff = 10:34:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-1", "zone-4"]
+
+[services.svc_035]
+name = "service-035-\u00E9-\U0001F980"
+path = '/opt/services/svc_035/bin/server'
+port = 8035
+hex_mask = 0x1253
+ratio = 35.125
+enabled = false
+updated = 2026-12-25T11:35:05+02:00
+window.start = 2026-01-08
+window.cutoff = 11:35:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-2", "zone-0"]
+
+[services.svc_036]
+name = "service-036-\u00E9-\U0001F980"
+path = '/opt/services/svc_036/bin/server'
+port = 8036
+hex_mask = 0x1264
+ratio = 36.125
+enabled = true
+updated = 2026-12-25T12:36:12+02:00
+window.start = 2026-01-09
+window.cutoff = 12:36:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-1"]
+
+[services.svc_037]
+name = "service-037-\u00E9-\U0001F980"
+path = '/opt/services/svc_037/bin/server'
+port = 8037
+hex_mask = 0x1275
+ratio = 37.125
+enabled = false
+updated = 2026-12-25T13:37:19+02:00
+window.start = 2026-01-10
+window.cutoff = 13:37:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-2"]
+
+[services.svc_038]
+name = "service-038-\u00E9-\U0001F980"
+path = '/opt/services/svc_038/bin/server'
+port = 8038
+hex_mask = 0x1286
+ratio = 38.125
+enabled = true
+updated = 2026-12-25T14:38:26+02:00
+window.start = 2026-01-11
+window.cutoff = 14:38:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-3"]
+
+[services.svc_039]
+name = "service-039-\u00E9-\U0001F980"
+path = '/opt/services/svc_039/bin/server'
+port = 8039
+hex_mask = 0x1297
+ratio = 39.125
+enabled = false
+updated = 2026-12-25T15:39:33+02:00
+window.start = 2026-01-12
+window.cutoff = 15:39:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-4"]
+
+[services.svc_040]
+name = "service-040-\u00E9-\U0001F980"
+path = '/opt/services/svc_040/bin/server'
+port = 8040
+hex_mask = 0x12A8
+ratio = 40.125
+enabled = true
+updated = 2026-12-25T16:40:40+02:00
+window.start = 2026-01-13
+window.cutoff = 16:40:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-1", "zone-0"]
+
+[services.svc_041]
+name = "service-041-\u00E9-\U0001F980"
+path = '/opt/services/svc_041/bin/server'
+port = 8041
+hex_mask = 0x12B9
+ratio = 41.125
+enabled = false
+updated = 2026-12-25T17:41:47+02:00
+window.start = 2026-01-14
+window.cutoff = 17:41:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-2", "zone-1"]
+
+[services.svc_042]
+name = "service-042-\u00E9-\U0001F980"
+path = '/opt/services/svc_042/bin/server'
+port = 8042
+hex_mask = 0x12CA
+ratio = 42.125
+enabled = true
+updated = 2026-12-25T18:42:54+02:00
+window.start = 2026-01-15
+window.cutoff = 18:42:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-0", "zone-2"]
+
+[services.svc_043]
+name = "service-043-\u00E9-\U0001F980"
+path = '/opt/services/svc_043/bin/server'
+port = 8043
+hex_mask = 0x12DB
+ratio = 43.125
+enabled = false
+updated = 2026-12-25T19:43:01+02:00
+window.start = 2026-01-16
+window.cutoff = 19:43:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-1", "zone-3"]
+
+[services.svc_044]
+name = "service-044-\u00E9-\U0001F980"
+path = '/opt/services/svc_044/bin/server'
+port = 8044
+hex_mask = 0x12EC
+ratio = 44.125
+enabled = true
+updated = 2026-12-25T20:44:08+02:00
+window.start = 2026-01-17
+window.cutoff = 20:44:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-2", "zone-4"]
+
+[services.svc_045]
+name = "service-045-\u00E9-\U0001F980"
+path = '/opt/services/svc_045/bin/server'
+port = 8045
+hex_mask = 0x12FD
+ratio = 45.125
+enabled = false
+updated = 2026-12-25T21:45:15+02:00
+window.start = 2026-01-18
+window.cutoff = 21:45:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-0", "zone-0"]
+
+[services.svc_046]
+name = "service-046-\u00E9-\U0001F980"
+path = '/opt/services/svc_046/bin/server'
+port = 8046
+hex_mask = 0x130E
+ratio = 46.125
+enabled = true
+updated = 2026-12-25T22:46:22+02:00
+window.start = 2026-01-19
+window.cutoff = 22:46:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-1", "zone-1"]
+
+[services.svc_047]
+name = "service-047-\u00E9-\U0001F980"
+path = '/opt/services/svc_047/bin/server'
+port = 8047
+hex_mask = 0x131F
+ratio = 47.125
+enabled = false
+updated = 2026-12-25T23:47:29+02:00
+window.start = 2026-01-20
+window.cutoff = 23:47:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-2", "zone-2"]
+
+[services.svc_048]
+name = "service-048-\u00E9-\U0001F980"
+path = '/opt/services/svc_048/bin/server'
+port = 8048
+hex_mask = 0x1330
+ratio = 48.125
+enabled = true
+updated = 2026-12-25T00:48:36+02:00
+window.start = 2026-01-21
+window.cutoff = 00:48:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-3"]
+
+[services.svc_049]
+name = "service-049-\u00E9-\U0001F980"
+path = '/opt/services/svc_049/bin/server'
+port = 8049
+hex_mask = 0x1341
+ratio = 49.125
+enabled = false
+updated = 2026-12-25T01:49:43+02:00
+window.start = 2026-01-22
+window.cutoff = 01:49:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-4"]
+
+[services.svc_050]
+name = "service-050-\u00E9-\U0001F980"
+path = '/opt/services/svc_050/bin/server'
+port = 8050
+hex_mask = 0x1352
+ratio = 50.125
+enabled = true
+updated = 2026-12-25T02:50:50+02:00
+window.start = 2026-01-23
+window.cutoff = 02:50:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-0"]
+
+[services.svc_051]
+name = "service-051-\u00E9-\U0001F980"
+path = '/opt/services/svc_051/bin/server'
+port = 8051
+hex_mask = 0x1363
+ratio = 51.125
+enabled = false
+updated = 2026-12-25T03:51:57+02:00
+window.start = 2026-01-24
+window.cutoff = 03:51:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-1"]
+
+[services.svc_052]
+name = "service-052-\u00E9-\U0001F980"
+path = '/opt/services/svc_052/bin/server'
+port = 8052
+hex_mask = 0x1374
+ratio = 52.125
+enabled = true
+updated = 2026-12-25T04:52:04+02:00
+window.start = 2026-01-25
+window.cutoff = 04:52:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-1", "zone-2"]
+
+[services.svc_053]
+name = "service-053-\u00E9-\U0001F980"
+path = '/opt/services/svc_053/bin/server'
+port = 8053
+hex_mask = 0x1385
+ratio = 53.125
+enabled = false
+updated = 2026-12-25T05:53:11+02:00
+window.start = 2026-01-26
+window.cutoff = 05:53:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-2", "zone-3"]
+
+[services.svc_054]
+name = "service-054-\u00E9-\U0001F980"
+path = '/opt/services/svc_054/bin/server'
+port = 8054
+hex_mask = 0x1396
+ratio = 54.125
+enabled = true
+updated = 2026-12-25T06:54:18+02:00
+window.start = 2026-01-27
+window.cutoff = 06:54:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-0", "zone-4"]
+
+[services.svc_055]
+name = "service-055-\u00E9-\U0001F980"
+path = '/opt/services/svc_055/bin/server'
+port = 8055
+hex_mask = 0x13A7
+ratio = 55.125
+enabled = false
+updated = 2026-12-25T07:55:25+02:00
+window.start = 2026-01-28
+window.cutoff = 07:55:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-1", "zone-0"]
+
+[services.svc_056]
+name = "service-056-\u00E9-\U0001F980"
+path = '/opt/services/svc_056/bin/server'
+port = 8056
+hex_mask = 0x13B8
+ratio = 56.125
+enabled = true
+updated = 2026-12-25T08:56:32+02:00
+window.start = 2026-01-01
+window.cutoff = 08:56:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-2", "zone-1"]
+
+[services.svc_057]
+name = "service-057-\u00E9-\U0001F980"
+path = '/opt/services/svc_057/bin/server'
+port = 8057
+hex_mask = 0x13C9
+ratio = 57.125
+enabled = false
+updated = 2026-12-25T09:57:39+02:00
+window.start = 2026-01-02
+window.cutoff = 09:57:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-0", "zone-2"]
+
+[services.svc_058]
+name = "service-058-\u00E9-\U0001F980"
+path = '/opt/services/svc_058/bin/server'
+port = 8058
+hex_mask = 0x13DA
+ratio = 58.125
+enabled = true
+updated = 2026-12-25T10:58:46+02:00
+window.start = 2026-01-03
+window.cutoff = 10:58:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-1", "zone-3"]
+
+[services.svc_059]
+name = "service-059-\u00E9-\U0001F980"
+path = '/opt/services/svc_059/bin/server'
+port = 8059
+hex_mask = 0x13EB
+ratio = 59.125
+enabled = false
+updated = 2026-12-25T11:59:53+02:00
+window.start = 2026-01-04
+window.cutoff = 11:59:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-2", "zone-4"]
+
+[services.svc_060]
+name = "service-060-\u00E9-\U0001F980"
+path = '/opt/services/svc_060/bin/server'
+port = 8060
+hex_mask = 0x13FC
+ratio = 60.125
+enabled = true
+updated = 2026-12-25T12:00:00+02:00
+window.start = 2026-01-05
+window.cutoff = 12:00:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-0"]
+
+[services.svc_061]
+name = "service-061-\u00E9-\U0001F980"
+path = '/opt/services/svc_061/bin/server'
+port = 8061
+hex_mask = 0x140D
+ratio = 61.125
+enabled = false
+updated = 2026-12-25T13:01:07+02:00
+window.start = 2026-01-06
+window.cutoff = 13:01:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-1"]
+
+[services.svc_062]
+name = "service-062-\u00E9-\U0001F980"
+path = '/opt/services/svc_062/bin/server'
+port = 8062
+hex_mask = 0x141E
+ratio = 62.125
+enabled = true
+updated = 2026-12-25T14:02:14+02:00
+window.start = 2026-01-07
+window.cutoff = 14:02:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-2"]
+
+[services.svc_063]
+name = "service-063-\u00E9-\U0001F980"
+path = '/opt/services/svc_063/bin/server'
+port = 8063
+hex_mask = 0x142F
+ratio = 63.125
+enabled = false
+updated = 2026-12-25T15:03:21+02:00
+window.start = 2026-01-08
+window.cutoff = 15:03:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-3"]
+
+[services.svc_064]
+name = "service-064-\u00E9-\U0001F980"
+path = '/opt/services/svc_064/bin/server'
+port = 8064
+hex_mask = 0x1440
+ratio = 64.125
+enabled = true
+updated = 2026-12-25T16:04:28+02:00
+window.start = 2026-01-09
+window.cutoff = 16:04:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-1", "zone-4"]
+
+[services.svc_065]
+name = "service-065-\u00E9-\U0001F980"
+path = '/opt/services/svc_065/bin/server'
+port = 8065
+hex_mask = 0x1451
+ratio = 65.125
+enabled = false
+updated = 2026-12-25T17:05:35+02:00
+window.start = 2026-01-10
+window.cutoff = 17:05:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-2", "zone-0"]
+
+[services.svc_066]
+name = "service-066-\u00E9-\U0001F980"
+path = '/opt/services/svc_066/bin/server'
+port = 8066
+hex_mask = 0x1462
+ratio = 66.125
+enabled = true
+updated = 2026-12-25T18:06:42+02:00
+window.start = 2026-01-11
+window.cutoff = 18:06:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-0", "zone-1"]
+
+[services.svc_067]
+name = "service-067-\u00E9-\U0001F980"
+path = '/opt/services/svc_067/bin/server'
+port = 8067
+hex_mask = 0x1473
+ratio = 67.125
+enabled = false
+updated = 2026-12-25T19:07:49+02:00
+window.start = 2026-01-12
+window.cutoff = 19:07:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-1", "zone-2"]
+
+[services.svc_068]
+name = "service-068-\u00E9-\U0001F980"
+path = '/opt/services/svc_068/bin/server'
+port = 8068
+hex_mask = 0x1484
+ratio = 68.125
+enabled = true
+updated = 2026-12-25T20:08:56+02:00
+window.start = 2026-01-13
+window.cutoff = 20:08:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-2", "zone-3"]
+
+[services.svc_069]
+name = "service-069-\u00E9-\U0001F980"
+path = '/opt/services/svc_069/bin/server'
+port = 8069
+hex_mask = 0x1495
+ratio = 69.125
+enabled = false
+updated = 2026-12-25T21:09:03+02:00
+window.start = 2026-01-14
+window.cutoff = 21:09:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-0", "zone-4"]
+
+[services.svc_070]
+name = "service-070-\u00E9-\U0001F980"
+path = '/opt/services/svc_070/bin/server'
+port = 8070
+hex_mask = 0x14A6
+ratio = 70.125
+enabled = true
+updated = 2026-12-25T22:10:10+02:00
+window.start = 2026-01-15
+window.cutoff = 22:10:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-1", "zone-0"]
+
+[services.svc_071]
+name = "service-071-\u00E9-\U0001F980"
+path = '/opt/services/svc_071/bin/server'
+port = 8071
+hex_mask = 0x14B7
+ratio = 71.125
+enabled = false
+updated = 2026-12-25T23:11:17+02:00
+window.start = 2026-01-16
+window.cutoff = 23:11:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-2", "zone-1"]
+
+[services.svc_072]
+name = "service-072-\u00E9-\U0001F980"
+path = '/opt/services/svc_072/bin/server'
+port = 8072
+hex_mask = 0x14C8
+ratio = 72.125
+enabled = true
+updated = 2026-12-25T00:12:24+02:00
+window.start = 2026-01-17
+window.cutoff = 00:12:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-2"]
+
+[services.svc_073]
+name = "service-073-\u00E9-\U0001F980"
+path = '/opt/services/svc_073/bin/server'
+port = 8073
+hex_mask = 0x14D9
+ratio = 73.125
+enabled = false
+updated = 2026-12-25T01:13:31+02:00
+window.start = 2026-01-18
+window.cutoff = 01:13:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-3"]
+
+[services.svc_074]
+name = "service-074-\u00E9-\U0001F980"
+path = '/opt/services/svc_074/bin/server'
+port = 8074
+hex_mask = 0x14EA
+ratio = 74.125
+enabled = true
+updated = 2026-12-25T02:14:38+02:00
+window.start = 2026-01-19
+window.cutoff = 02:14:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-4"]
+
+[services.svc_075]
+name = "service-075-\u00E9-\U0001F980"
+path = '/opt/services/svc_075/bin/server'
+port = 8075
+hex_mask = 0x14FB
+ratio = 75.125
+enabled = false
+updated = 2026-12-25T03:15:45+02:00
+window.start = 2026-01-20
+window.cutoff = 03:15:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-0"]
+
+[services.svc_076]
+name = "service-076-\u00E9-\U0001F980"
+path = '/opt/services/svc_076/bin/server'
+port = 8076
+hex_mask = 0x150C
+ratio = 76.125
+enabled = true
+updated = 2026-12-25T04:16:52+02:00
+window.start = 2026-01-21
+window.cutoff = 04:16:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-1", "zone-1"]
+
+[services.svc_077]
+name = "service-077-\u00E9-\U0001F980"
+path = '/opt/services/svc_077/bin/server'
+port = 8077
+hex_mask = 0x151D
+ratio = 77.125
+enabled = false
+updated = 2026-12-25T05:17:59+02:00
+window.start = 2026-01-22
+window.cutoff = 05:17:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-2", "zone-2"]
+
+[services.svc_078]
+name = "service-078-\u00E9-\U0001F980"
+path = '/opt/services/svc_078/bin/server'
+port = 8078
+hex_mask = 0x152E
+ratio = 78.125
+enabled = true
+updated = 2026-12-25T06:18:06+02:00
+window.start = 2026-01-23
+window.cutoff = 06:18:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-0", "zone-3"]
+
+[services.svc_079]
+name = "service-079-\u00E9-\U0001F980"
+path = '/opt/services/svc_079/bin/server'
+port = 8079
+hex_mask = 0x153F
+ratio = 79.125
+enabled = false
+updated = 2026-12-25T07:19:13+02:00
+window.start = 2026-01-24
+window.cutoff = 07:19:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-1", "zone-4"]
+
+[services.svc_080]
+name = "service-080-\u00E9-\U0001F980"
+path = '/opt/services/svc_080/bin/server'
+port = 8080
+hex_mask = 0x1550
+ratio = 80.125
+enabled = true
+updated = 2026-12-25T08:20:20+02:00
+window.start = 2026-01-25
+window.cutoff = 08:20:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-2", "zone-0"]
+
+[services.svc_081]
+name = "service-081-\u00E9-\U0001F980"
+path = '/opt/services/svc_081/bin/server'
+port = 8081
+hex_mask = 0x1561
+ratio = 81.125
+enabled = false
+updated = 2026-12-25T09:21:27+02:00
+window.start = 2026-01-26
+window.cutoff = 09:21:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-0", "zone-1"]
+
+[services.svc_082]
+name = "service-082-\u00E9-\U0001F980"
+path = '/opt/services/svc_082/bin/server'
+port = 8082
+hex_mask = 0x1572
+ratio = 82.125
+enabled = true
+updated = 2026-12-25T10:22:34+02:00
+window.start = 2026-01-27
+window.cutoff = 10:22:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-1", "zone-2"]
+
+[services.svc_083]
+name = "service-083-\u00E9-\U0001F980"
+path = '/opt/services/svc_083/bin/server'
+port = 8083
+hex_mask = 0x1583
+ratio = 83.125
+enabled = false
+updated = 2026-12-25T11:23:41+02:00
+window.start = 2026-01-28
+window.cutoff = 11:23:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-2", "zone-3"]
+
+[services.svc_084]
+name = "service-084-\u00E9-\U0001F980"
+path = '/opt/services/svc_084/bin/server'
+port = 8084
+hex_mask = 0x1594
+ratio = 84.125
+enabled = true
+updated = 2026-12-25T12:24:48+02:00
+window.start = 2026-01-01
+window.cutoff = 12:24:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-4"]
+
+[services.svc_085]
+name = "service-085-\u00E9-\U0001F980"
+path = '/opt/services/svc_085/bin/server'
+port = 8085
+hex_mask = 0x15A5
+ratio = 85.125
+enabled = false
+updated = 2026-12-25T13:25:55+02:00
+window.start = 2026-01-02
+window.cutoff = 13:25:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-0"]
+
+[services.svc_086]
+name = "service-086-\u00E9-\U0001F980"
+path = '/opt/services/svc_086/bin/server'
+port = 8086
+hex_mask = 0x15B6
+ratio = 86.125
+enabled = true
+updated = 2026-12-25T14:26:02+02:00
+window.start = 2026-01-03
+window.cutoff = 14:26:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-1"]
+
+[services.svc_087]
+name = "service-087-\u00E9-\U0001F980"
+path = '/opt/services/svc_087/bin/server'
+port = 8087
+hex_mask = 0x15C7
+ratio = 87.125
+enabled = false
+updated = 2026-12-25T15:27:09+02:00
+window.start = 2026-01-04
+window.cutoff = 15:27:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-2"]
+
+[services.svc_088]
+name = "service-088-\u00E9-\U0001F980"
+path = '/opt/services/svc_088/bin/server'
+port = 8088
+hex_mask = 0x15D8
+ratio = 88.125
+enabled = true
+updated = 2026-12-25T16:28:16+02:00
+window.start = 2026-01-05
+window.cutoff = 16:28:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-1", "zone-3"]
+
+[services.svc_089]
+name = "service-089-\u00E9-\U0001F980"
+path = '/opt/services/svc_089/bin/server'
+port = 8089
+hex_mask = 0x15E9
+ratio = 89.125
+enabled = false
+updated = 2026-12-25T17:29:23+02:00
+window.start = 2026-01-06
+window.cutoff = 17:29:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-2", "zone-4"]
+
+[services.svc_090]
+name = "service-090-\u00E9-\U0001F980"
+path = '/opt/services/svc_090/bin/server'
+port = 8090
+hex_mask = 0x15FA
+ratio = 90.125
+enabled = true
+updated = 2026-12-25T18:30:30+02:00
+window.start = 2026-01-07
+window.cutoff = 18:30:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-0", "zone-0"]
+
+[services.svc_091]
+name = "service-091-\u00E9-\U0001F980"
+path = '/opt/services/svc_091/bin/server'
+port = 8091
+hex_mask = 0x160B
+ratio = 91.125
+enabled = false
+updated = 2026-12-25T19:31:37+02:00
+window.start = 2026-01-08
+window.cutoff = 19:31:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-1", "zone-1"]
+
+[services.svc_092]
+name = "service-092-\u00E9-\U0001F980"
+path = '/opt/services/svc_092/bin/server'
+port = 8092
+hex_mask = 0x161C
+ratio = 92.125
+enabled = true
+updated = 2026-12-25T20:32:44+02:00
+window.start = 2026-01-09
+window.cutoff = 20:32:00.500
+limits = { cpu = 5, mem_mb = 256, strict = true }
+tags = ["prod", "tier-2", "zone-2"]
+
+[services.svc_093]
+name = "service-093-\u00E9-\U0001F980"
+path = '/opt/services/svc_093/bin/server'
+port = 8093
+hex_mask = 0x162D
+ratio = 93.125
+enabled = false
+updated = 2026-12-25T21:33:51+02:00
+window.start = 2026-01-10
+window.cutoff = 21:33:00.500
+limits = { cpu = 6, mem_mb = 512, strict = false }
+tags = ["prod", "tier-0", "zone-3"]
+
+[services.svc_094]
+name = "service-094-\u00E9-\U0001F980"
+path = '/opt/services/svc_094/bin/server'
+port = 8094
+hex_mask = 0x163E
+ratio = 94.125
+enabled = true
+updated = 2026-12-25T22:34:58+02:00
+window.start = 2026-01-11
+window.cutoff = 22:34:00.500
+limits = { cpu = 7, mem_mb = 768, strict = true }
+tags = ["prod", "tier-1", "zone-4"]
+
+[services.svc_095]
+name = "service-095-\u00E9-\U0001F980"
+path = '/opt/services/svc_095/bin/server'
+port = 8095
+hex_mask = 0x164F
+ratio = 95.125
+enabled = false
+updated = 2026-12-25T23:35:05+02:00
+window.start = 2026-01-12
+window.cutoff = 23:35:00.500
+limits = { cpu = 8, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-2", "zone-0"]
+
+[services.svc_096]
+name = "service-096-\u00E9-\U0001F980"
+path = '/opt/services/svc_096/bin/server'
+port = 8096
+hex_mask = 0x1660
+ratio = 96.125
+enabled = true
+updated = 2026-12-25T00:36:12+02:00
+window.start = 2026-01-13
+window.cutoff = 00:36:00.500
+limits = { cpu = 1, mem_mb = 256, strict = true }
+tags = ["prod", "tier-0", "zone-1"]
+
+[services.svc_097]
+name = "service-097-\u00E9-\U0001F980"
+path = '/opt/services/svc_097/bin/server'
+port = 8097
+hex_mask = 0x1671
+ratio = 97.125
+enabled = false
+updated = 2026-12-25T01:37:19+02:00
+window.start = 2026-01-14
+window.cutoff = 01:37:00.500
+limits = { cpu = 2, mem_mb = 512, strict = false }
+tags = ["prod", "tier-1", "zone-2"]
+
+[services.svc_098]
+name = "service-098-\u00E9-\U0001F980"
+path = '/opt/services/svc_098/bin/server'
+port = 8098
+hex_mask = 0x1682
+ratio = 98.125
+enabled = true
+updated = 2026-12-25T02:38:26+02:00
+window.start = 2026-01-15
+window.cutoff = 02:38:00.500
+limits = { cpu = 3, mem_mb = 768, strict = true }
+tags = ["prod", "tier-2", "zone-3"]
+
+[services.svc_099]
+name = "service-099-\u00E9-\U0001F980"
+path = '/opt/services/svc_099/bin/server'
+port = 8099
+hex_mask = 0x1693
+ratio = 99.125
+enabled = false
+updated = 2026-12-25T03:39:33+02:00
+window.start = 2026-01-16
+window.cutoff = 03:39:00.500
+limits = { cpu = 4, mem_mb = 1024, strict = false }
+tags = ["prod", "tier-0", "zone-4"]
+
+[[clusters]]
+id = "cluster-00"
+weight = 42
+notes = """
+Cluster 00 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-01"
+weight = 1042
+notes = """
+Cluster 01 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-02"
+weight = 2042
+notes = """
+Cluster 02 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-03"
+weight = 3042
+notes = """
+Cluster 03 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-04"
+weight = 4042
+notes = """
+Cluster 04 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-05"
+weight = 5042
+notes = """
+Cluster 05 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-06"
+weight = 6042
+notes = """
+Cluster 06 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-07"
+weight = 7042
+notes = """
+Cluster 07 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-08"
+weight = 8042
+notes = """
+Cluster 08 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-09"
+weight = 9042
+notes = """
+Cluster 09 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-10"
+weight = 10042
+notes = """
+Cluster 10 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-11"
+weight = 11042
+notes = """
+Cluster 11 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-12"
+weight = 12042
+notes = """
+Cluster 12 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-13"
+weight = 13042
+notes = """
+Cluster 13 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-14"
+weight = 14042
+notes = """
+Cluster 14 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-15"
+weight = 15042
+notes = """
+Cluster 15 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-16"
+weight = 16042
+notes = """
+Cluster 16 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-17"
+weight = 17042
+notes = """
+Cluster 17 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-18"
+weight = 18042
+notes = """
+Cluster 18 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-19"
+weight = 19042
+notes = """
+Cluster 19 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-20"
+weight = 20042
+notes = """
+Cluster 20 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-21"
+weight = 21042
+notes = """
+Cluster 21 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-22"
+weight = 22042
+notes = """
+Cluster 22 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-23"
+weight = 23042
+notes = """
+Cluster 23 primary node description.
+Line two with "quotes" and \t tab.
+"""
+
+[[clusters]]
+id = "cluster-24"
+weight = 24042
+notes = """
+Cluster 24 primary node description.
+Line two with "quotes" and \t tab.
+"""

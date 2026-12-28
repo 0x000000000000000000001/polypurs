@@ -1,0 +1,7 @@
+.spago/
+output/
+build/
+.purmeta/
+*.o
+*.dylib
+.DS_Store

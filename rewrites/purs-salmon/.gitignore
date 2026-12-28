@@ -1,0 +1,8 @@
+output/
+.spago/
+.mu-cache/
+.build/
+node_modules/
+*.purmeta
+*.bundle.mjs
+*.DS_Store

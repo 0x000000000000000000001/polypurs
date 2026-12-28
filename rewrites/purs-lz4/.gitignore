@@ -1,0 +1,8 @@
+output/
+.spago/
+.mu-cache/
+.build/
+node_modules/
+tmp/
+*.lz4
+.DS_Store

@@ -34,3 +34,11 @@ run/bak/wasm/
 /run/bak/sharp/fable146-build/
 /run/bak/sharp/fable146-target/
 /run/bak/sharp/fable146-work/
+
+# Vendored rewrites build caches
+rewrites/*/.spago/
+rewrites/*/output/
+rewrites/*/node_modules/
+rewrites/*/target/
+rewrites/*/build/
+rewrites/*/dist-newstyle/

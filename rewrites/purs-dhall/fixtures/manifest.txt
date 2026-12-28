@@ -1,0 +1,8 @@
+01_kubernetes_deploy.dhall
+02_church_arithmetic.dhall
+03_list_pipeline.dhall
+04_dependent_types.dhall
+05_union_router.dhall
+06_text_templates.dhall
+07_schema_lattice.dhall
+08_bignat_edge.dhall

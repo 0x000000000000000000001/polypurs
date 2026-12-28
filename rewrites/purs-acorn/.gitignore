@@ -1,0 +1,11 @@
+output/
+.spago/
+.purmeta/
+build/*/.spago/
+build/*/output/
+build/*/.purmeta/
+build/*/spago.lock
+spago.lock
+*.o
+*.out
+.DS_Store

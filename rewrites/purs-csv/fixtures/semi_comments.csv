@@ -1,0 +1,9 @@
+# Sample commented semicolon-delimited dataset
+# Quote inside comment: "unclosed;quote
+code;city;country;population;note
+BOS;Boston;US;4628910;"New England; harbor"
+PAR;Paris;FR;2161000;"Café ""Flore"""
+# Mid-file comment
+TYO;東京;JP;13960000;"Multi
+line;note"
+;EmptyCode;XX;0;

@@ -1,0 +1,30 @@
+package:
+  name: purs-lodepng
+  dependencies:
+    - arrays
+    - console
+    - control
+    - effect
+    - either
+    - enums
+    - foldable-traversable
+    - integers
+    - maybe
+    - node-buffer
+    - node-fs
+    - node-process
+    - partial
+    - prelude
+    - refs
+    - st
+    - strings
+    - tuples
+    - unfoldable
+  test:
+    main: Test.Main
+    dependencies: []
+
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages: {}

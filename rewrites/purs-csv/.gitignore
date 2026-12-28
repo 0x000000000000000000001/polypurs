@@ -1,0 +1,8 @@
+.spago/
+output/
+build/
+.mu-cache/
+.purmeta/
+*.log
+.DS_Store
+fixtures/generated/

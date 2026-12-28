@@ -1,0 +1,10 @@
+output/
+.spago/
+.mu-cache/
+.purmeta/
+build/
+tmp/
+*.o
+*.bin
+*.exe
+.DS_Store

@@ -1,0 +1,1134 @@
+{
+  "schema_version": "2026.12.27",
+  "cluster": "prod-observability-core",
+  "generated_at": "2026-12-27T00:00:00Z",
+  "global_flags": {
+    "strict_validation": true,
+    "dry_run": false,
+    "maintenance_window": null,
+    "sample_rate": 0.05,
+    "max_skew_ms": 250
+  },
+  "services": [
+    {
+      "id": "svc-000-us-east-1",
+      "name": "telemetry-worker-00",
+      "tier": "critical",
+      "enabled": false,
+      "deprecated": true,
+      "owner": null,
+      "port": 8000,
+      "latency_ms": {
+        "p50": 1.25,
+        "p95": 12.5,
+        "p99": 45.0,
+        "error_rate": 0.0001
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 250,
+        "burst_factor": 1.5,
+        "timeout_ns": -1
+      },
+      "tags": [
+        "env:staging",
+        "shard:0",
+        "html:<span class=\"badge\">0 & ok</span>",
+        "path:/v1/metrics/svc_0/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-000\" \\u0041 OK"
+    },
+    {
+      "id": "svc-001-us-west-2",
+      "name": "telemetry-worker-01",
+      "tier": "standard",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-1@example.org",
+      "port": 8010,
+      "latency_ms": {
+        "p50": 1.625,
+        "p95": 13.625,
+        "p99": 49.5,
+        "error_rate": 0.0002
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:1",
+        "html:<span class=\"badge\">1 & ok</span>",
+        "path:/v1/metrics/svc_1/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1237 req/s"
+    },
+    {
+      "id": "svc-002-eu-central-1",
+      "name": "telemetry-worker-02",
+      "tier": "batch",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-2@example.org",
+      "port": 8020,
+      "latency_ms": {
+        "p50": 2.0,
+        "p95": 14.75,
+        "p99": 54.0,
+        "error_rate": 0.0003
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:2",
+        "html:<span class=\"badge\">2 & ok</span>",
+        "path:/v1/metrics/svc_2/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1274 req/s"
+    },
+    {
+      "id": "svc-003-ap-northeast-1",
+      "name": "telemetry-worker-03",
+      "tier": "canary",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-3@example.org",
+      "port": 8030,
+      "latency_ms": {
+        "p50": 2.375,
+        "p95": 15.875,
+        "p99": 58.5,
+        "error_rate": 0.0004
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 1000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:3",
+        "html:<span class=\"badge\">3 & ok</span>",
+        "path:/v1/metrics/svc_3/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1311 req/s"
+    },
+    {
+      "id": "svc-004-us-east-1",
+      "name": "telemetry-worker-04",
+      "tier": "critical",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-4@example.org",
+      "port": 8040,
+      "latency_ms": {
+        "p50": 2.75,
+        "p95": 17.0,
+        "p99": 63.0,
+        "error_rate": 0.0005
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 1250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:4",
+        "html:<span class=\"badge\">4 & ok</span>",
+        "path:/v1/metrics/svc_4/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-004\" \\u0041 OK"
+    },
+    {
+      "id": "svc-005-us-west-2",
+      "name": "telemetry-worker-05",
+      "tier": "standard",
+      "enabled": false,
+      "deprecated": false,
+      "owner": "team-platform-5@example.org",
+      "port": 8050,
+      "latency_ms": {
+        "p50": 3.125,
+        "p95": 18.125,
+        "p99": 67.5,
+        "error_rate": 0.0001
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 1500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:5",
+        "html:<span class=\"badge\">5 & ok</span>",
+        "path:/v1/metrics/svc_5/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1385 req/s"
+    },
+    {
+      "id": "svc-006-eu-central-1",
+      "name": "telemetry-worker-06",
+      "tier": "batch",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-0@example.org",
+      "port": 8060,
+      "latency_ms": {
+        "p50": 3.5,
+        "p95": 19.25,
+        "p99": 72.0,
+        "error_rate": 0.0002
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 1750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:6",
+        "html:<span class=\"badge\">6 & ok</span>",
+        "path:/v1/metrics/svc_6/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1422 req/s"
+    },
+    {
+      "id": "svc-007-ap-northeast-1",
+      "name": "telemetry-worker-07",
+      "tier": "canary",
+      "enabled": true,
+      "deprecated": false,
+      "owner": null,
+      "port": 8070,
+      "latency_ms": {
+        "p50": 3.875,
+        "p95": 20.375,
+        "p99": 45.0,
+        "error_rate": 0.0003
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 2000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:7",
+        "html:<span class=\"badge\">7 & ok</span>",
+        "path:/v1/metrics/svc_7/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1459 req/s"
+    },
+    {
+      "id": "svc-008-us-east-1",
+      "name": "telemetry-worker-08",
+      "tier": "critical",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-2@example.org",
+      "port": 8080,
+      "latency_ms": {
+        "p50": 4.25,
+        "p95": 21.5,
+        "p99": 49.5,
+        "error_rate": 0.0004
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:8",
+        "html:<span class=\"badge\">8 & ok</span>",
+        "path:/v1/metrics/svc_8/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-008\" \\u0041 OK"
+    },
+    {
+      "id": "svc-009-us-west-2",
+      "name": "telemetry-worker-09",
+      "tier": "standard",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-3@example.org",
+      "port": 8090,
+      "latency_ms": {
+        "p50": 1.25,
+        "p95": 22.625,
+        "p99": 54.0,
+        "error_rate": 0.0005
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:9",
+        "html:<span class=\"badge\">9 & ok</span>",
+        "path:/v1/metrics/svc_9/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1533 req/s"
+    },
+    {
+      "id": "svc-010-eu-central-1",
+      "name": "telemetry-worker-10",
+      "tier": "batch",
+      "enabled": false,
+      "deprecated": false,
+      "owner": "team-platform-4@example.org",
+      "port": 8100,
+      "latency_ms": {
+        "p50": 1.625,
+        "p95": 23.75,
+        "p99": 58.5,
+        "error_rate": 0.0001
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:10",
+        "html:<span class=\"badge\">10 & ok</span>",
+        "path:/v1/metrics/svc_10/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1570 req/s"
+    },
+    {
+      "id": "svc-011-ap-northeast-1",
+      "name": "telemetry-worker-11",
+      "tier": "canary",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-5@example.org",
+      "port": 8110,
+      "latency_ms": {
+        "p50": 2.0,
+        "p95": 12.5,
+        "p99": 63.0,
+        "error_rate": 0.0002
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 1000,
+        "burst_factor": 2.25,
+        "timeout_ns": -1
+      },
+      "tags": [
+        "env:prod",
+        "shard:11",
+        "html:<span class=\"badge\">11 & ok</span>",
+        "path:/v1/metrics/svc_11/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1607 req/s"
+    },
+    {
+      "id": "svc-012-us-east-1",
+      "name": "telemetry-worker-12",
+      "tier": "critical",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-0@example.org",
+      "port": 8120,
+      "latency_ms": {
+        "p50": 2.375,
+        "p95": 13.625,
+        "p99": 67.5,
+        "error_rate": 0.0003
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 1250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:12",
+        "html:<span class=\"badge\">12 & ok</span>",
+        "path:/v1/metrics/svc_12/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-012\" \\u0041 OK"
+    },
+    {
+      "id": "svc-013-us-west-2",
+      "name": "telemetry-worker-13",
+      "tier": "standard",
+      "enabled": true,
+      "deprecated": true,
+      "owner": "team-platform-1@example.org",
+      "port": 8130,
+      "latency_ms": {
+        "p50": 2.75,
+        "p95": 14.75,
+        "p99": 72.0,
+        "error_rate": 0.0004
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 1500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:13",
+        "html:<span class=\"badge\">13 & ok</span>",
+        "path:/v1/metrics/svc_13/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1681 req/s"
+    },
+    {
+      "id": "svc-014-eu-central-1",
+      "name": "telemetry-worker-14",
+      "tier": "batch",
+      "enabled": true,
+      "deprecated": false,
+      "owner": null,
+      "port": 8140,
+      "latency_ms": {
+        "p50": 3.125,
+        "p95": 15.875,
+        "p99": 45.0,
+        "error_rate": 0.0005
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 1750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:14",
+        "html:<span class=\"badge\">14 & ok</span>",
+        "path:/v1/metrics/svc_14/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1718 req/s"
+    },
+    {
+      "id": "svc-015-ap-northeast-1",
+      "name": "telemetry-worker-15",
+      "tier": "canary",
+      "enabled": false,
+      "deprecated": false,
+      "owner": "team-platform-3@example.org",
+      "port": 8150,
+      "latency_ms": {
+        "p50": 3.5,
+        "p95": 17.0,
+        "p99": 49.5,
+        "error_rate": 0.0001
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 2000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:15",
+        "html:<span class=\"badge\">15 & ok</span>",
+        "path:/v1/metrics/svc_15/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1755 req/s"
+    },
+    {
+      "id": "svc-016-us-east-1",
+      "name": "telemetry-worker-16",
+      "tier": "critical",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-4@example.org",
+      "port": 8160,
+      "latency_ms": {
+        "p50": 3.875,
+        "p95": 18.125,
+        "p99": 54.0,
+        "error_rate": 0.0002
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:0",
+        "html:<span class=\"badge\">16 & ok</span>",
+        "path:/v1/metrics/svc_16/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-016\" \\u0041 OK"
+    },
+    {
+      "id": "svc-017-us-west-2",
+      "name": "telemetry-worker-17",
+      "tier": "standard",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-5@example.org",
+      "port": 8170,
+      "latency_ms": {
+        "p50": 4.25,
+        "p95": 19.25,
+        "p99": 58.5,
+        "error_rate": 0.0003
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:1",
+        "html:<span class=\"badge\">17 & ok</span>",
+        "path:/v1/metrics/svc_17/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1829 req/s"
+    },
+    {
+      "id": "svc-018-eu-central-1",
+      "name": "telemetry-worker-18",
+      "tier": "batch",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-0@example.org",
+      "port": 8180,
+      "latency_ms": {
+        "p50": 1.25,
+        "p95": 20.375,
+        "p99": 63.0,
+        "error_rate": 0.0004
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:2",
+        "html:<span class=\"badge\">18 & ok</span>",
+        "path:/v1/metrics/svc_18/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1866 req/s"
+    },
+    {
+      "id": "svc-019-ap-northeast-1",
+      "name": "telemetry-worker-19",
+      "tier": "canary",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-1@example.org",
+      "port": 8190,
+      "latency_ms": {
+        "p50": 1.625,
+        "p95": 21.5,
+        "p99": 67.5,
+        "error_rate": 0.0005
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 1000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:3",
+        "html:<span class=\"badge\">19 & ok</span>",
+        "path:/v1/metrics/svc_19/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1903 req/s"
+    },
+    {
+      "id": "svc-020-us-east-1",
+      "name": "telemetry-worker-20",
+      "tier": "critical",
+      "enabled": false,
+      "deprecated": false,
+      "owner": "team-platform-2@example.org",
+      "port": 8200,
+      "latency_ms": {
+        "p50": 2.0,
+        "p95": 22.625,
+        "p99": 72.0,
+        "error_rate": 0.0001
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 1250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:4",
+        "html:<span class=\"badge\">20 & ok</span>",
+        "path:/v1/metrics/svc_20/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-020\" \\u0041 OK"
+    },
+    {
+      "id": "svc-021-us-west-2",
+      "name": "telemetry-worker-21",
+      "tier": "standard",
+      "enabled": true,
+      "deprecated": false,
+      "owner": null,
+      "port": 8210,
+      "latency_ms": {
+        "p50": 2.375,
+        "p95": 23.75,
+        "p99": 45.0,
+        "error_rate": 0.0002
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 1500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:5",
+        "html:<span class=\"badge\">21 & ok</span>",
+        "path:/v1/metrics/svc_21/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 1977 req/s"
+    },
+    {
+      "id": "svc-022-eu-central-1",
+      "name": "telemetry-worker-22",
+      "tier": "batch",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-4@example.org",
+      "port": 8220,
+      "latency_ms": {
+        "p50": 2.75,
+        "p95": 12.5,
+        "p99": 49.5,
+        "error_rate": 0.0003
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 1750,
+        "burst_factor": 1.5,
+        "timeout_ns": -1
+      },
+      "tags": [
+        "env:prod",
+        "shard:6",
+        "html:<span class=\"badge\">22 & ok</span>",
+        "path:/v1/metrics/svc_22/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2014 req/s"
+    },
+    {
+      "id": "svc-023-ap-northeast-1",
+      "name": "telemetry-worker-23",
+      "tier": "canary",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-5@example.org",
+      "port": 8230,
+      "latency_ms": {
+        "p50": 3.125,
+        "p95": 13.625,
+        "p99": 54.0,
+        "error_rate": 0.0004
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 2000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:7",
+        "html:<span class=\"badge\">23 & ok</span>",
+        "path:/v1/metrics/svc_23/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2051 req/s"
+    },
+    {
+      "id": "svc-024-us-east-1",
+      "name": "telemetry-worker-24",
+      "tier": "critical",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-0@example.org",
+      "port": 8240,
+      "latency_ms": {
+        "p50": 3.5,
+        "p95": 14.75,
+        "p99": 58.5,
+        "error_rate": 0.0005
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:8",
+        "html:<span class=\"badge\">24 & ok</span>",
+        "path:/v1/metrics/svc_24/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-024\" \\u0041 OK"
+    },
+    {
+      "id": "svc-025-us-west-2",
+      "name": "telemetry-worker-25",
+      "tier": "standard",
+      "enabled": false,
+      "deprecated": false,
+      "owner": "team-platform-1@example.org",
+      "port": 8250,
+      "latency_ms": {
+        "p50": 3.875,
+        "p95": 15.875,
+        "p99": 63.0,
+        "error_rate": 0.0001
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:9",
+        "html:<span class=\"badge\">25 & ok</span>",
+        "path:/v1/metrics/svc_25/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2125 req/s"
+    },
+    {
+      "id": "svc-026-eu-central-1",
+      "name": "telemetry-worker-26",
+      "tier": "batch",
+      "enabled": true,
+      "deprecated": true,
+      "owner": "team-platform-2@example.org",
+      "port": 8260,
+      "latency_ms": {
+        "p50": 4.25,
+        "p95": 17.0,
+        "p99": 67.5,
+        "error_rate": 0.0002
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:10",
+        "html:<span class=\"badge\">26 & ok</span>",
+        "path:/v1/metrics/svc_26/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2162 req/s"
+    },
+    {
+      "id": "svc-027-ap-northeast-1",
+      "name": "telemetry-worker-27",
+      "tier": "canary",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-3@example.org",
+      "port": 8270,
+      "latency_ms": {
+        "p50": 1.25,
+        "p95": 18.125,
+        "p99": 72.0,
+        "error_rate": 0.0003
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 1000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:11",
+        "html:<span class=\"badge\">27 & ok</span>",
+        "path:/v1/metrics/svc_27/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2199 req/s"
+    },
+    {
+      "id": "svc-028-us-east-1",
+      "name": "telemetry-worker-28",
+      "tier": "critical",
+      "enabled": true,
+      "deprecated": false,
+      "owner": null,
+      "port": 8280,
+      "latency_ms": {
+        "p50": 1.625,
+        "p95": 19.25,
+        "p99": 45.0,
+        "error_rate": 0.0004
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 1250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:12",
+        "html:<span class=\"badge\">28 & ok</span>",
+        "path:/v1/metrics/svc_28/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-028\" \\u0041 OK"
+    },
+    {
+      "id": "svc-029-us-west-2",
+      "name": "telemetry-worker-29",
+      "tier": "standard",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-5@example.org",
+      "port": 8290,
+      "latency_ms": {
+        "p50": 2.0,
+        "p95": 20.375,
+        "p99": 49.5,
+        "error_rate": 0.0005
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 1500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:13",
+        "html:<span class=\"badge\">29 & ok</span>",
+        "path:/v1/metrics/svc_29/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2273 req/s"
+    },
+    {
+      "id": "svc-030-eu-central-1",
+      "name": "telemetry-worker-30",
+      "tier": "batch",
+      "enabled": false,
+      "deprecated": false,
+      "owner": "team-platform-0@example.org",
+      "port": 8300,
+      "latency_ms": {
+        "p50": 2.375,
+        "p95": 21.5,
+        "p99": 54.0,
+        "error_rate": 0.0001
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 1750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:14",
+        "html:<span class=\"badge\">30 & ok</span>",
+        "path:/v1/metrics/svc_30/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2310 req/s"
+    },
+    {
+      "id": "svc-031-ap-northeast-1",
+      "name": "telemetry-worker-31",
+      "tier": "canary",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-1@example.org",
+      "port": 8310,
+      "latency_ms": {
+        "p50": 2.75,
+        "p95": 22.625,
+        "p99": 58.5,
+        "error_rate": 0.0002
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 2000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:15",
+        "html:<span class=\"badge\">31 & ok</span>",
+        "path:/v1/metrics/svc_31/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2347 req/s"
+    },
+    {
+      "id": "svc-032-us-east-1",
+      "name": "telemetry-worker-32",
+      "tier": "critical",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-2@example.org",
+      "port": 8320,
+      "latency_ms": {
+        "p50": 3.125,
+        "p95": 23.75,
+        "p99": 63.0,
+        "error_rate": 0.0003
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:0",
+        "html:<span class=\"badge\">32 & ok</span>",
+        "path:/v1/metrics/svc_32/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-032\" \\u0041 OK"
+    },
+    {
+      "id": "svc-033-us-west-2",
+      "name": "telemetry-worker-33",
+      "tier": "standard",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-3@example.org",
+      "port": 8330,
+      "latency_ms": {
+        "p50": 3.5,
+        "p95": 12.5,
+        "p99": 67.5,
+        "error_rate": 0.0004
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 500,
+        "burst_factor": 2.25,
+        "timeout_ns": -1
+      },
+      "tags": [
+        "env:staging",
+        "shard:1",
+        "html:<span class=\"badge\">33 & ok</span>",
+        "path:/v1/metrics/svc_33/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2421 req/s"
+    },
+    {
+      "id": "svc-034-eu-central-1",
+      "name": "telemetry-worker-34",
+      "tier": "batch",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-4@example.org",
+      "port": 8340,
+      "latency_ms": {
+        "p50": 3.875,
+        "p95": 13.625,
+        "p99": 72.0,
+        "error_rate": 0.0005
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:2",
+        "html:<span class=\"badge\">34 & ok</span>",
+        "path:/v1/metrics/svc_34/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2458 req/s"
+    },
+    {
+      "id": "svc-035-ap-northeast-1",
+      "name": "telemetry-worker-35",
+      "tier": "canary",
+      "enabled": false,
+      "deprecated": false,
+      "owner": null,
+      "port": 8350,
+      "latency_ms": {
+        "p50": 4.25,
+        "p95": 14.75,
+        "p99": 45.0,
+        "error_rate": 0.0001
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 1000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:3",
+        "html:<span class=\"badge\">35 & ok</span>",
+        "path:/v1/metrics/svc_35/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2495 req/s"
+    },
+    {
+      "id": "svc-036-us-east-1",
+      "name": "telemetry-worker-36",
+      "tier": "critical",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-0@example.org",
+      "port": 8360,
+      "latency_ms": {
+        "p50": 1.25,
+        "p95": 15.875,
+        "p99": 49.5,
+        "error_rate": 0.0002
+      },
+      "limits": {
+        "max_memory_mb": 512,
+        "cpu_millicores": 1250,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:4",
+        "html:<span class=\"badge\">36 & ok</span>",
+        "path:/v1/metrics/svc_36/query?a=1&b=2"
+      ],
+      "health_note": "Line1\\nChecked \"svc-036\" \\u0041 OK"
+    },
+    {
+      "id": "svc-037-us-west-2",
+      "name": "telemetry-worker-37",
+      "tier": "standard",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-1@example.org",
+      "port": 8370,
+      "latency_ms": {
+        "p50": 1.625,
+        "p95": 17.0,
+        "p99": 54.0,
+        "error_rate": 0.0003
+      },
+      "limits": {
+        "max_memory_mb": 1024,
+        "cpu_millicores": 1500,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:5",
+        "html:<span class=\"badge\">37 & ok</span>",
+        "path:/v1/metrics/svc_37/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2569 req/s"
+    },
+    {
+      "id": "svc-038-eu-central-1",
+      "name": "telemetry-worker-38",
+      "tier": "batch",
+      "enabled": true,
+      "deprecated": false,
+      "owner": "team-platform-2@example.org",
+      "port": 8380,
+      "latency_ms": {
+        "p50": 2.0,
+        "p95": 18.125,
+        "p99": 58.5,
+        "error_rate": 0.0004
+      },
+      "limits": {
+        "max_memory_mb": 1536,
+        "cpu_millicores": 1750,
+        "burst_factor": 1.5,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:prod",
+        "shard:6",
+        "html:<span class=\"badge\">38 & ok</span>",
+        "path:/v1/metrics/svc_38/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2606 req/s"
+    },
+    {
+      "id": "svc-039-ap-northeast-1",
+      "name": "telemetry-worker-39",
+      "tier": "canary",
+      "enabled": true,
+      "deprecated": true,
+      "owner": "team-platform-3@example.org",
+      "port": 8390,
+      "latency_ms": {
+        "p50": 2.375,
+        "p95": 19.25,
+        "p99": 63.0,
+        "error_rate": 0.0005
+      },
+      "limits": {
+        "max_memory_mb": 2048,
+        "cpu_millicores": 2000,
+        "burst_factor": 2.25,
+        "timeout_ns": 30000000000
+      },
+      "tags": [
+        "env:staging",
+        "shard:7",
+        "html:<span class=\"badge\">39 & ok</span>",
+        "path:/v1/metrics/svc_39/query?a=1&b=2"
+      ],
+      "health_note": "Nominal throughput 2643 req/s"
+    }
+  ]
+}

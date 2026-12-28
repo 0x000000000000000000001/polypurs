@@ -1,0 +1,6 @@
+output/
+.spago/
+build/
+.cache/
+*.log
+.DS_Store

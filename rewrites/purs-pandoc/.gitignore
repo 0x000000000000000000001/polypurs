@@ -1,0 +1,4 @@
+output/
+.spago/
+*.purmeta
+.DS_Store

@@ -1,0 +1,8 @@
+id,name,description,amount,tags
+1,Alice,"Standard user, active",1250.50,"core,admin"
+2,"Bob ""The Builder""","Line 1
+Line 2 with ""quotes"" and, commas",0.00,"ops"
+3,José Café,"Multibyte: €100, 日本語, 😀🚀",99999.99,"i18n,utf8"
+4,"","","",-42.25
+5,TrailingEmpty,"ends with empty field",100,
+6,"Lead,Trail","  preserved spaces  ",3.14159,"  padded  "

@@ -1,0 +1,12 @@
+output/
+build/
+.spago/
+.mu-cache/
+.purjs-cache/
+.gopurs-cache/
+.purust-cache/
+.phpurs-cache/
+.pypurs-cache/
+*.o
+*.hi
+.DS_Store

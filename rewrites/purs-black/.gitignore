@@ -1,0 +1,10 @@
+.spago/
+output/
+.purmeta/
+node_modules/
+build/*/output/
+build/*/.spago/
+build/*/spago.lock
+build/*/.purmeta/
+*.log
+__pycache__/

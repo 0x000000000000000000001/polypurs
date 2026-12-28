@@ -1,0 +1,32 @@
+package:
+  name: purs-salmon
+  dependencies:
+    - arrays
+    - console
+    - contravariant
+    - control
+    - effect
+    - enums
+    - foldable-traversable
+    - free
+    - identity
+    - integers
+    - lazy
+    - lists
+    - maybe
+    - newtype
+    - node-process
+    - ordered-collections
+    - prelude
+    - refs
+    - st
+    - strings
+    - tuples
+  test:
+    main: Test.Main
+    dependencies: []
+
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages: {}

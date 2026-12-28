@@ -1,0 +1,16 @@
+output/
+.spago/
+.purmeta/
+.mu-cache/
+build/gopurs/output/
+build/gopurs/.spago/
+build/gopurs/.purmeta/
+build/gopurs/spago.lock
+build/purust/output/
+build/purust/.spago/
+build/purust/.purmeta/
+build/purust/spago.lock
+spago.lock
+node_modules/
+*.log
+.DS_Store

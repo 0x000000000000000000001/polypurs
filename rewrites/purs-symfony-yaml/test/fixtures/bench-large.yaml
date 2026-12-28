@@ -1,0 +1,1244 @@
+# Realistic multi-document Symfony + Kubernetes + CI YAML benchmark fixture
+%YAML 1.2
+---
+# Document 1: Symfony services, routing, security, and framework configuration
+parameters:
+  app.name: "Symfony Polyglot Platform"
+  app.locale: en
+  app.locales: [en, fr, de, es, ja]
+  app.release_date: 2026-12-25
+  app.build_timestamp: 2026-12-25T13:30:00.25Z
+  app.max_retries: 5
+  app.timeout_seconds: 12.5
+  app.hex_mask: 0x00FF
+  app.octal_mode: 0o644
+  app.debug: false
+  app.nullable_dsn: ~
+  app.banner: |
+    ========================================
+      Symfony YAML 1.2 PureScript Rewrite
+      Unicode: café / 日本語 / 🚀
+    ========================================
+  app.description: >
+    This multi-document fixture exercises block mappings,
+    nested sequences, folded and literal block scalars,
+    anchors, aliases, merge keys, flow collections,
+    ISO timestamps, and Unicode escape sequences.
+
+    It serves as both a deterministic cross-backend
+    parity check and a realistic benchmark payload.
+
+defaults: &service_defaults
+  autowire: true
+  autoconfigure: true
+  public: false
+  retry_policy:
+    max_attempts: 3
+    backoff_factor: 1.5
+    jitter: true
+
+cache_defaults: &cache_defaults
+  adapter: cache.adapter.redis
+  default_lifetime: 3600
+  compression: zstd
+
+services:
+  App\\Service\\Module01\\Worker01:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module01\\Worker01"
+    role: repository
+    environment: staging
+    priority: -33
+    weight: 0.375
+    created_at: 2026-02-02T01:07:00Z
+    endpoint: https://svc-01.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 1}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_1"
+      - "caf\u00e9_worker_1"
+      - 1024
+  App\\Service\\Module02\\Worker02:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module02\\Worker02"
+    role: handler
+    environment: dev
+    priority: -16
+    weight: 0.75
+    created_at: 2026-03-03T02:14:00Z
+    endpoint: https://svc-02.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 2}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_2"
+      - "caf\u00e9_worker_2"
+      - 2048
+  App\\Service\\Module03\\Worker03:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module03\\Worker03"
+    role: listener
+    environment: qa
+    priority: 1
+    weight: 1.125
+    created_at: 2026-04-04T03:21:00Z
+    endpoint: https://svc-03.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 3}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_3"
+      - "caf\u00e9_worker_3"
+      - 3072
+  App\\Service\\Module04\\Worker04:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module04\\Worker04"
+    role: serializer
+    environment: prod
+    priority: 18
+    weight: 1.5
+    created_at: 2026-05-05T04:28:00Z
+    endpoint: https://svc-04.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 4}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_4"
+      - "caf\u00e9_worker_4"
+      - 4096
+  App\\Service\\Module05\\Worker05:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module05\\Worker05"
+    role: validator
+    environment: staging
+    priority: 35
+    weight: 1.875
+    created_at: 2026-06-06T05:35:00Z
+    endpoint: https://svc-05.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 5}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_5"
+      - "caf\u00e9_worker_5"
+      - 5120
+  App\\Service\\Module06\\Worker06:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module06\\Worker06"
+    role: controller
+    environment: dev
+    priority: -48
+    weight: 2.25
+    created_at: 2026-07-07T06:42:00Z
+    endpoint: https://svc-06.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 6}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_6"
+      - "caf\u00e9_worker_6"
+      - 6144
+  App\\Service\\Module07\\Worker07:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module07\\Worker07"
+    role: repository
+    environment: qa
+    priority: -31
+    weight: 2.625
+    created_at: 2026-08-08T07:49:00Z
+    endpoint: https://svc-07.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 7}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_7"
+      - "caf\u00e9_worker_7"
+      - 7168
+  App\\Service\\Module08\\Worker08:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module08\\Worker08"
+    role: handler
+    environment: prod
+    priority: -14
+    weight: 3.0
+    created_at: 2026-09-09T08:56:00Z
+    endpoint: https://svc-08.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 8}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_0"
+      - "caf\u00e9_worker_8"
+      - 8192
+    notes: |-
+      Worker 08 handles batch jobs with idempotency.
+      Escaped colon: ok, hash#inline, and indent preservation:
+        indented sub-line
+  App\\Service\\Module09\\Worker09:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module09\\Worker09"
+    role: listener
+    environment: staging
+    priority: 3
+    weight: 3.375
+    created_at: 2026-10-10T09:03:00Z
+    endpoint: https://svc-09.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 9}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_1"
+      - "caf\u00e9_worker_9"
+      - 9216
+  App\\Service\\Module10\\Worker10:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module10\\Worker10"
+    role: serializer
+    environment: dev
+    priority: 20
+    weight: 3.75
+    created_at: 2026-11-11T10:10:00Z
+    endpoint: https://svc-10.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 10}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_2"
+      - "caf\u00e9_worker_10"
+      - 10240
+  App\\Service\\Module11\\Worker11:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module11\\Worker11"
+    role: validator
+    environment: qa
+    priority: 37
+    weight: 0.125
+    created_at: 2026-12-12T11:17:00Z
+    endpoint: https://svc-11.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 11}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_3"
+      - "caf\u00e9_worker_11"
+      - 11264
+  App\\Service\\Module12\\Worker12:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module12\\Worker12"
+    role: controller
+    environment: prod
+    priority: -46
+    weight: 0.5
+    created_at: 2026-01-13T12:24:00Z
+    endpoint: https://svc-12.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 12}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_4"
+      - "caf\u00e9_worker_12"
+      - 12288
+  App\\Service\\Module13\\Worker13:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module13\\Worker13"
+    role: repository
+    environment: staging
+    priority: -29
+    weight: 0.875
+    created_at: 2026-02-14T13:31:00Z
+    endpoint: https://svc-13.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 13}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_5"
+      - "caf\u00e9_worker_13"
+      - 13312
+  App\\Service\\Module14\\Worker14:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module14\\Worker14"
+    role: handler
+    environment: dev
+    priority: -12
+    weight: 1.25
+    created_at: 2026-03-15T14:38:00Z
+    endpoint: https://svc-14.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 14}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_6"
+      - "caf\u00e9_worker_14"
+      - 14336
+  App\\Service\\Module15\\Worker15:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module15\\Worker15"
+    role: listener
+    environment: qa
+    priority: 5
+    weight: 1.625
+    created_at: 2026-04-16T15:45:00Z
+    endpoint: https://svc-15.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 15}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_7"
+      - "caf\u00e9_worker_15"
+      - 15360
+  App\\Service\\Module16\\Worker16:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module16\\Worker16"
+    role: serializer
+    environment: prod
+    priority: 22
+    weight: 2.0
+    created_at: 2026-05-17T16:52:00Z
+    endpoint: https://svc-16.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 16}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_0"
+      - "caf\u00e9_worker_16"
+      - 16384
+    notes: |-
+      Worker 16 handles batch jobs with idempotency.
+      Escaped colon: ok, hash#inline, and indent preservation:
+        indented sub-line
+  App\\Service\\Module17\\Worker17:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module17\\Worker17"
+    role: validator
+    environment: staging
+    priority: 39
+    weight: 2.375
+    created_at: 2026-06-18T17:59:00Z
+    endpoint: https://svc-17.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 17}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_1"
+      - "caf\u00e9_worker_17"
+      - 17408
+  App\\Service\\Module18\\Worker18:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module18\\Worker18"
+    role: controller
+    environment: dev
+    priority: -44
+    weight: 2.75
+    created_at: 2026-07-19T18:06:00Z
+    endpoint: https://svc-18.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 18}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_2"
+      - "caf\u00e9_worker_18"
+      - 18432
+  App\\Service\\Module19\\Worker19:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module19\\Worker19"
+    role: repository
+    environment: qa
+    priority: -27
+    weight: 3.125
+    created_at: 2026-08-20T19:13:00Z
+    endpoint: https://svc-19.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 19}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_3"
+      - "caf\u00e9_worker_19"
+      - 19456
+  App\\Service\\Module20\\Worker20:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module20\\Worker20"
+    role: handler
+    environment: prod
+    priority: -10
+    weight: 3.5
+    created_at: 2026-09-21T20:20:00Z
+    endpoint: https://svc-20.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 20}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_4"
+      - "caf\u00e9_worker_20"
+      - 20480
+  App\\Service\\Module21\\Worker21:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module21\\Worker21"
+    role: listener
+    environment: staging
+    priority: 7
+    weight: 3.875
+    created_at: 2026-10-22T21:27:00Z
+    endpoint: https://svc-21.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 21}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_5"
+      - "caf\u00e9_worker_21"
+      - 21504
+  App\\Service\\Module22\\Worker22:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module22\\Worker22"
+    role: serializer
+    environment: dev
+    priority: 24
+    weight: 0.25
+    created_at: 2026-11-23T22:34:00Z
+    endpoint: https://svc-22.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 22}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_6"
+      - "caf\u00e9_worker_22"
+      - 22528
+  App\\Service\\Module23\\Worker23:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module23\\Worker23"
+    role: validator
+    environment: qa
+    priority: 41
+    weight: 0.625
+    created_at: 2026-12-24T23:41:00Z
+    endpoint: https://svc-23.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 23}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_7"
+      - "caf\u00e9_worker_23"
+      - 23552
+  App\\Service\\Module24\\Worker24:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module24\\Worker24"
+    role: controller
+    environment: prod
+    priority: -42
+    weight: 1.0
+    created_at: 2026-01-25T00:48:00Z
+    endpoint: https://svc-24.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 24}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_0"
+      - "caf\u00e9_worker_24"
+      - 24576
+    notes: |-
+      Worker 24 handles batch jobs with idempotency.
+      Escaped colon: ok, hash#inline, and indent preservation:
+        indented sub-line
+  App\\Service\\Module25\\Worker25:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module25\\Worker25"
+    role: repository
+    environment: staging
+    priority: -25
+    weight: 1.375
+    created_at: 2026-02-26T01:55:00Z
+    endpoint: https://svc-25.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 25}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_1"
+      - "caf\u00e9_worker_25"
+      - 25600
+  App\\Service\\Module26\\Worker26:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module26\\Worker26"
+    role: handler
+    environment: dev
+    priority: -8
+    weight: 1.75
+    created_at: 2026-03-27T02:02:00Z
+    endpoint: https://svc-26.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 26}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_2"
+      - "caf\u00e9_worker_26"
+      - 26624
+  App\\Service\\Module27\\Worker27:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module27\\Worker27"
+    role: listener
+    environment: qa
+    priority: 9
+    weight: 2.125
+    created_at: 2026-04-28T03:09:00Z
+    endpoint: https://svc-27.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 27}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_3"
+      - "caf\u00e9_worker_27"
+      - 27648
+  App\\Service\\Module28\\Worker28:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module28\\Worker28"
+    role: serializer
+    environment: prod
+    priority: 26
+    weight: 2.5
+    created_at: 2026-05-01T04:16:00Z
+    endpoint: https://svc-28.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 28}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_4"
+      - "caf\u00e9_worker_28"
+      - 28672
+  App\\Service\\Module29\\Worker29:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module29\\Worker29"
+    role: validator
+    environment: staging
+    priority: 43
+    weight: 2.875
+    created_at: 2026-06-02T05:23:00Z
+    endpoint: https://svc-29.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 29}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_5"
+      - "caf\u00e9_worker_29"
+      - 29696
+  App\\Service\\Module30\\Worker30:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module30\\Worker30"
+    role: controller
+    environment: dev
+    priority: -40
+    weight: 3.25
+    created_at: 2026-07-03T06:30:00Z
+    endpoint: https://svc-30.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 30}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_6"
+      - "caf\u00e9_worker_30"
+      - 30720
+  App\\Service\\Module31\\Worker31:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module31\\Worker31"
+    role: repository
+    environment: qa
+    priority: -23
+    weight: 3.625
+    created_at: 2026-08-04T07:37:00Z
+    endpoint: https://svc-31.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 31}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_7"
+      - "caf\u00e9_worker_31"
+      - 31744
+  App\\Service\\Module32\\Worker32:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module32\\Worker32"
+    role: handler
+    environment: prod
+    priority: -6
+    weight: 0.0
+    created_at: 2026-09-05T08:44:00Z
+    endpoint: https://svc-32.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 32}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_0"
+      - "caf\u00e9_worker_32"
+      - 32768
+    notes: |-
+      Worker 32 handles batch jobs with idempotency.
+      Escaped colon: ok, hash#inline, and indent preservation:
+        indented sub-line
+  App\\Service\\Module33\\Worker33:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module33\\Worker33"
+    role: listener
+    environment: staging
+    priority: 11
+    weight: 0.375
+    created_at: 2026-10-06T09:51:00Z
+    endpoint: https://svc-33.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 33}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_1"
+      - "caf\u00e9_worker_33"
+      - 33792
+  App\\Service\\Module34\\Worker34:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module34\\Worker34"
+    role: serializer
+    environment: dev
+    priority: 28
+    weight: 0.75
+    created_at: 2026-11-07T10:58:00Z
+    endpoint: https://svc-34.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 34}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_2"
+      - "caf\u00e9_worker_34"
+      - 34816
+  App\\Service\\Module35\\Worker35:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module35\\Worker35"
+    role: validator
+    environment: qa
+    priority: 45
+    weight: 1.125
+    created_at: 2026-12-08T11:05:00Z
+    endpoint: https://svc-35.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 35}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_3"
+      - "caf\u00e9_worker_35"
+      - 35840
+  App\\Service\\Module36\\Worker36:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module36\\Worker36"
+    role: controller
+    environment: prod
+    priority: -38
+    weight: 1.5
+    created_at: 2026-01-09T12:12:00Z
+    endpoint: https://svc-36.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 36}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_4"
+      - "caf\u00e9_worker_36"
+      - 36864
+  App\\Service\\Module37\\Worker37:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module37\\Worker37"
+    role: repository
+    environment: staging
+    priority: -21
+    weight: 1.875
+    created_at: 2026-02-10T13:19:00Z
+    endpoint: https://svc-37.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 37}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_5"
+      - "caf\u00e9_worker_37"
+      - 37888
+  App\\Service\\Module38\\Worker38:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module38\\Worker38"
+    role: handler
+    environment: dev
+    priority: -4
+    weight: 2.25
+    created_at: 2026-03-11T14:26:00Z
+    endpoint: https://svc-38.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 38}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_6"
+      - "caf\u00e9_worker_38"
+      - 38912
+  App\\Service\\Module39\\Worker39:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module39\\Worker39"
+    role: listener
+    environment: qa
+    priority: 13
+    weight: 2.625
+    created_at: 2026-04-12T15:33:00Z
+    endpoint: https://svc-39.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 39}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_7"
+      - "caf\u00e9_worker_39"
+      - 39936
+  App\\Service\\Module40\\Worker40:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module40\\Worker40"
+    role: serializer
+    environment: prod
+    priority: 30
+    weight: 3.0
+    created_at: 2026-05-13T16:40:00Z
+    endpoint: https://svc-40.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 40}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_0"
+      - "caf\u00e9_worker_40"
+      - 40960
+    notes: |-
+      Worker 40 handles batch jobs with idempotency.
+      Escaped colon: ok, hash#inline, and indent preservation:
+        indented sub-line
+  App\\Service\\Module41\\Worker41:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module41\\Worker41"
+    role: validator
+    environment: staging
+    priority: 47
+    weight: 3.375
+    created_at: 2026-06-14T17:47:00Z
+    endpoint: https://svc-41.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 41}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_1"
+      - "caf\u00e9_worker_41"
+      - 41984
+  App\\Service\\Module42\\Worker42:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module42\\Worker42"
+    role: controller
+    environment: dev
+    priority: -36
+    weight: 3.75
+    created_at: 2026-07-15T18:54:00Z
+    endpoint: https://svc-42.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 42}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_2"
+      - "caf\u00e9_worker_42"
+      - 43008
+  App\\Service\\Module43\\Worker43:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module43\\Worker43"
+    role: repository
+    environment: qa
+    priority: -19
+    weight: 0.125
+    created_at: 2026-08-16T19:01:00Z
+    endpoint: https://svc-43.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 43}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_3"
+      - "caf\u00e9_worker_43"
+      - 44032
+  App\\Service\\Module44\\Worker44:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module44\\Worker44"
+    role: handler
+    environment: prod
+    priority: -2
+    weight: 0.5
+    created_at: 2026-09-17T20:08:00Z
+    endpoint: https://svc-44.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 44}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_4"
+      - "caf\u00e9_worker_44"
+      - 45056
+  App\\Service\\Module45\\Worker45:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module45\\Worker45"
+    role: listener
+    environment: staging
+    priority: 15
+    weight: 0.875
+    created_at: 2026-10-18T21:15:00Z
+    endpoint: https://svc-45.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 45}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_5"
+      - "caf\u00e9_worker_45"
+      - 46080
+  App\\Service\\Module46\\Worker46:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module46\\Worker46"
+    role: serializer
+    environment: dev
+    priority: 32
+    weight: 1.25
+    created_at: 2026-11-19T22:22:00Z
+    endpoint: https://svc-46.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 46}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_6"
+      - "caf\u00e9_worker_46"
+      - 47104
+  App\\Service\\Module47\\Worker47:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module47\\Worker47"
+    role: validator
+    environment: qa
+    priority: 49
+    weight: 1.625
+    created_at: 2026-12-20T23:29:00Z
+    endpoint: https://svc-47.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 47}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_7"
+      - "caf\u00e9_worker_47"
+      - 48128
+  App\\Service\\Module48\\Worker48:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module48\\Worker48"
+    role: controller
+    environment: prod
+    priority: -34
+    weight: 2.0
+    created_at: 2026-01-21T00:36:00Z
+    endpoint: https://svc-48.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 48}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_0"
+      - "caf\u00e9_worker_48"
+      - 49152
+    notes: |-
+      Worker 48 handles batch jobs with idempotency.
+      Escaped colon: ok, hash#inline, and indent preservation:
+        indented sub-line
+  App\\Service\\Module49\\Worker49:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module49\\Worker49"
+    role: repository
+    environment: staging
+    priority: -17
+    weight: 2.375
+    created_at: 2026-02-22T01:43:00Z
+    endpoint: https://svc-49.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 49}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_1"
+      - "caf\u00e9_worker_49"
+      - 50176
+  App\\Service\\Module50\\Worker50:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module50\\Worker50"
+    role: handler
+    environment: dev
+    priority: 0
+    weight: 2.75
+    created_at: 2026-03-23T02:50:00Z
+    endpoint: https://svc-50.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 50}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_2"
+      - "caf\u00e9_worker_50"
+      - 51200
+  App\\Service\\Module51\\Worker51:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module51\\Worker51"
+    role: listener
+    environment: qa
+    priority: 17
+    weight: 3.125
+    created_at: 2026-04-24T03:57:00Z
+    endpoint: https://svc-51.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 51}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_3"
+      - "caf\u00e9_worker_51"
+      - 52224
+  App\\Service\\Module52\\Worker52:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module52\\Worker52"
+    role: serializer
+    environment: prod
+    priority: 34
+    weight: 3.5
+    created_at: 2026-05-25T04:04:00Z
+    endpoint: https://svc-52.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 52}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_4"
+      - "caf\u00e9_worker_52"
+      - 53248
+  App\\Service\\Module53\\Worker53:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module53\\Worker53"
+    role: validator
+    environment: staging
+    priority: -49
+    weight: 3.875
+    created_at: 2026-06-26T05:11:00Z
+    endpoint: https://svc-53.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 53}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_5"
+      - "caf\u00e9_worker_53"
+      - 54272
+  App\\Service\\Module54\\Worker54:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module54\\Worker54"
+    role: controller
+    environment: dev
+    priority: -32
+    weight: 0.25
+    created_at: 2026-07-27T06:18:00Z
+    endpoint: https://svc-54.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 54}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_6"
+      - "caf\u00e9_worker_54"
+      - 55296
+  App\\Service\\Module55\\Worker55:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module55\\Worker55"
+    role: repository
+    environment: qa
+    priority: -15
+    weight: 0.625
+    created_at: 2026-08-28T07:25:00Z
+    endpoint: https://svc-55.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 55}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_7"
+      - "caf\u00e9_worker_55"
+      - 56320
+  App\\Service\\Module56\\Worker56:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module56\\Worker56"
+    role: handler
+    environment: prod
+    priority: 2
+    weight: 1.0
+    created_at: 2026-09-01T08:32:00Z
+    endpoint: https://svc-56.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 56}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_0"
+      - "caf\u00e9_worker_56"
+      - 57344
+    notes: |-
+      Worker 56 handles batch jobs with idempotency.
+      Escaped colon: ok, hash#inline, and indent preservation:
+        indented sub-line
+  App\\Service\\Module57\\Worker57:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module57\\Worker57"
+    role: listener
+    environment: staging
+    priority: 19
+    weight: 1.375
+    created_at: 2026-10-02T09:39:00Z
+    endpoint: https://svc-57.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 57}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_1"
+      - "caf\u00e9_worker_57"
+      - 58368
+  App\\Service\\Module58\\Worker58:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module58\\Worker58"
+    role: serializer
+    environment: dev
+    priority: 36
+    weight: 1.75
+    created_at: 2026-11-03T10:46:00Z
+    endpoint: https://svc-58.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 58}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_2"
+      - "caf\u00e9_worker_58"
+      - 59392
+  App\\Service\\Module59\\Worker59:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module59\\Worker59"
+    role: validator
+    environment: qa
+    priority: -47
+    weight: 2.125
+    created_at: 2026-12-04T11:53:00Z
+    endpoint: https://svc-59.internal:8443/v1/items:batch
+    tags: [{name: "app.validator", priority: 59}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_3"
+      - "caf\u00e9_worker_59"
+      - 60416
+  App\\Service\\Module60\\Worker60:
+    <<: [*service_defaults, *cache_defaults]
+    public: true
+    class: "App\\Service\\Module60\\Worker60"
+    role: controller
+    environment: prod
+    priority: -30
+    weight: 2.5
+    created_at: 2026-01-05T12:00:00Z
+    endpoint: https://svc-60.internal:8443/v1/items:batch
+    tags: [{name: "app.controller", priority: 60}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_4"
+      - "caf\u00e9_worker_60"
+      - 61440
+  App\\Service\\Module61\\Worker61:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module61\\Worker61"
+    role: repository
+    environment: staging
+    priority: -13
+    weight: 2.875
+    created_at: 2026-02-06T13:07:00Z
+    endpoint: https://svc-61.internal:8443/v1/items:batch
+    tags: [{name: "app.repository", priority: 61}, {name: "env.staging", enabled: true}]
+    arguments:
+      - "@logger.channel_5"
+      - "caf\u00e9_worker_61"
+      - 62464
+  App\\Service\\Module62\\Worker62:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module62\\Worker62"
+    role: handler
+    environment: dev
+    priority: 4
+    weight: 3.25
+    created_at: 2026-03-07T14:14:00Z
+    endpoint: https://svc-62.internal:8443/v1/items:batch
+    tags: [{name: "app.handler", priority: 62}, {name: "env.dev", enabled: true}]
+    arguments:
+      - "@logger.channel_6"
+      - "caf\u00e9_worker_62"
+      - 63488
+  App\\Service\\Module63\\Worker63:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module63\\Worker63"
+    role: listener
+    environment: qa
+    priority: 21
+    weight: 3.625
+    created_at: 2026-04-08T15:21:00Z
+    endpoint: https://svc-63.internal:8443/v1/items:batch
+    tags: [{name: "app.listener", priority: 63}, {name: "env.qa", enabled: true}]
+    arguments:
+      - "@logger.channel_7"
+      - "caf\u00e9_worker_63"
+      - 64512
+  App\\Service\\Module64\\Worker64:
+    <<: [*service_defaults, *cache_defaults]
+    public: false
+    class: "App\\Service\\Module64\\Worker64"
+    role: serializer
+    environment: prod
+    priority: 38
+    weight: 0.0
+    created_at: 2026-05-09T16:28:00Z
+    endpoint: https://svc-64.internal:8443/v1/items:batch
+    tags: [{name: "app.serializer", priority: 64}, {name: "env.prod", enabled: true}]
+    arguments:
+      - "@logger.channel_0"
+      - "caf\u00e9_worker_64"
+      - 65536
+    notes: |-
+      Worker 64 handles batch jobs with idempotency.
+      Escaped colon: ok, hash#inline, and indent preservation:
+        indented sub-line
+...
+---
+# Document 2: Kubernetes Deployment & Service Manifest
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: symfony-api-gateway
+  namespace: production
+  labels: {app: api-gateway, tier: backend, release: "2026.12"}
+spec:
+  replicas: 6
+  selector:
+    matchLabels:
+      app: api-gateway
+  template:
+    metadata:
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "9090"
+    spec:
+      containers:
+        - name: worker-container-01
+          image: ghcr.io/acme/symfony-worker:v2.1.0
+          ports:
+            - containerPort: 8001
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "01"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-02
+          image: ghcr.io/acme/symfony-worker:v2.2.0
+          ports:
+            - containerPort: 8002
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "02"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-03
+          image: ghcr.io/acme/symfony-worker:v2.3.0
+          ports:
+            - containerPort: 8003
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "03"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-04
+          image: ghcr.io/acme/symfony-worker:v2.4.0
+          ports:
+            - containerPort: 8004
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "04"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-05
+          image: ghcr.io/acme/symfony-worker:v2.5.0
+          ports:
+            - containerPort: 8005
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "05"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-06
+          image: ghcr.io/acme/symfony-worker:v2.6.0
+          ports:
+            - containerPort: 8006
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "06"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-07
+          image: ghcr.io/acme/symfony-worker:v2.7.0
+          ports:
+            - containerPort: 8007
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "07"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-08
+          image: ghcr.io/acme/symfony-worker:v2.8.0
+          ports:
+            - containerPort: 8008
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "08"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-09
+          image: ghcr.io/acme/symfony-worker:v2.9.0
+          ports:
+            - containerPort: 8009
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "09"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-10
+          image: ghcr.io/acme/symfony-worker:v2.10.0
+          ports:
+            - containerPort: 8010
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "10"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-11
+          image: ghcr.io/acme/symfony-worker:v2.11.0
+          ports:
+            - containerPort: 8011
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "11"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+        - name: worker-container-12
+          image: ghcr.io/acme/symfony-worker:v2.12.0
+          ports:
+            - containerPort: 8012
+              protocol: TCP
+          env:
+            - name: WORKER_ID
+              value: "12"
+            - name: ENABLE_METRICS
+              value: "true"
+          resources:
+            limits: {cpu: "500m", memory: "512Mi"}
+            requests: {cpu: "100m", memory: "128Mi"}
+...
+---
+# Document 3: CI Pipeline Matrix & Edge-Case Payload
+name: Multi-Backend Verification Pipeline
+on:
+  push:
+    branches: [main, release/2026]
+  pull_request:
+    paths: ["src/**", "test/**"]
+jobs:
+  matrix_test:
+    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        backend: [purs-js, purjs, gopurs, purust, phpurs, pypurs]
+        profile: [dev, release]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Run conformance & parity
+        run: |
+          set -euo pipefail
+          ./test.sh
+          ./test-backends.sh
+        env:
+          CARGO_BUILD_JOBS: "2"
+          GOMAXPROCS: "2"
+          RAYON_NUM_THREADS: "2"
+...

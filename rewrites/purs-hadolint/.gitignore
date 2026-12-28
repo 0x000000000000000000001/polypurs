@@ -1,0 +1,5 @@
+output/
+.spago/
+*.purmeta
+.DS_Store
+node_modules/

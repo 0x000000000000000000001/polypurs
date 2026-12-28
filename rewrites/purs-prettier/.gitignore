@@ -1,0 +1,6 @@
+output/
+.spago/
+build/
+spago.lock
+*.log
+.DS_Store

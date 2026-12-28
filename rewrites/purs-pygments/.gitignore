@@ -1,0 +1,10 @@
+output/
+.spago/
+.purmeta/
+.mu-cache/
+build/*/.spago/
+build/*/output/
+build/*/.purmeta/
+node_modules/
+*.log
+.DS_Store

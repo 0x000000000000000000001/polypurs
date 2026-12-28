@@ -1,0 +1,6 @@
+.build/
+.spago/
+output/
+node_modules/
+*.log
+/tmp/

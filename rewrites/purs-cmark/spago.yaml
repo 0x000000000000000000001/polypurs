@@ -1,0 +1,22 @@
+package:
+  name: purs-cmark
+  dependencies:
+    - arrays
+    - console
+    - effect
+    - either
+    - enums
+    - integers
+    - maybe
+    - node-buffer
+    - node-fs
+    - node-process
+    - ordered-collections
+    - partial
+    - prelude
+    - st
+    - strings
+    - tailrec
+workspace:
+  packageSet:
+    registry: 77.7.0
