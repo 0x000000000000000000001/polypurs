@@ -5484,16 +5484,33 @@ Tool | Hand-written Python<br>↓<br>CPython | Hand-written PureScript<br>↓<br
 
 #### From Haskell
 
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Haskell (lower is better)](docs/assets/charts/rewrites-haskell.svg?v=9677fe49)
+
+![Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Haskell (ratio vs Haskell, lower is better)](docs/assets/charts/rewrites-haskell-ratio-haskell.svg?v=9fcab9ef)
+
 <details>
-<summary>Planned targets (TODO) & independent third-party studies</summary>
+<summary>Detailed results</summary>
 
 Tool | Hand-written Haskell<br>↓<br>GHC -O2 | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust<br>↓<br>rustc -O3<br>+ thin LTO
 --- | --- | --- | --- | --- |
-[lucasdicioccio/salmon](https://github.com/lucasdicioccio/salmon) (`salmon-core` `foldDag` + `DagCompact`)<br>(100k to 5M-node DAG folding: `Cofree`/`Lazy`/`Later` sharing, `Data.Map`/`Set`, open-addressing `STArray`/`STRef` tables, conflict detection; see independent 4-round study on one Xeon core in containers, median of 5 runs, vs upstream untuned GHC 9.10.3 `-O1` `Map`/`Cofree` fold: [round 1](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-study.html), [round 2](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-round-two.html), [round 4 PR #502](https://github.com/lucasdicioccio/salmon/pull/502): `1.02x` to `2.34x` faster at same layout `round1`, `1.47x` to `6.75x` faster and `3x` to `140x` less RAM with flat-array `DagCompact`, which compares two layouts as well as two compilers) | (TODO on M4) | (TODO) | (TODO) | (TODO on M4) |
-[jgm/pandoc](https://github.com/jgm/pandoc)<br>(Markdown/CommonMark to Pandoc AST to HTML & AST filters: large recursive ADTs, text ropes, multi-pass generic traversals) | (TODO) | (TODO) | (TODO) | (TODO) |
-[dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell)<br>(Dhall parser, typechecker & NbE normalizer: typed lambda-calculus evaluation, higher-order closures, capture-avoiding substitution, semantic hashing) | (TODO) | (TODO) | (TODO) | (TODO) |
+| | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> | | |
+| | | <div align="center">**WIP**<br>↓</div> | | |
+[lucasdicioccio/salmon](https://github.com/lucasdicioccio/salmon) → `purs-salmon`:<br>8-graph 100k-node + `dense32` DAG fold (`DagCompact` flat-array vs GHC `salmon-core`, comparing two layouts as well as compilers; same-layout `round1`: `gopurs` 8101.70 ms / 0.66x, `purust` 11767.69 ms / 0.96x, `purjs` 6/8 due to 8 MB stack limit; see independent Xeon study [round 1](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-study.html), [round 2](https://lucasdicioccio.github.io/salmon/specs-purescript-purust-round-two.html), [round 4 PR #502](https://github.com/lucasdicioccio/salmon/pull/502)) | 12267.01 ms | 2185.88 ms | 4462.98 ms | 6310.04 ms |
+↳ /Haskell | — | 0.18x | 0.36x | 0.51x |
+[jgm/pandoc](https://github.com/jgm/pandoc) → `purs-pandoc`:<br>CommonMark → Pandoc AST → 4-pass generic `walk`/`query` filters → HTML5 (12 docs, 142.8 KB MD → 364.8 KB HTML5, byte-exact parity, 1 iter) | 78.45 ms | 20.40 ms | 13.10 ms | 14.20 ms |
+↳ /Haskell | — | 0.26x | 0.17x | 0.18x |
+[dhall-lang/dhall-haskell](https://github.com/dhall-lang/dhall-haskell) → `purs-dhall`:<br>Dhall parse + dependent typecheck + NbE normalize + canonical CBOR/SHA-256 semantic hash (8 programs, 5,527 B CBOR, bit-exact SHA-256 parity, 1 iter) | 18.06 ms | 2.47 ms | 2.76 ms | 4.19 ms |
+↳ /Haskell | — | 0.14x | 0.15x | 0.23x |
+[hadolint/hadolint](https://github.com/hadolint/hadolint) → `purs-hadolint`:<br>Dockerfile combinator parser + 65 `DL*` lint rules (30 Dockerfiles, 95.4 KB, 348 exact diags, 1 iter; `dl-only` ref without ShellCheck, full `hadolint` = 941.04 ms) | 138.19 ms | 17.25 ms | 9.41 ms | 7.95 ms |
+↳ /Haskell | — | 0.12x | 0.07x | 0.06x |
+| | | <div align="center">**TODO**<br>↓</div> | | |
 [koalaman/shellcheck](https://github.com/koalaman/shellcheck)<br>(POSIX/Bash combinator parser & static analyzer: backtracking parsers, large ASTs, rule-engine dataflow passes) | (TODO) | (TODO) | (TODO) | (TODO) |
-[hadolint/hadolint](https://github.com/hadolint/hadolint)<br>(Dockerfile parser & rule linter: incremental directives AST, rule matching, diagnostics) | (TODO) | (TODO) | (TODO) | (TODO) |
+**Total** | <strong>12501.71 ms</strong> | <strong>2226.00 ms</strong> | <strong>4488.25 ms</strong> | <strong>6336.37 ms</strong> |
+↳ /Haskell | — | <strong>0.18x</strong> | <strong>0.36x</strong> | <strong>0.51x</strong> |
+↳ μ/Haskell | — | <strong>0.18x</strong> | <strong>0.19x</strong> | <strong>0.25x</strong> |
+↳ Q₂/Haskell | — | <strong>0.16x</strong> | <strong>0.16x</strong> | <strong>0.21x</strong> |
+↳ Q₄/Haskell | — | <strong>0.26x</strong> | <strong>0.36x</strong> | <strong>0.51x</strong> |
+↳ G/Haskell | — | <strong>0.17x</strong> | <strong>0.16x</strong> | <strong>0.19x</strong> |
 
 </details>
 

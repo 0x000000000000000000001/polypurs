@@ -206,6 +206,7 @@ function buildChartSpecs(tables) {
   const rwRustT = findTable(tables, "#### From Rust");
   const rwCT = findTable(tables, "#### From C / C++");
   const rwPyT = findTable(tables, "#### From Python");
+  const rwHsT = findTable(tables, "#### From Haskell");
   const feT = findTable(tables, "##### Frontend (");
   const b8xT = findTable(tables, "##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): JS");
   const compGoT = findTable(tables, "#### ... to Go");
@@ -307,6 +308,8 @@ function buildChartSpecs(tables) {
         return { suffix: "ratio-rust", title: "Ratio /Rust", refLabel: "1× Rust", ariaDesc: "ratio vs Rust" };
       case "/Python":
         return { suffix: "ratio-python", title: "Ratio /Python", refLabel: "1× Python", ariaDesc: "ratio vs Python" };
+      case "/Haskell":
+        return { suffix: "ratio-haskell", title: "Ratio /Haskell", refLabel: "1× Haskell", ariaDesc: "ratio vs Haskell (GHC -O2)" };
       case "/purs":
         return { suffix: "ratio-purs", title: "Ratio /purs", refLabel: "1× purs", ariaDesc: "ratio vs purs official" };
       case "gopurs/googoo":
@@ -518,6 +521,12 @@ function buildChartSpecs(tables) {
   ];
   const rwPyCols = [
     [1, "Python (CPython)"],
+    [2, "purjs (JS)"],
+    [3, "gopurs (Go)"],
+    [4, "purust (Rust)"],
+  ];
+  const rwHsCols = [
+    [1, "Haskell (GHC -O2)"],
     [2, "purjs (JS)"],
     [3, "gopurs (Go)"],
     [4, "purust (Rust)"],
@@ -845,6 +854,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(rwPyT, "ms", rwPyCols),
     },
     ...makeTableRatios("rewrites-python", "Rewrite benchmarks (PureScript vs Python)", rwPyT, `${countDataRows(rwPyT)} tools`, rwPyCols, ["/Python"]),
+    {
+      id: "rewrites-haskell",
+      ariaLabel: "Rewrite benchmarks: PureScript JS, Go & Rust vs hand-written Haskell (lower is better)",
+      unit: "ms",
+      caption: `${countDataRows(rwHsT)} tools`,
+      rows: fromTotals(rwHsT, "ms", rwHsCols),
+    },
+    ...makeTableRatios("rewrites-haskell", "Rewrite benchmarks (PureScript vs Haskell)", rwHsT, `${countDataRows(rwHsT)} tools`, rwHsCols, ["/Haskell"]),
     {
       id: "compile-frontend",
       ariaLabel: "Frontend compilation time: mu vs iris TAST fork vs purs TAST fork vs purs official (lower is better)",
