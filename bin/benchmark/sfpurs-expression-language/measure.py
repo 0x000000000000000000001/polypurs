@@ -14,7 +14,7 @@ import sys
 import time
 
 HERE = Path(__file__).resolve().parent
-SFPURS_ROOT = HERE.parents[3] / "sfpurs" / "sfpurs-expression-language"
+SFPURS_ROOT = HERE.parents[2] / "rewrites" / "purs-symfony-expression-language"
 CORPUS = HERE / "corpus.tsv"
 DRIVER_JS = HERE / "driver.mjs"
 DRIVER_GO = HERE / "driver.go"

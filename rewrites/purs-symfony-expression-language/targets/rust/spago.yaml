@@ -1,0 +1,40 @@
+package:
+  name: sfpurs-expression-language
+  dependencies:
+    - arrays
+    - console
+    - effect
+    - integers
+    - maybe
+    - prelude
+    - st
+workspace:
+  packageSet:
+    registry: 77.7.0
+  extraPackages:
+    prelude:
+      path: "../../../../../purust/purust-prelude"
+    effect:
+      path: "../../../../../purust/purust-effect"
+    console:
+      path: "../../../../../purust/purust-console"
+    foldable-traversable:
+      path: "../../../../../purust/purust-foldable-traversable"
+    st:
+      path: "../../../../../purust/purust-st"
+    refs:
+      path: "../../../../../purust/purust-refs"
+    unsafe-coerce:
+      path: "../../../../../purust/purust-unsafe-coerce"
+    functions:
+      path: "../../../../../purust/purust-functions"
+    partial:
+      path: "../../../../../purust/purust-partial"
+    arrays:
+      path: "../../../../../purust/purust-arrays"
+    integers:
+      path: "../../../../../purust/purust-integers"
+    numbers:
+      path: "../../../../../purust/purust-numbers"
+    unfoldable:
+      path: "../../../../../purust/purust-unfoldable"

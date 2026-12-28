@@ -5307,9 +5307,9 @@ Tool | Hand-written PHP<br>↓<br>Zend / FrankenPHP | Hand-written PureScript<br
 --- | --- | --- | --- |
 | | | | <div align="center">**Stable**<br>↓<br>Coming soon...</div> |
 | | | | <div align="center">**WIP**<br>↓</div> |
-[symfony/expression-language](https://github.com/symfony/expression-language) → [sfpurs-expression-language](https://github.com/0x000000000000000000001/sfpurs-expression-language):<br>8 ops, JIT OFF | 237.71 μs | 68.97 μs | 47.13 μs |
+[symfony/expression-language](https://github.com/symfony/expression-language) → [`purs-symfony-expression-language`](rewrites/purs-symfony-expression-language):<br>8 ops, JIT OFF | 237.71 μs | 68.97 μs | 47.13 μs |
 ↳ /PHP | — | 0.29x | 0.20x |
-[symfony/expression-language](https://github.com/symfony/expression-language) → [sfpurs-expression-language](https://github.com/0x000000000000000000001/sfpurs-expression-language):<br>8 ops, JIT ON | 164.85 μs | 63.57 μs | 45.46 μs |
+[symfony/expression-language](https://github.com/symfony/expression-language) → [`purs-symfony-expression-language`](rewrites/purs-symfony-expression-language):<br>8 ops, JIT ON | 164.85 μs | 63.57 μs | 45.46 μs |
 ↳ /PHP | — | 0.39x | 0.28x |
 | | | | <div align="center">**TODO**<br>↓</div> |
 [symfony/routing](https://github.com/symfony/routing) (radix/regex URL matcher: string slicing, prefix trees, zero-alloc dispatch) | (TODO) | (TODO) | (TODO) |

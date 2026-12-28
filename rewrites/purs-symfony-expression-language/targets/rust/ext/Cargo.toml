@@ -1,0 +1,19 @@
+[workspace]
+
+[package]
+name = "sfpurs_el_rust_core"
+version = "0.1.0"
+edition = "2021"
+
+[lib]
+crate-type = ["staticlib"]
+path = "src/lib.rs"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[dependencies]
+purust_core = { path = "../output/purust_core" }
+Purs_Sfpurs_ExpressionLanguage_Api = { path = "../output/Purs_Sfpurs_ExpressionLanguage_Api" }

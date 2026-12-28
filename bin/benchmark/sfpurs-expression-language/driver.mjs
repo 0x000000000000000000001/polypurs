@@ -3,7 +3,7 @@ import {
   compileWithConfig,
   lintWithConfig,
   dumpWithConfig,
-} from "../../../../sfpurs/sfpurs-expression-language/targets/js/output/Sfpurs.ExpressionLanguage.Api/index.js";
+} from "../../../rewrites/purs-symfony-expression-language/targets/js/output/Sfpurs.ExpressionLanguage.Api/index.js";
 
 const corpusPath = process.argv[2];
 const iters = Number.parseInt(process.argv[3] || "1000", 10);

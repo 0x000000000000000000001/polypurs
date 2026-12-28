@@ -19,6 +19,8 @@ composer.lock
 composer.json
 !/run/bak/php/composer.json
 !/run/bak/php/composer.lock
+!/rewrites/*/composer.json
+!/rewrites/*/composer.lock
 .composer-spago.json
 cachegrind.out*
 .psc-ide-port
@@ -42,3 +44,12 @@ rewrites/*/node_modules/
 rewrites/*/target/
 rewrites/*/build/
 rewrites/*/dist-newstyle/
+rewrites/*/vendor/
+rewrites/*/ref/
+rewrites/*/.phpunit.cache/
+rewrites/*/targets/*/.spago/
+rewrites/*/targets/*/output/
+rewrites/*/targets/*/.purmeta/
+rewrites/*/targets/*/vendor/
+rewrites/*/targets/*/ext/target/
+rewrites/*/targets/*/ext/build/
