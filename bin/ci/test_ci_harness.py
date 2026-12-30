@@ -247,6 +247,11 @@ class CalibratorTests(unittest.TestCase):
             res = subprocess.run([sys.executable, "-B", str(HERE / script), "--help"], capture_output=True, text=True, timeout=15)
             self.assertEqual(res.returncode, 0, f"{script} --help failed: {res.stderr}")
 
+    def test_vendored_float32_present_for_ci_guard(self):
+        support_dir = ROOT / "src/scaling/support/Data"
+        for fn in ("Float32.purs", "Float32.go", "Float32.js", "Float32.rs"):
+            self.assertTrue((support_dir / fn).is_file(), f"Missing vendored {fn}")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

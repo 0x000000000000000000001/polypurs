@@ -203,6 +203,16 @@ def prepare_go_workspace(work_dir, lib_root, spago_cache_dir=None):
             fallback = (ROOT / rel).resolve()
             if fallback.is_dir():
                 candidate = fallback
+            elif pkg_dir_name == "purust-float32" and (ROOT / "src/scaling/support/Data/Float32.purs").is_file():
+                vendored = work_dir / ".vendored-float32"
+                src_data = vendored / "src/Data"
+                src_data.mkdir(parents=True, exist_ok=True)
+                (vendored / "spago.yaml").write_text("package:\n  name: float32\n  dependencies:\n    - prelude\n")
+                for fn in ("Float32.purs", "Float32.go", "Float32.js", "Float32.rs"):
+                    src_f = ROOT / "src/scaling/support/Data" / fn
+                    if src_f.is_file():
+                        shutil.copy2(src_f, src_data / fn)
+                candidate = vendored
             else:
                 raise RuntimeError(f"Missing Go library checkout {pkg_dir_name} under {lib_root}")
         return match.group(1) + json.dumps(str(candidate))
