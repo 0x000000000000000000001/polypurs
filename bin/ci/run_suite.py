@@ -1196,7 +1196,7 @@ def main(argv=None):
     ap.add_argument("--shard", default="0/1", help="Shard spec INDEX/TOTAL (default: 0/1).")
     ap.add_argument("--profiles", default="release", help="Comma-separated profiles: release, dev, or release,dev.")
     ap.add_argument("--rounds", type=int, default=3, help="Interleaved measurement rounds per target (default: 3).")
-    ap.add_argument("--check-sync", action="store_true", default=True, help="Enforce 100% README.md sync (default: true).")
+    ap.add_argument("--check-sync", action="store_true", default=True, help="Enforce 100%% README.md sync (default: true).")
     ap.add_argument("--oracles", default=str(ORACLES_PATH), help="Path to locked oracles.json.")
     ap.add_argument("--record-oracles", help="Write/merge freshly computed deterministic oracles into this JSON file.")
     ap.add_argument("--baseline", help="Optional baseline JSON for Layer-1 size & Layer-2 normalized thresholds.")

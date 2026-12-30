@@ -242,5 +242,11 @@ class CalibratorTests(unittest.TestCase):
         self.assertEqual(ev2["status"], "pass", ev2)
 
 
+    def test_cli_help_flags_parse_cleanly(self):
+        for script in ("readme_manifest.py", "calibrator.py", "run_suite.py"):
+            res = subprocess.run([sys.executable, "-B", str(HERE / script), "--help"], capture_output=True, text=True, timeout=15)
+            self.assertEqual(res.returncode, 0, f"{script} --help failed: {res.stderr}")
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
