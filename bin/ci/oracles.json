@@ -1,0 +1,192 @@
+{
+  "core:array-indexing": {
+    "kind": "exact",
+    "text": "array_indexing=24543396:24543396"
+  },
+  "core:json-decoding": {
+    "kind": "json_expected",
+    "modules": 17,
+    "sha256": "fa18a70d99b924820157c28c047432b30672498ec4da10a468fa6f4f52578e71"
+  },
+  "core:json-typed-ast": {
+    "kind": "json_expected",
+    "modules": 12,
+    "sha256": "f1d5ff5ed4edcdb283d71a323fe2bb4fdd75d9f408f578230008cc027f9707bf"
+  },
+  "extended:app-x": {
+    "kind": "extended",
+    "values": {
+      "ext:aff": "10",
+      "ext:file": "10000",
+      "ext:par": "Checksum: 679142946",
+      "ext:starray": "10",
+      "ext:string": "2000"
+    }
+  },
+  "rewrite:purs-acorn": {
+    "kind": "rewrite_sha256",
+    "preview": "selftest:SELFTEST OK nodes=28 digest=13219613\nbench:OK iters=2 src_len=154389 nodes=30589 digest=436956 total_nodes=61178",
+    "sha256": "df117eda4dfaad4e0e1734bd0cc18b80187e2869baf29eaeae2725214a078d20"
+  },
+  "rewrite:purs-ajv": {
+    "kind": "rewrite_sha256",
+    "preview": "selftest:SELFTEST_OK passed=15/15\nbench:BENCH_OK schemas=4 docs=2000 iters=5 valid=5895 invalid=4105 checksum=2932159",
+    "sha256": "68e262d8afb24ee945494948b518e2f8e1a3d3681f774f7e31371cf21e2d753b"
+  },
+  "rewrite:purs-black": {
+    "kind": "rewrite_sha256",
+    "preview": "BENCH_OK iters=2 out_len=110456 checksum=1171548",
+    "sha256": "7e7fe877cae9894ec9863fa9eefc1d1b537bf5d2a3e99d8a80085ec08ce97a71"
+  },
+  "rewrite:purs-cmark": {
+    "kind": "rewrite_sha256",
+    "preview": "parity:PARITY spec=652/652 gfm=69/69 extra=19/19 hash=260f532-cbc299\nbench:BENCH iters=2 chars=305164 hash=1a33ecc-f73559",
+    "sha256": "09bf32ceaa897db2d9b9f1a622831c312eb3e25f0d4ff3e2083ed943d1741885"
+  },
+  "rewrite:purs-csv": {
+    "kind": "rewrite_sha256",
+    "preview": "selftest:SELFTEST OK: 477/477 passed digest=38e38c75\nbench:BENCH OK: file=<POLYPURS>/rewrites/purs-csv/fixtures/rfc4180_complex.csv iters=5 rows=35 fields=195 bytes=1665 digest=cb21fe32",
+    "sha256": "1aeb4a314c917624c79bc5c60f5de5d5ef1051c0e5c88ebbc80c32b21a1f99b2"
+  },
+  "rewrite:purs-deflate": {
+    "kind": "rewrite_sha256",
+    "preview": "BENCH_OK fmt=gzip level=6 iters=3 in=114980 out=24325 crc32=00e50e76",
+    "sha256": "b2d2e336d01fd4a62f57a6aaff8e04fe8fec4886493e20c44b3e0d930f907f3b"
+  },
+  "rewrite:purs-dhall": {
+    "kind": "rewrite_sha256",
+    "preview": "01_kubernetes_deploy.dhall=sha256:aa11ae4cf1e1c614d157e0450884ae277fb610a34016f57016aac0e9e607ab72\n02_church_arithmetic.dhall=sha256:647404b6963fb452cd2a8d2a778b4ef415f9b81052082325c4f972290549739b\n03_list_pipeline.dhall=sha256:8ec8c9c698e3",
+    "sha256": "fdb0c1cbd3b9906fa89682884fd87a60af007254c840dd6ec48e863651dc553c"
+  },
+  "rewrite:purs-hadolint": {
+    "kind": "rewrite_sha256",
+    "preview": "BENCH_OK files=30 iters=2 checks=696 errors=0 checksum=7069670",
+    "sha256": "b34a443ce8dfccbb951ebf3917bfe00da82fe8ce73f0d72e28a7cce8fbbed26a"
+  },
+  "rewrite:purs-jinja": {
+    "kind": "rewrite_sha256",
+    "preview": "BENCH_OK iters=5 html_len=151540 checksum=6911316",
+    "sha256": "f83dd7885fc9c77fbb846ab872135797358e2599d3b07d8ce0fb0637cf21ced5"
+  },
+  "rewrite:purs-jq": {
+    "kind": "rewrite_sha256",
+    "preview": "W1_orders_agg=[{\"region\":\"east\",\"count\":23,\"total\":1153},{\"region\":\"north\",\"count\":22,\"total\":1339},{\"region\":\"south\",\"count\":23,\"total\":1263},{\"region\":\"west\",\"count\":21,\"total\":870}]\nW2_tree_walk=8291\nW3_vm_qsort={\"min\":10,\"max\":494,\"mid\"",
+    "sha256": "e8903fb539b23e36a4083494491bc9c233ecac074d1d55ebcd295120904b4595"
+  },
+  "rewrite:purs-json": {
+    "kind": "rewrite_sha256",
+    "preview": "selftest:SELFTEST passed=441 failed=0\ntwitter.json:BENCH_DOM_OK iters=1 checksum=10192\ncitm_catalog.json:BENCH_DOM_OK iters=1 checksum=41478\ncanada.json:BENCH_DOM_OK iters=1 checksum=59083",
+    "sha256": "4a1c249b14431db98182f69b59a5f1e788ee29adcd42fc57d37a180615e2d421"
+  },
+  "rewrite:purs-lodepng": {
+    "kind": "rewrite_sha256",
+    "preview": "png_sha256=91372274bdc9ba6e0539acb80e2f0094e5080f5a45898f1bedd553374be2f8aa\nencode:OK encode 64x64 level=6 filter=adaptive interlace=NoInterlace out=1337 crc32=3ed89c33\nbench:BENCH_OK 64x64 level=6 iters=2 raw=16384 png=1337 crc32=e8b6cf11",
+    "sha256": "d9dac1fe4e48a9704ada6118c0c22e7288220f89745e77f22c16b58d0f10b099"
+  },
+  "rewrite:purs-lz4": {
+    "kind": "rewrite_sha256",
+    "preview": "BENCH OK size=65536 iters=5 level=1 compBytes=156985 origXXH32=b38bbdf1 acc=b38bc754",
+    "sha256": "08bc26926866ede6065564373d0130a46709b15e654fa62f93d29d3a42896f49"
+  },
+  "rewrite:purs-pandoc": {
+    "kind": "rewrite_sha256",
+    "preview": "render:01_architecture.md:b1582a246a73c9a721b8e3a5488746ea60ed9ab80e7ae72d37d9504e59d55ac3:31197\nrender:02_compiler_handbook.md:5b782911313a38eb94d6b33afbc522502e77418a548a97d64151b806a310d21e:29907\nrender:03_api_reference.md:70afc54c480504",
+    "sha256": "ba944964a7ed20eb31de21d8d918dc119ade0566eb9f28182345cc5b75404758"
+  },
+  "rewrite:purs-postcss": {
+    "kind": "rewrite_sha256",
+    "preview": "selftest:SELFTEST passed=121 failed=0\nbench:OK iters=5 out_len=135852 total_chars=679260 checksum=523332781 rules=674 atrules=213 decls=2826 important=290 comments_removed=132 prefixed=260",
+    "sha256": "08e7ae41760d2498a8acf3638aa58d2ec314d99191385428fe02ffc6d798c693"
+  },
+  "rewrite:purs-prettier": {
+    "kind": "rewrite_sha256",
+    "preview": "W1_json_80 len=34535 lines=1206 fnv=e9e2f26c\nW2_json_40 len=43855 lines=2401 fnv=231e3470\nW3_js_80 len=30357 lines=1262 fnv=5fe869bc\nW4_js_40 len=34243 lines=1931 fnv=c764bcd8",
+    "sha256": "fa9801e12e161d5d90303d78cb4230f8887d80e1197269fba8b3bcf3da703e51"
+  },
+  "rewrite:purs-pygments": {
+    "kind": "rewrite_sha256",
+    "preview": "BENCH_OK iters=2 html_len=627776 checksum=4016193",
+    "sha256": "766bb7cfc445ea073f7016994fc83c5d7abcf2bc76fdc83e2bb716cee50f8c07"
+  },
+  "rewrite:purs-salmon": {
+    "kind": "rewrite_sha256",
+    "preview": "chain:5000:0 -> nodes=5000 edges=4999 roots=1 leaves=1 order=825084-155959 deps=65011-865120 dependants=51598-751396 conflicts=0\nfan:5000:0 -> nodes=5000 edges=4999 roots=1 leaves=4999 order=825084-155959 deps=477729-100751 dependants=87837",
+    "sha256": "4949f2b1760d7c0faa6dc2c19e8d52359e0000e2d0730d2e3eacad559ac5ad9d"
+  },
+  "rewrite:purs-simdjson": {
+    "kind": "rewrite_sha256",
+    "preview": "selftest:SELFTEST passed=86/86\ntwitter.json:BENCH_OK obj=1264 arr=1050 keys=13345 str=4754 kbytes=167201 sbytes=200716 int=2108 uint=0 flt=1 true=345 false=2446 null=1946 ihash=80c2f58b shash=18b5f60a fsum=0.087000 falt=0.087000 iters=2 acc",
+    "sha256": "c7f1d8c814f781798b267158a8caf948be4fd4a271a32bb4416a311a5df9a382"
+  },
+  "rewrite:purs-symfony-expression-language": {
+    "kind": "rewrite_sha256",
+    "preview": "sfpurs-ok:ready\ncompile: O:(\\in_array($foo->not, [0 => $bar], true) && (((3 + 5) * 2) == 16))\ncompileCfg: O:($a + $B)\nlint: O:\nlintErr: E:Variable \"bar\" is not valid around position 7 for expression `foo > bar`. Did you mean \"baz\"?\ndump: O:",
+    "sha256": "65576e7505c6ca17892030a3bbac3c4b36f8932c04b517e81ba0f5eacdaf4e65"
+  },
+  "rewrite:purs-symfony-yaml": {
+    "kind": "rewrite_sha256",
+    "preview": "checksum=6620825",
+    "sha256": "b79b614a948fb8eef3e74891dbb56c508de8d80653348bd8715273854d2c4eda"
+  },
+  "rewrite:purs-toml": {
+    "kind": "rewrite_sha256",
+    "preview": "checksum=190130",
+    "sha256": "b3c469c2481e4b4f99a7d6e0efc96fa3b308fb69d08b86a42fa29866fab94e4c"
+  },
+  "scaling:3tier": {
+    "kind": "scaling_checksums",
+    "values": {
+      "f64-wave/mid": "90813554",
+      "f64-wave/small": "59539331",
+      "gameoflife/mid": "2236024620",
+      "gameoflife/small": "2601177279",
+      "mandelbrot/mid": "1375298936",
+      "mandelbrot/small": "887240761",
+      "merkle/mid": "22253269",
+      "merkle/small": "524568222"
+    }
+  },
+  "scaling:bend2-16": {
+    "kind": "scaling_checksums",
+    "values": {
+      "bfs/small": "14600210",
+      "editdist/small": "2065873279",
+      "gameoflife/small": "2601177279",
+      "hashmap/small": "2131256960",
+      "kmeans/small": "4021637735",
+      "lexer/small": "575312375",
+      "mandelbrot/small": "887240761",
+      "merkle/small": "524568222",
+      "nbody/small": "53437610",
+      "queens/small": "3689922158",
+      "raytrace/small": "38950",
+      "symreg/small": "1329786389",
+      "terrain/small": "996862201",
+      "tree-bitonic/small": "2456042130",
+      "tree-matmul/small": "4292995302",
+      "tree-radix/small": "708564684"
+    }
+  },
+  "scaling:linalg": {
+    "kind": "exact_map",
+    "values": {
+      "dot-int/small": "-130",
+      "matmul-f32/small": "66",
+      "matmul-f64/small": "66",
+      "matmul-int/small": "66",
+      "vec-f32/small": "772",
+      "vec-f64/small": "-784"
+    }
+  },
+  "scaling:sha3": {
+    "kind": "exact_map",
+    "values": {
+      "batch/big": "-509052480",
+      "batch/mid": "-470147941",
+      "batch/small": "-418660014",
+      "nist": "PASS",
+      "stream/1m": "182a2ddefaf0b39d482375d233fa5d73c7cd45b1e15a2762d95fdb7b7409123a",
+      "stream/64k": "dfd5ba9d055ef3e64ef4c513fdb36a3c6c02440c5bdb774475385f357eb9bb57"
+    }
+  }
+}

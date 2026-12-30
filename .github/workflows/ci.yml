@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci-manifest-and-charts:
+    name: README sync, CI harness tests, and chart parity
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Verify 100% README.md to CI manifest sync across all backends
+        run: python3 bin/ci/readme_manifest.py --backend all --check-sync
+      - name: Run CI harness & universal calibrator unit tests
+        run: python3 bin/ci/test_ci_harness.py
+      - name: Verify universal calibrator probe determinism
+        run: python3 bin/ci/calibrator.py --probe-json --rounds 3
+      - name: Verify README SVG charts are up to date
+        run: node bin/gen-readme-charts.mjs --check

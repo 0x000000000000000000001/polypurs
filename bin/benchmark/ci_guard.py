@@ -33,7 +33,9 @@ sys.dont_write_bytecode = True
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "bin/benchmark"))
+sys.path.insert(0, str(ROOT / "bin/ci"))
 
+from calibrator import UniversalCalibrator  # noqa: E402
 from status_suite import (
     all_cases,
     copy_suite_sources,
@@ -43,43 +45,46 @@ from status_suite import (
 )
 
 DEFAULT_THRESHOLDS = {
-    # Deterministic allocation guardrails (0% CPU noise)
+    # Layer 1: deterministic allocation guardrails (0% CPU noise)
     "alloc_zero_max_bytes": 64,
-    "alloc_case_warn_ratio": 1.10,
-    "alloc_case_fail_ratio": 1.20,
+    "alloc_case_warn_ratio": 1.05,
+    "alloc_case_fail_ratio": 1.10,
     "alloc_case_min_delta_bytes": 1024,
-    "alloc_total_warn_ratio": 1.05,
-    "alloc_total_fail_ratio": 1.12,
-    # Deterministic emitted code-size guardrails (0% CPU noise)
-    "code_size_warn_ratio": 1.12,
-    "code_size_fail_ratio": 1.25,
-    "code_size_max_file_fail_ratio": 1.50,
-    # Compile-time circuit breakers (seconds, calibrated for shared CI VMs)
+    "alloc_total_warn_ratio": 1.02,
+    "alloc_total_fail_ratio": 1.05,
+    # Layer 1: deterministic emitted code-size guardrails (0% CPU noise)
+    "code_size_warn_ratio": 1.02,
+    "code_size_fail_ratio": 1.05,
+    "code_size_max_file_fail_ratio": 1.25,
+    # Layer 2 Pass 1: compile-time circuit breakers & universal-probe normalized ratios
     "compile_release_backend_max_s": 60.0,
     "compile_release_total_max_s": 120.0,
     "compile_warm_backend_max_s": 10.0,
     "compile_dev_backend_max_s": 30.0,
     "compile_dev_total_max_s": 90.0,
-    # Same-runner C11 -O3 ratio guardrails on 40 algorithmic macros
-    "c_ratio_geomean_warn_factor": 1.15,
-    "c_ratio_geomean_fail_factor": 1.30,
-    "c_ratio_mean_warn_factor": 1.18,
-    "c_ratio_mean_fail_factor": 1.35,
-    "c_ratio_q4_fail_factor": 1.60,
+    "compile_norm_warn_ratio": 1.05,
+    "compile_norm_fail_ratio": 1.15,
+    "compile_norm_min_delta_s": 0.5,
+    # Layer 2 Pass 1: same-runner C11 -O3 ratio guardrails on 40 algorithmic macros
+    "c_ratio_geomean_warn_factor": 1.05,
+    "c_ratio_geomean_fail_factor": 1.10,
+    "c_ratio_mean_warn_factor": 1.08,
+    "c_ratio_mean_fail_factor": 1.15,
+    "c_ratio_q4_fail_factor": 1.40,
     "c_ratio_q4_min_floor": 18.0,
-    "c_ratio_case_warn_factor": 1.50,
-    "c_ratio_case_fail_factor": 2.20,
+    "c_ratio_case_warn_factor": 1.35,
+    "c_ratio_case_fail_factor": 1.80,
     "c_ratio_case_min_us": 5.0,
-    # Same-runner interleaved A/B (head vs base) guardrails
-    "ab_compile_warn_ratio": 1.15,
-    "ab_compile_fail_ratio": 1.30,
-    "ab_compile_min_delta_s": 1.5,
-    "ab_runtime_geomean_warn_ratio": 1.07,
-    "ab_runtime_geomean_fail_ratio": 1.15,
-    "ab_runtime_total_warn_ratio": 1.10,
-    "ab_runtime_total_fail_ratio": 1.20,
-    "ab_runtime_case_warn_ratio": 1.25,
-    "ab_runtime_case_fail_ratio": 1.60,
+    # Layer 2 Pass 2: same-runner paired interleaved ABBA (head vs base) guardrails
+    "ab_compile_warn_ratio": 1.03,
+    "ab_compile_fail_ratio": 1.05,
+    "ab_compile_min_delta_s": 0.5,
+    "ab_runtime_geomean_warn_ratio": 1.03,
+    "ab_runtime_geomean_fail_ratio": 1.05,
+    "ab_runtime_total_warn_ratio": 1.03,
+    "ab_runtime_total_fail_ratio": 1.05,
+    "ab_runtime_case_warn_ratio": 1.15,
+    "ab_runtime_case_fail_ratio": 1.35,
     "ab_runtime_case_min_us": 5.0,
 }
 
@@ -225,13 +230,15 @@ def prepare_go_workspace(work_dir, lib_root, spago_cache_dir=None):
     return work_dir
 
 
-def build_gopurs_suite(work_dir, compiler, out_dir, binary_path, dev=False, clean_output=True, env=None):
+def build_gopurs_suite(work_dir, compiler, out_dir, binary_path, dev=False, clean_output=True, env=None, calibrator=None):
     """Build AppWip with gopurs + go build, measuring backend phases and Go link time separately."""
     out_dir = Path(out_dir)
     binary_path = Path(binary_path)
     if clean_output and out_dir.exists():
         shutil.rmtree(out_dir)
     build_env = dict(os.environ if env is None else env, GOWORK="off")
+
+    p_before = calibrator.run_probe() if calibrator is not None else None
 
     cmd = [str(compiler), "--spago", "--main", "AppWip", "--output", str(out_dir)]
     if dev:
@@ -243,10 +250,23 @@ def build_gopurs_suite(work_dir, compiler, out_dir, binary_path, dev=False, clea
     go_cmd = ["go", "build", *go_flags, "-pgo=off", "-o", str(binary_path), "./main"]
     go_build_s, _, _ = _run_cmd(go_cmd, out_dir, build_env, timeout=300)
 
+    p_after = calibrator.run_probe() if calibrator is not None else None
+    probe_mid_ms = None
+    backend_norm = None
+    total_norm = None
+    if p_before is not None and p_after is not None:
+        probe_mid_ms = round(0.5 * (float(p_before["composite_ms"]) + float(p_after["composite_ms"])), 4)
+        if probe_mid_ms > 0:
+            backend_norm = round((backend_s * 1000.0) / probe_mid_ms, 4)
+            total_norm = round(((backend_s + go_build_s) * 1000.0) / probe_mid_ms, 4)
+
     return {
         "backend_wall_s": round(backend_s, 4),
         "go_build_wall_s": round(go_build_s, 4),
         "total_wall_s": round(backend_s + go_build_s, 4),
+        "probe_mid_ms": probe_mid_ms,
+        "backend_norm_ratio": backend_norm,
+        "total_norm_ratio": total_norm,
         "phases": phases,
         "code_size": measure_emitted_go_size(out_dir),
     }
@@ -464,7 +484,12 @@ def evaluate_guards(report, baseline=None, thresholds=None):
             f"{warm_s:.2f}s (limit {cfg['compile_warm_backend_max_s']:.1f}s)",
         )
 
-    # 2. Compile-time circuit breakers
+    # 2. Compile-time circuit breakers & universal-probe normalized compile checks
+    ab = report.get("ab")
+    ab_has_compile = bool(ab and ab.get("compile"))
+    ab_has_runtime = bool(ab and ab.get("runtime"))
+    base_comp_norm = (baseline or {}).get("compile_norm") or {}
+
     rel = report.get("compile", {}).get("release")
     if rel:
         record(
@@ -477,6 +502,17 @@ def evaluate_guards(report, baseline=None, thresholds=None):
             rel["total_wall_s"] <= cfg["compile_release_total_max_s"],
             f"{rel['total_wall_s']:.2f}s (limit {cfg['compile_release_total_max_s']:.1f}s)",
         )
+        if not ab_has_compile and rel.get("backend_norm_ratio") and base_comp_norm.get("release_backend_norm_ratio"):
+            b_nr = float(base_comp_norm["release_backend_norm_ratio"])
+            c_nr = float(rel["backend_norm_ratio"])
+            ratio = c_nr / b_nr
+            est_delta_s = (c_nr - b_nr) * float(rel.get("probe_mid_ms") or 0.0) / 1000.0
+            record(
+                "compile-release-backend-norm",
+                not (ratio > cfg["compile_norm_fail_ratio"] and est_delta_s >= cfg["compile_norm_min_delta_s"]),
+                f"{c_nr:.1f}x probe vs baseline {b_nr:.1f}x ({ratio:.2f}x, limit {cfg['compile_norm_fail_ratio']:.2f}x)",
+                warn=(ratio > cfg["compile_norm_warn_ratio"] and est_delta_s >= cfg["compile_norm_min_delta_s"] * 0.5),
+            )
     dev = report.get("compile", {}).get("dev")
     if dev:
         record(
@@ -489,6 +525,17 @@ def evaluate_guards(report, baseline=None, thresholds=None):
             dev["total_wall_s"] <= cfg["compile_dev_total_max_s"],
             f"{dev['total_wall_s']:.2f}s (limit {cfg['compile_dev_total_max_s']:.1f}s)",
         )
+        if not ab_has_compile and dev.get("backend_norm_ratio") and base_comp_norm.get("dev_backend_norm_ratio"):
+            b_nr = float(base_comp_norm["dev_backend_norm_ratio"])
+            c_nr = float(dev["backend_norm_ratio"])
+            ratio = c_nr / b_nr
+            est_delta_s = (c_nr - b_nr) * float(dev.get("probe_mid_ms") or 0.0) / 1000.0
+            record(
+                "compile-dev-backend-norm",
+                not (ratio > cfg["compile_norm_fail_ratio"] and est_delta_s >= cfg["compile_norm_min_delta_s"]),
+                f"{c_nr:.1f}x probe vs baseline {b_nr:.1f}x ({ratio:.2f}x, limit {cfg['compile_norm_fail_ratio']:.2f}x)",
+                warn=(ratio > cfg["compile_norm_warn_ratio"] and est_delta_s >= cfg["compile_norm_min_delta_s"] * 0.5),
+            )
 
     # 3. Deterministic emitted Go code-size guardrails
     if rel and baseline and baseline.get("code_size"):
@@ -559,7 +606,7 @@ def evaluate_guards(report, baseline=None, thresholds=None):
             warn=(len(alloc_warns) > 0),
         )
 
-    # 5. Same-runner C11 -O3 normalized macro40 runtime guardrails
+    # 5. Same-runner C11 -O3 normalized macro40 runtime guardrails (Pass 1; superseded by Pass 2 ABBA when run)
     cur_c = report.get("macro40_c_ratios")
     base_c, base_c_host = select_macro40_baseline(baseline, report)
     if cur_c and base_c:
@@ -568,22 +615,24 @@ def evaluate_guards(report, baseline=None, thresholds=None):
         g_warn = base_c["G_over_C"] * cfg["c_ratio_geomean_warn_factor"]
         record(
             "runtime-macro40-G/C",
-            cur_c["G_over_C"] <= g_lim,
-            f"{cur_c['G_over_C']:.2f}x vs baseline {base_c['G_over_C']:.2f}x{host_tag} (limit {g_lim:.2f}x)",
-            warn=(cur_c["G_over_C"] > g_warn),
+            ab_has_runtime or (cur_c["G_over_C"] <= g_lim),
+            f"{cur_c['G_over_C']:.2f}x vs baseline {base_c['G_over_C']:.2f}x{host_tag} (limit {g_lim:.2f}x)"
+            + (" [decided by Pass 2 ABBA]" if ab_has_runtime and cur_c["G_over_C"] > g_lim else ""),
+            warn=(not ab_has_runtime and cur_c["G_over_C"] > g_warn),
         )
         m_lim = base_c["mu_over_C"] * cfg["c_ratio_mean_fail_factor"]
         m_warn = base_c["mu_over_C"] * cfg["c_ratio_mean_warn_factor"]
         record(
             "runtime-macro40-mu/C",
-            cur_c["mu_over_C"] <= m_lim,
-            f"{cur_c['mu_over_C']:.2f}x vs baseline {base_c['mu_over_C']:.2f}x{host_tag} (limit {m_lim:.2f}x)",
-            warn=(cur_c["mu_over_C"] > m_warn),
+            ab_has_runtime or (cur_c["mu_over_C"] <= m_lim),
+            f"{cur_c['mu_over_C']:.2f}x vs baseline {base_c['mu_over_C']:.2f}x{host_tag} (limit {m_lim:.2f}x)"
+            + (" [decided by Pass 2 ABBA]" if ab_has_runtime and cur_c["mu_over_C"] > m_lim else ""),
+            warn=(not ab_has_runtime and cur_c["mu_over_C"] > m_warn),
         )
         q4_lim = max(base_c["Q4_over_C"] * cfg["c_ratio_q4_fail_factor"], cfg["c_ratio_q4_min_floor"])
         record(
             "runtime-macro40-Q4/C",
-            cur_c["Q4_over_C"] <= q4_lim,
+            ab_has_runtime or (cur_c["Q4_over_C"] <= q4_lim),
             f"{cur_c['Q4_over_C']:.2f}x ({cur_c['Q4_case']}) vs limit {q4_lim:.2f}x",
         )
         case_fails = []
@@ -602,14 +651,13 @@ def evaluate_guards(report, baseline=None, thresholds=None):
                 case_warns.append(f"{lbl}: {b_r:.2f}x -> {c_r:.2f}x C ({factor:.2f}x)")
         record(
             "runtime-macro40-per-case",
-            len(case_fails) == 0,
+            ab_has_runtime or (len(case_fails) == 0),
             f"{len(case_fails)} fail(s), {len(case_warns)} warning(s)"
             + (": " + "; ".join(case_fails[:5]) if case_fails else (": " + "; ".join(case_warns[:5]) if case_warns else "")),
-            warn=(len(case_warns) > 0),
+            warn=(not ab_has_runtime and len(case_warns) > 0),
         )
 
-    # 6. Same-runner interleaved A/B guardrails (head vs base compiler)
-    ab = report.get("ab")
+    # 6. Same-runner paired interleaved ABBA guardrails (head vs base compiler)
     if ab:
         for key, item in ab.get("compile", {}).items():
             if not key.endswith("_backend_s"):
@@ -662,7 +710,15 @@ def evaluate_guards(report, baseline=None, thresholds=None):
 def render_markdown_summary(report, evaluation, baseline=None):
     """Render a concise GitHub Actions summary table for compile, runtime, and allocations."""
     badge = {"pass": "PASS", "warn": "WARN", "fail": "FAIL"}[evaluation["status"]]
-    lines = [f"## polypurs Benchmark & Compile Guard — **{badge}**", ""]
+    lines = [f"## polypurs Benchmark & Compile Guard: **{badge}**", ""]
+    up = report.get("universal_probe")
+    if up:
+        lines.append(
+            f"- **Universal Runner Probe (`{up.get('kind', '?')}`):** "
+            f"cpu=`{up.get('cpu_ms', 0):.2f} ms`, mem=`{up.get('mem_ms', 0):.2f} ms`, "
+            f"composite=`{up.get('composite_ms', 0):.2f} ms`"
+        )
+        lines.append("")
 
     comp = report.get("compile", {})
     rel = comp.get("release", {})
@@ -740,12 +796,21 @@ def render_markdown_summary(report, evaluation, baseline=None):
 
 def build_baseline_payload(report):
     """Extract a clean, machine-portable baseline JSON from a validated guard run."""
+    rel = report["compile"]["release"]
+    dev = report["compile"].get("dev") or {}
     return {
         "schema": 1,
         "generated_at_utc": report["created_at_utc"],
         "polypurs_rev": report.get("polypurs_rev", ""),
         "compiler_version": report.get("compiler_version", ""),
-        "code_size": report["compile"]["release"]["code_size"],
+        "universal_probe": report.get("universal_probe"),
+        "compile_norm": {
+            "release_backend_norm_ratio": rel.get("backend_norm_ratio"),
+            "release_total_norm_ratio": rel.get("total_norm_ratio"),
+            "dev_backend_norm_ratio": dev.get("backend_norm_ratio"),
+            "dev_total_norm_ratio": dev.get("total_norm_ratio"),
+        },
+        "code_size": rel["code_size"],
         "allocations": report["runtime"]["allocations"],
         "macro40_c_ratios": report.get("macro40_c_ratios"),
         "thresholds": DEFAULT_THRESHOLDS,
@@ -756,7 +821,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--backend", choices=["go"], default="go")
     parser.add_argument("--compiler", type=Path, required=True, help="Candidate compiler binary (e.g. gopurs-native)")
-    parser.add_argument("--base-compiler", type=Path, help="Optional base compiler binary for same-runner A/B comparison")
+    parser.add_argument("--base-compiler", type=Path, help="Optional base compiler binary for same-runner paired ABBA comparison")
+    parser.add_argument("--ab-on-alert", action="store_true", help="Only run Pass-2 paired ABBA with --base-compiler when Pass-1 crosses a warn/fail threshold")
     parser.add_argument("--lib-root", type=Path, help="Directory containing gopurs-* library checkouts")
     parser.add_argument("--spago-cache", type=Path, help="Optional directory containing a pre-populated .spago/p cache")
     parser.add_argument("--baseline", type=Path, help="Baseline JSON for deterministic alloc, code-size, and C-ratio checks")
@@ -788,22 +854,30 @@ def main():
         pass
 
     work = Path(tempfile.mkdtemp(prefix="polypurs-ci-guard-"))
+    cal = UniversalCalibrator(cache_dir=work / "cal")
     try:
         print(f"[ci-guard] workspace: {work}", flush=True)
+        init_probe = cal.run_probe()
+        print(
+            f"[ci-guard] universal probe ({init_probe['kind']}): "
+            f"cpu={init_probe['cpu_ms']:.2f}ms mem={init_probe['mem_ms']:.2f}ms "
+            f"composite={init_probe['composite_ms']:.2f}ms",
+            flush=True,
+        )
         head_ws = prepare_go_workspace(work / "head", lib_root, spago_cache_dir=args.spago_cache)
 
         print("[ci-guard] building AppWip (release cold)...", flush=True)
         rel_out = head_ws / "output-release"
         rel_bin = head_ws / "appwip-release"
-        rel_build = build_gopurs_suite(head_ws, compiler, rel_out, rel_bin, dev=False, clean_output=True)
+        rel_build = build_gopurs_suite(head_ws, compiler, rel_out, rel_bin, dev=False, clean_output=True, calibrator=cal)
 
         print("[ci-guard] building AppWip (release warm cache)...", flush=True)
-        warm_build = build_gopurs_suite(head_ws, compiler, rel_out, rel_bin, dev=False, clean_output=False)
+        warm_build = build_gopurs_suite(head_ws, compiler, rel_out, rel_bin, dev=False, clean_output=False, calibrator=cal)
 
         print("[ci-guard] building AppWip (--dev cold)...", flush=True)
         dev_out = head_ws / "output-dev"
         dev_bin = head_ws / "appwip-dev"
-        dev_build = build_gopurs_suite(head_ws, compiler, dev_out, dev_bin, dev=True, clean_output=True)
+        dev_build = build_gopurs_suite(head_ws, compiler, dev_out, dev_bin, dev=True, clean_output=True, calibrator=cal)
 
         dev_run = None
         if not args.skip_dev_run:
@@ -815,25 +889,32 @@ def main():
             print("[ci-guard] compiling & running same-runner C11 macro40 reference...", flush=True)
             c_macro40 = compile_and_run_c_macro40(work, runs=1)
 
-        ab_result = None
-        head_runs = []
-        if base_compiler:
-            print(f"[ci-guard] preparing A/B base compiler: {base_compiler}", flush=True)
+        def run_paired_abba(existing_head_runs=None):
+            print(f"[ci-guard] preparing paired interleaved ABBA base compiler: {base_compiler}", flush=True)
             base_ws = prepare_go_workspace(work / "base", lib_root, spago_cache_dir=args.spago_cache)
             base_rel_build = build_gopurs_suite(
-                base_ws, base_compiler, base_ws / "output-release", base_ws / "appwip-release", dev=False, clean_output=True
+                base_ws, base_compiler, base_ws / "output-release", base_ws / "appwip-release",
+                dev=False, clean_output=True, calibrator=cal,
             )
             base_dev_build = build_gopurs_suite(
-                base_ws, base_compiler, base_ws / "output-dev", base_ws / "appwip-dev", dev=True, clean_output=True
+                base_ws, base_compiler, base_ws / "output-dev", base_ws / "appwip-dev",
+                dev=True, clean_output=True, calibrator=cal,
             )
+            ab_pairs = max(args.runs, 4) if args.ab_on_alert else args.runs
             base_runs = []
-            for rep in range(1, args.runs + 1):
-                print(f"[ci-guard] interleaved A/B run {rep}/{args.runs} (base -> head)...", flush=True)
-                base_runs.append(run_suite_once(base_ws / "appwip-release", base_ws, memstats=(rep == 1)))
-                head_runs.append(run_suite_once(rel_bin, head_ws, memstats=(rep == 1)))
+            paired_head_runs = []
+            for rep in range(1, ab_pairs + 1):
+                if rep % 2 == 1:
+                    print(f"[ci-guard] paired ABBA pair {rep}/{ab_pairs} (base -> head)...", flush=True)
+                    base_runs.append(run_suite_once(base_ws / "appwip-release", base_ws, memstats=(rep == 1)))
+                    paired_head_runs.append(run_suite_once(rel_bin, head_ws, memstats=(rep == 1)))
+                else:
+                    print(f"[ci-guard] paired ABBA pair {rep}/{ab_pairs} (head -> base)...", flush=True)
+                    paired_head_runs.append(run_suite_once(rel_bin, head_ws, memstats=False))
+                    base_runs.append(run_suite_once(base_ws / "appwip-release", base_ws, memstats=False))
             base_agg = aggregate_suite_runs(base_runs)
-            head_agg = aggregate_suite_runs(head_runs)
-            ab_result = compute_ab_comparison(
+            head_agg_ab = aggregate_suite_runs(paired_head_runs)
+            ab_cmp = compute_ab_comparison(
                 {
                     "compile": {
                         "release_backend_s": base_rel_build["backend_wall_s"],
@@ -850,14 +931,28 @@ def main():
                         "dev_backend_s": dev_build["backend_wall_s"],
                         "dev_total_s": dev_build["total_wall_s"],
                     },
-                    "runtime": head_agg,
+                    "runtime": head_agg_ab,
                 },
             )
+            return head_agg_ab, ab_cmp
+
+        ab_result = None
+        head_runs = []
+        if base_compiler and not args.ab_on_alert:
+            head_agg, ab_result = run_paired_abba()
         else:
             for rep in range(1, args.runs + 1):
                 print(f"[ci-guard] running AppWip release {rep}/{args.runs}...", flush=True)
-                head_runs.append(run_suite_once(rel_bin, head_ws, memstats=True))
+                p0 = cal.run_probe()
+                r = run_suite_once(rel_bin, head_ws, memstats=True)
+                p1 = cal.run_probe()
+                r["probe_mid_ms"] = round(0.5 * (float(p0["composite_ms"]) + float(p1["composite_ms"])), 4)
+                head_runs.append(r)
             head_agg = aggregate_suite_runs(head_runs)
+            if head_runs and head_runs[0].get("probe_mid_ms"):
+                med_probe = statistics.median(r["probe_mid_ms"] for r in head_runs)
+                head_agg["probe_mid_ms"] = round(med_probe, 4)
+                head_agg["total_norm_ratio"] = round(head_agg["total_ms"] / max(med_probe, 1e-6), 4)
 
         macro40_stats = compute_macro40_c_stats(head_agg["times_us"], c_macro40) if c_macro40 else None
 
@@ -868,6 +963,7 @@ def main():
             "compiler": str(compiler),
             "compiler_version": compiler_ver,
             "polypurs_rev": polypurs_rev,
+            "universal_probe": init_probe,
             "host": {
                 "system": platform.platform(),
                 "machine": platform.machine(),
@@ -886,6 +982,22 @@ def main():
         }
 
         evaluation = evaluate_guards(report, baseline=baseline)
+
+        # Conditional Pass-2 paired ABBA escalation when --ab-on-alert and Pass-1 raised a timing alert
+        if base_compiler and args.ab_on_alert and evaluation["status"] in ("warn", "fail"):
+            timing_alert = any(
+                c["status"] in ("warn", "fail")
+                and (c["name"].startswith("runtime-macro40") or c["name"].startswith("compile-"))
+                for c in evaluation["checks"]
+            )
+            if timing_alert:
+                print("[ci-guard] Pass-1 timing alert detected; escalating to Pass-2 paired interleaved ABBA...", flush=True)
+                head_agg_ab, ab_result = run_paired_abba()
+                report["runtime"] = head_agg_ab
+                report["macro40_c_ratios"] = compute_macro40_c_stats(head_agg_ab["times_us"], c_macro40) if c_macro40 else None
+                report["ab"] = ab_result
+                evaluation = evaluate_guards(report, baseline=baseline)
+
         report["evaluation"] = evaluation
         summary_md = render_markdown_summary(report, evaluation, baseline=baseline)
 
@@ -904,6 +1016,7 @@ def main():
         if evaluation["status"] == "fail" and not args.warn_only:
             sys.exit(1)
     finally:
+        cal.close()
         if not args.keep_workspace:
             shutil.rmtree(work, ignore_errors=True)
 
