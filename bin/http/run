@@ -1,0 +1,545 @@
+#!/usr/bin/env python3
+"""Multi-runtime Node.HTTP benchmark runner for polypurs (0-FFI pure PureScript).
+
+Compiles the shared 0-FFI PureScript Node.HTTP server (src/http/src/{Main,Http}.purs)
+across all 5 ecosystems (official purs JS, purjs Node & Bun, gopurs, purust, phpurs,
+pypurs), verifies exact 8-route HTTP/1.1 Keep-Alive + pipelining oracle parity on
+every target, runs sequential multi-round benchmarks, and saves
+docs/benchmark-results/http-server.json.
+"""
+from __future__ import annotations
+
+import argparse
+import glob
+import json
+import math
+import os
+import shutil
+import signal
+import socket
+import statistics
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+ROOT = Path(__file__).resolve().parents[2]
+HTDOCS = ROOT.parent
+HTTP_DIR = ROOT / "src" / "http"
+BUILD_DIR = HTTP_DIR / "build"
+CLIENT_SRC = Path(__file__).resolve().parent / "bench_client.rs"
+CLIENT_BIN = BUILD_DIR / "bench_client"
+RESULTS_JSON = ROOT / "docs" / "benchmark-results" / "http-server.json"
+
+ALL_TARGETS = [
+    "official",
+    "purjs",
+    "purjs-bun",
+    "gopurs",
+    "purust",
+    "phpurs",
+    "pypurs",
+]
+
+TARGET_META = {
+    "official": {"label": "official (JS / Node 24)", "compiler": "purs", "runtime": "Node.js 24 node:http"},
+    "purjs": {"label": "purjs (JS / Node 24)", "compiler": "purjs", "runtime": "Node.js 24 node:http"},
+    "purjs-bun": {"label": "purjs (JS / Bun 1.4)", "compiler": "purjs", "runtime": "Bun 1.4 node:http"},
+    "gopurs": {"label": "gopurs (Go)", "compiler": "gopurs", "runtime": "Go net/http"},
+    "purust": {"label": "purust (Rust)", "compiler": "purust", "runtime": "purust-node-http"},
+    "phpurs": {"label": "phpurs (PHP 8.5 JIT)", "compiler": "phpurs", "runtime": "phpurs-node-http (Zend JIT)"},
+    "pypurs": {"label": "pypurs (Python 3.13)", "compiler": "pypurs", "runtime": "pypurs-node-http (asyncio)"},
+}
+
+ONE_CORE_ENV = {"GOMAXPROCS": "1", "TOKIO_WORKER_THREADS": "1"}
+
+# Scenarios: (key, label, env_extra, path, conns, expected_body, pipeline, warmup_ms, measure_ms, port_start)
+SCENARIOS = [
+    ("root_1c_latency",   "GET / (1 conn., latency)",          ONE_CORE_ENV, "/",                        1,  "ok",                                                   1,  300, 1200, 20500),
+    ("root_32c_ka",       "GET / (32 conn., keep-alive)",      ONE_CORE_ENV, "/",                        32, "ok",                                                   1,  300, 1200, 20540),
+    ("root_32c_pipe16",   "GET / (32 conn., pipe=16)",         ONE_CORE_ENV, "/",                        32, "ok",                                                   16, 400, 1500, 20580),
+    ("echo_32c_pipe16",   "GET /echo/... (32 conn., pipe=16)", ONE_CORE_ENV, "/echo/purescript-http-lab", 32, "purescript-http-lab",                                 16, 400, 1500, 20620),
+    ("item_32c_pipe16",   "GET /item/42 (Record+JSON, pipe=16)", ONE_CORE_ENV, "/item/42",               32, '{"id":42,"sku":"item-42","price":63.75,"inStock":true}', 16, 400, 1500, 20660),
+    ("compute_1c",        "GET /compute/20000 (1 core)",       ONE_CORE_ENV, "/compute/20000",           32, "16517",                                                1,  400, 1500, 20700),
+    ("compute_default",   "GET /compute/20000 (runtime default)", {},        "/compute/20000",           32, "16517",                                                1,  400, 1500, 20740),
+]
+
+
+def run_cmd(cmd: list[str], cwd: Path, env: dict[str, str] | None = None, label: str = "") -> None:
+    res = subprocess.run(cmd, cwd=cwd, env=env, capture_output=True, text=True)
+    if res.returncode != 0:
+        print(f"[FAIL] {label or cmd[0]} (rc={res.returncode})", file=sys.stderr)
+        if res.stdout:
+            print(res.stdout[-4000:], file=sys.stderr)
+        if res.stderr:
+            print(res.stderr[-4000:], file=sys.stderr)
+        raise RuntimeError(f"Command failed: {' '.join(cmd)}")
+
+
+def ensure_spago_deps() -> None:
+    if not (HTTP_DIR / ".spago" / "p").exists() or not (HTTP_DIR / "spago.lock").exists():
+        print("[setup] Fetching Spago dependencies in src/http/...", flush=True)
+        run_cmd(["spago", "fetch"], cwd=HTTP_DIR, label="spago fetch")
+
+
+def build_bench_client() -> None:
+    BUILD_DIR.mkdir(parents=True, exist_ok=True)
+    if not CLIENT_BIN.exists() or CLIENT_SRC.stat().st_mtime > CLIENT_BIN.stat().st_mtime:
+        print("[build] Compiling bench_client (rustc -O)...", flush=True)
+        run_cmd(["rustc", "-O", str(CLIENT_SRC), "-o", str(CLIENT_BIN)], cwd=ROOT, label="rustc bench_client")
+
+
+def setup_backend_spago_project(backend: str, repo_dir: Path) -> Path:
+    """Create an isolated build/<backend>-proj/ pointing extraPackages to every sibling <backend>-* port."""
+    proj = BUILD_DIR / f"{backend}-proj"
+    proj.mkdir(parents=True, exist_ok=True)
+    src_link = proj / "src"
+    if src_link.exists() or src_link.is_symlink():
+        src_link.unlink()
+    os.symlink(HTTP_DIR / "src", src_link)
+
+    extras: dict[str, str] = {}
+    prefix = f"{backend}-"
+    for p in sorted(repo_dir.iterdir()):
+        if not p.is_dir() or not p.name.startswith(prefix):
+            continue
+        if not (p / "spago.yaml").exists() and not (p / "src").exists():
+            continue
+        pkg_name = p.name[len(prefix):]
+        # Skip test-only / non-library dirs
+        if pkg_name in ("tidy", "spec-node"):
+            continue
+        extras[pkg_name] = str(p)
+
+    lines = [
+        "package:",
+        "  name: polypurs-http",
+        "  dependencies:",
+        "    - console",
+        "    - effect",
+        "    - integers",
+        "    - maybe",
+        "    - node-buffer",
+        "    - node-event-emitter",
+        "    - node-http",
+        "    - node-net",
+        "    - node-process",
+        "    - node-streams",
+        "    - prelude",
+        "    - strings",
+        "",
+        "workspace:",
+        "  packageSet:",
+        "    registry: 77.10.1",
+        "  extraPackages:",
+    ]
+    for pkg_name, path_str in sorted(extras.items()):
+        lines.append(f"    {pkg_name}:")
+        lines.append(f"      path: {path_str}")
+    yaml_text = "\n".join(lines) + "\n"
+    yaml_path = proj / "spago.yaml"
+    changed = (not yaml_path.exists()) or (yaml_path.read_text() != yaml_text)
+    if changed:
+        yaml_path.write_text(yaml_text)
+    if changed or not (proj / "spago.lock").exists():
+        run_cmd(["spago", "fetch"], cwd=proj, label=f"spago fetch {backend}")
+    return proj
+
+
+def build_target(target: str) -> None:
+    t0 = time.monotonic()
+    if target == "official":
+        out = BUILD_DIR / "official"
+        if out.exists():
+            shutil.rmtree(out)
+        srcs = sorted(
+            [str(p) for p in (HTTP_DIR / "src").rglob("*.purs")]
+            + [
+                str(p)
+                for p in (HTTP_DIR / ".spago" / "p").rglob("*.purs")
+                if "/test/" not in str(p) and "/src/" in str(p)
+            ]
+        )
+        run_cmd(["purs", "compile", "--output", str(out), *srcs], cwd=HTTP_DIR, label="purs official")
+        (out / "run.mjs").write_text('import { main } from "./Main/index.js";\nmain();\n')
+    elif target in ("purjs", "purjs-bun"):
+        purjs_bin = HTDOCS / "purjs" / "bin" / "purjs"
+        run_cmd(
+            [str(purjs_bin), "--release", "--main", "Main", "--output", str(BUILD_DIR / "js"), "--bundle-only"],
+            cwd=HTTP_DIR,
+            label="purjs",
+        )
+    elif target == "gopurs":
+        proj = setup_backend_spago_project("gopurs", HTDOCS / "gopurs")
+        gopurs_bin = HTDOCS / "gopurs" / "gopurs" / "bin" / "gopurs"
+        env = os.environ.copy()
+        env["GOMAXPROCS"] = "2"
+        run_cmd(
+            [str(gopurs_bin), "--release", "--main", "Main", "--output", str(BUILD_DIR / "go"), "-o", str(BUILD_DIR / "server-go")],
+            cwd=proj,
+            env=env,
+            label="gopurs",
+        )
+    elif target == "purust":
+        proj = setup_backend_spago_project("purust", HTDOCS / "purust")
+        purust_bin = HTDOCS / "purust" / "purust" / "bin" / "purust"
+        env = os.environ.copy()
+        env["CARGO_BUILD_JOBS"] = "2"
+        run_cmd(
+            [str(purust_bin), "--release", "--main", "Main", "--output", str(BUILD_DIR / "rust"), "-o", str(BUILD_DIR / "server-rust")],
+            cwd=proj,
+            env=env,
+            label="purust",
+        )
+    elif target == "phpurs":
+        proj = setup_backend_spago_project("phpurs", HTDOCS / "phpurs")
+        phpurs_bin = HTDOCS / "phpurs" / "phpurs" / "bin" / "phpurs"
+        run_cmd(
+            [str(phpurs_bin), "--release", "--main", "Main", "--output", str(BUILD_DIR / "php"), "--bundle-only"],
+            cwd=proj,
+            label="phpurs",
+        )
+    elif target == "pypurs":
+        proj = setup_backend_spago_project("pypurs", HTDOCS / "pypurs")
+        pypurs_bin = HTDOCS / "pypurs" / "pypurs" / "bin" / "pypurs"
+        run_cmd(
+            [str(pypurs_bin), "--release", "--main", "Main", "--output", str(BUILD_DIR / "py"), "--bundle-only"],
+            cwd=proj,
+            label="pypurs",
+        )
+    else:
+        raise ValueError(f"Unknown target: {target}")
+    dt = time.monotonic() - t0
+    print(f"[build] {target:12s} OK ({dt:.2f}s)", flush=True)
+
+
+def server_command(target: str) -> list[str]:
+    if target == "official":
+        return ["node", str(BUILD_DIR / "official" / "run.mjs")]
+    if target == "purjs":
+        return ["node", str(BUILD_DIR / "js" / "Main" / "main.bundle.mjs")]
+    if target == "purjs-bun":
+        return ["bun", str(BUILD_DIR / "js" / "Main" / "main.bundle.mjs")]
+    if target == "gopurs":
+        return [str(BUILD_DIR / "server-go")]
+    if target == "purust":
+        return [str(BUILD_DIR / "server-rust")]
+    if target == "phpurs":
+        return [
+            "php",
+            "-d", "opcache.enable_cli=1",
+            "-d", "opcache.jit=tracing",
+            "-d", "opcache.jit_buffer_size=64M",
+            str(BUILD_DIR / "php" / "Main" / "main.bundle.php"),
+        ]
+    if target == "pypurs":
+        py_bin = "/opt/homebrew/bin/python3.13" if os.path.exists("/opt/homebrew/bin/python3.13") else sys.executable
+        return [py_bin, str(BUILD_DIR / "py" / "Main" / "main.bundle.py")]
+    raise ValueError(target)
+
+
+def start_server(target: str, port: int, extra_env: dict[str, str] | None = None) -> subprocess.Popen:
+    cmd = server_command(target)
+    env = os.environ.copy()
+    if extra_env:
+        env.update(extra_env)
+    env["HOST"] = "127.0.0.1"
+    env["PORT"] = str(port)
+    proc = subprocess.Popen(
+        cmd,
+        cwd=HTTP_DIR,
+        env=env,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        text=True,
+        start_new_session=True,
+    )
+    deadline = time.time() + 8.0
+    while time.time() < deadline:
+        if proc.poll() is not None:
+            break
+        try:
+            with socket.create_connection(("127.0.0.1", port), timeout=0.05):
+                time.sleep(0.05)
+                return proc
+        except OSError:
+            time.sleep(0.03)
+    out, err = proc.communicate(timeout=1)
+    stop_server(proc)
+    raise RuntimeError(f"Server {target} failed to listen on {port}: rc={proc.returncode} out={out!r} err={err!r}")
+
+
+def stop_server(proc: subprocess.Popen) -> None:
+    try:
+        os.killpg(os.getpgid(proc.pid), signal.SIGTERM)
+    except OSError:
+        pass
+    try:
+        proc.wait(timeout=2)
+    except subprocess.TimeoutExpired:
+        try:
+            os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+        except OSError:
+            pass
+        proc.wait()
+    time.sleep(0.08)
+
+
+def raw_http(sock: socket.socket, req_bytes: bytes) -> tuple[str, str]:
+    sock.sendall(req_bytes)
+    buf = b""
+    while b"\r\n\r\n" not in buf:
+        chunk = sock.recv(4096)
+        if not chunk:
+            break
+        buf += chunk
+    head, _, rest = buf.partition(b"\r\n\r\n")
+    cl = 0
+    for line in head.split(b"\r\n")[1:]:
+        if line.lower().startswith(b"content-length:"):
+            cl = int(line.split(b":", 1)[1].strip())
+    while len(rest) < cl:
+        chunk = sock.recv(4096)
+        if not chunk:
+            break
+        rest += chunk
+    return head.decode("latin1"), rest[:cl].decode("latin1")
+
+
+def verify_target(target: str, port: int) -> None:
+    proc = start_server(target, port=port, extra_env={"GOMAXPROCS": "1"})
+    try:
+        with socket.create_connection(("127.0.0.1", port), timeout=2.0) as s:
+            s.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            cases = [
+                ("GET /", b"GET / HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", "200 ", "ok", "text/plain"),
+                ("GET /ping", b"GET /ping HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", "200 ", "pong", "text/plain"),
+                ("GET /json", b"GET /json HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", "200 ", '{"ok":true,"lang":"purescript"}', "application/json"),
+                ("GET /item/42", b"GET /item/42 HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", "200 ", '{"id":42,"sku":"item-42","price":63.75,"inStock":true}', "application/json"),
+                ("GET /compute/20000", b"GET /compute/20000 HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", "200 ", "16517", "text/plain"),
+                ("GET /echo/...", b"GET /echo/purescript-http-lab HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", "200 ", "purescript-http-lab", "text/plain"),
+                ("GET /missing", b"GET /missing HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n", "404 ", "not found", "text/plain"),
+                ("POST /", b"POST / HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n", "405 ", "method not allowed", "text/plain"),
+            ]
+            for label, req, exp_status, exp_body, exp_ct in cases:
+                h, b = raw_http(s, req)
+                if exp_status not in h or b != exp_body or exp_ct not in h.lower():
+                    raise RuntimeError(
+                        f"[{target}] Oracle mismatch on {label}: head={h!r} body={b!r} expected=({exp_status!r}, {exp_body!r}, {exp_ct!r})"
+                    )
+        # Also verify pipelined-16 burst with 0 errors
+        res = subprocess.run(
+            [str(CLIENT_BIN), f"127.0.0.1:{port}", "/", "4", "100", "200", "ok", "16"],
+            cwd=HTTP_DIR,
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=True,
+        )
+        data = json.loads(res.stdout.strip())
+        if data.get("errs", 0) != 0 or data.get("reqs", 0) == 0:
+            raise RuntimeError(f"[{target}] Pipelined-16 smoke check failed: {data}")
+        print(f"[oracle] {target:12s} PASS (8/8 routes + pipe=16 ok, {data['rps']:,.0f} req/s)", flush=True)
+    finally:
+        stop_server(proc)
+
+
+def wait_for_calm_host(max_wait_s: int = 30) -> None:
+    t0 = time.time()
+    while time.time() - t0 < max_wait_s:
+        if os.getloadavg()[0] < 5.0:
+            return
+        time.sleep(2.0)
+
+
+def measure_one(
+    target: str,
+    extra_env: dict[str, str],
+    path: str,
+    conns: int,
+    expected: str,
+    port: int,
+    pipeline: int,
+    warmup_ms: int,
+    measure_ms: int,
+) -> dict:
+    proc = start_server(target, port=port, extra_env=extra_env)
+    try:
+        res = subprocess.run(
+            [str(CLIENT_BIN), f"127.0.0.1:{port}", path, str(conns), str(warmup_ms), str(measure_ms), expected, str(pipeline)],
+            cwd=HTTP_DIR,
+            capture_output=True,
+            text=True,
+            timeout=30,
+            check=True,
+        )
+        data = json.loads(res.stdout.strip())
+        if data.get("errs", 0) != 0:
+            raise RuntimeError(f"[{target}] Non-zero errors: {data}")
+        return data
+    finally:
+        stop_server(proc)
+
+
+def fmt_ratio(r: float) -> str:
+    return f"{r:.2f}x" if r >= 0.1 else f"{r:.3f}x"
+
+
+def print_readme_table(results: dict, table_targets: list[str]) -> str:
+    cols = [t for t in table_targets if t in results["targets"]]
+    if "official" not in cols:
+        return ""
+    header_map = {
+        "official": "Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS (`node:http`)<br>↓<br>V8 JIT",
+        "purjs": "Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS (`node:http`)<br>↓<br>V8 JIT",
+        "gopurs": "Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go (`net/http`)<br>↓<br>go-build",
+        "purust": "Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (`node-http`)<br>↓<br>rustc -O3<br>+ thin LTO",
+        "phpurs": "Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP 8.5 (`node-http`)<br>↓<br>Zend JIT",
+        "pypurs": "Hand-written PureScript<br>↓<br>[pypurs](https://github.com/0x000000000000000000001/pypurs)<br>↓<br>Python 3.13 (`node-http`)<br>↓<br>CPython",
+    }
+    lines = [
+        "HTTP Scenario | " + " | ".join(header_map[c] for c in cols),
+        "--- | " + " | ".join("---" for _ in cols),
+    ]
+    totals_us = {c: 0.0 for c in cols}
+    ratios_by_col = {c: [] for c in cols}
+
+    for sc_key, sc_label, *_ in SCENARIOS:
+        sc_data = results["scenarios"][sc_key]
+        by_t = {row["target"]: row for row in sc_data}
+        ref_us = by_t["official"]["us_per_req"]
+        vals = []
+        rats = []
+        for c in cols:
+            if c not in by_t:
+                vals.append("—")
+                rats.append("—")
+                continue
+            us = by_t[c]["us_per_req"]
+            totals_us[c] += us
+            vals.append(f"{us:.2f} μs")
+            if c == "official":
+                rats.append("—")
+            else:
+                r = us / ref_us
+                ratios_by_col[c].append(r)
+                rats.append(fmt_ratio(r))
+        lines.append(f"[{sc_label}](src/http/src/Main.purs) | " + " | ".join(vals) + " |")
+        lines.append("↳ /JS | " + " | ".join(rats) + " |")
+
+    ref_tot = totals_us["official"]
+    tot_cells = [f"<strong>{totals_us[c]:.2f} μs</strong>" for c in cols]
+    lines.append("**Total** | " + " | ".join(tot_cells) + " |")
+
+    def stat_row(label: str, fn) -> str:
+        cells = []
+        for c in cols:
+            if c == "official":
+                cells.append("—")
+            else:
+                cells.append(f"<strong>{fmt_ratio(fn(c))}</strong>")
+        return f"↳ {label} | " + " | ".join(cells) + " |"
+
+    lines.append(stat_row("/JS", lambda c: totals_us[c] / ref_tot))
+    lines.append(stat_row("μ/JS", lambda c: statistics.mean(ratios_by_col[c])))
+    lines.append(stat_row("Q₂/JS", lambda c: statistics.median(ratios_by_col[c])))
+    lines.append(stat_row("Q₄/JS", lambda c: max(ratios_by_col[c])))
+    lines.append(stat_row("G/JS", lambda c: math.exp(sum(math.log(x) for x in ratios_by_col[c]) / len(ratios_by_col[c]))))
+    return "\n".join(lines)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="polypurs 0-FFI Node.HTTP multi-runtime benchmark runner")
+    parser.add_argument("--targets", default=",".join(ALL_TARGETS), help="Comma-separated target list")
+    parser.add_argument("--runs", type=int, default=3, help="Measured runs per scenario (median reported)")
+    parser.add_argument("--build-only", action="store_true")
+    parser.add_argument("--verify-only", action="store_true")
+    parser.add_argument("--skip-build", action="store_true")
+    parser.add_argument("--out", default=str(RESULTS_JSON))
+    args = parser.parse_args()
+
+    targets = [t.strip() for t in args.targets.split(",") if t.strip()]
+    ensure_spago_deps()
+    build_bench_client()
+
+    if not args.skip_build:
+        built_purjs = False
+        for t in targets:
+            if t in ("purjs", "purjs-bun") and built_purjs:
+                continue
+            build_target(t)
+            if t in ("purjs", "purjs-bun"):
+                built_purjs = True
+
+    if args.build_only:
+        return
+
+    print("\n=== Oracle verification (8 HTTP/1.1 routes + pipe=16) ===", flush=True)
+    for idx, t in enumerate(targets):
+        verify_target(t, 20450 + idx)
+
+    if args.verify_only:
+        return
+
+    wait_for_calm_host()
+    results = {
+        "meta": {
+            "mode": "0-ffi-node-http",
+            "timestamp": time.strftime("%Y-%m-%d %H:%M:%S"),
+            "loadavg_start": os.getloadavg(),
+            "runs": args.runs,
+        },
+        "targets": {t: TARGET_META[t] for t in targets},
+        "scenarios": {},
+    }
+
+    for sc_key, sc_label, extra_env, path, conns, expected, pipe, warm, meas, pstart in SCENARIOS:
+        print(f"\n=== {sc_label} (conns={conns}, pipe={pipe}, env={extra_env}) ===", flush=True)
+        rows = []
+        port = pstart
+        for t in targets:
+            samples = []
+            for _ in range(args.runs):
+                port += 1
+                samples.append(measure_one(t, extra_env, path, conns, expected, port, pipe, warm, meas))
+            rps_vals = [s["rps"] for s in samples]
+            rps_med = round(statistics.median(rps_vals), 1)
+            us_per_req = round(1_000_000.0 / rps_med, 4)
+            row = {
+                "target": t,
+                "label": TARGET_META[t]["label"],
+                "rps_median": rps_med,
+                "rps_min": round(min(rps_vals), 1),
+                "rps_max": round(max(rps_vals), 1),
+                "us_per_req": us_per_req,
+                "p50_us": int(statistics.median(s["p50_us"] for s in samples)),
+                "p95_us": int(statistics.median(s["p95_us"] for s in samples)),
+                "p99_us": int(statistics.median(s["p99_us"] for s in samples)),
+                "runs": samples,
+            }
+            rows.append(row)
+            print(
+                f"  {t:12s} | {rps_med:12,.1f} req/s ({us_per_req:7.2f} us/req) "
+                f"| p50={row['p50_us']:5d}us p95={row['p95_us']:5d}us p99={row['p99_us']:5d}us",
+                flush=True,
+            )
+        rows.sort(key=lambda r: r["rps_median"], reverse=True)
+        results["scenarios"][sc_key] = rows
+
+    results["meta"]["loadavg_end"] = os.getloadavg()
+    out_path = Path(args.out)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(json.dumps(results, indent=2) + "\n")
+    print(f"\nSaved JSON results to {out_path}", flush=True)
+
+    table_cols = ["official", "purjs", "gopurs", "purust", "phpurs", "pypurs"]
+    md = print_readme_table(results, table_cols)
+    if md:
+        print("\n=== README Markdown Table ===\n")
+        print(md)
+
+
+if __name__ == "__main__":
+    main()

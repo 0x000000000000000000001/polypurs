@@ -1,0 +1,2030 @@
+{
+  "meta": {
+    "mode": "0-ffi-node-http",
+    "timestamp": "2026-12-30 21:23:49",
+    "loadavg_start": [
+      3.8857421875,
+      7.78857421875,
+      8.48095703125
+    ],
+    "runs": 3,
+    "loadavg_end": [
+      12.6513671875,
+      10.65576171875,
+      9.490234375
+    ]
+  },
+  "targets": {
+    "official": {
+      "label": "official (JS / Node 24)",
+      "compiler": "purs",
+      "runtime": "Node.js 24 node:http"
+    },
+    "purjs": {
+      "label": "purjs (JS / Node 24)",
+      "compiler": "purjs",
+      "runtime": "Node.js 24 node:http"
+    },
+    "purjs-bun": {
+      "label": "purjs (JS / Bun 1.4)",
+      "compiler": "purjs",
+      "runtime": "Bun 1.4 node:http"
+    },
+    "gopurs": {
+      "label": "gopurs (Go)",
+      "compiler": "gopurs",
+      "runtime": "Go net/http"
+    },
+    "purust": {
+      "label": "purust (Rust)",
+      "compiler": "purust",
+      "runtime": "purust-node-http"
+    },
+    "phpurs": {
+      "label": "phpurs (PHP 8.5 JIT)",
+      "compiler": "phpurs",
+      "runtime": "phpurs-node-http (Zend JIT)"
+    },
+    "pypurs": {
+      "label": "pypurs (Python 3.13)",
+      "compiler": "pypurs",
+      "runtime": "pypurs-node-http (asyncio)"
+    }
+  },
+  "scenarios": {
+    "root_1c_latency": [
+      {
+        "target": "phpurs",
+        "label": "phpurs (PHP 8.5 JIT)",
+        "rps_median": 68073.3,
+        "rps_min": 65421.1,
+        "rps_max": 69896.7,
+        "us_per_req": 14.69,
+        "p50_us": 14,
+        "p95_us": 18,
+        "p99_us": 27,
+        "runs": [
+          {
+            "reqs": 84226,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 69896.7,
+            "p50_us": 13,
+            "p95_us": 18,
+            "p99_us": 24
+          },
+          {
+            "reqs": 78833,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 65421.1,
+            "p50_us": 14,
+            "p95_us": 19,
+            "p99_us": 32
+          },
+          {
+            "reqs": 81939,
+            "errs": 0,
+            "elapsed_s": 1.2037,
+            "rps": 68073.3,
+            "p50_us": 14,
+            "p95_us": 18,
+            "p99_us": 27
+          }
+        ]
+      },
+      {
+        "target": "purust",
+        "label": "purust (Rust)",
+        "rps_median": 56556.5,
+        "rps_min": 53106.6,
+        "rps_max": 60100.8,
+        "us_per_req": 17.6814,
+        "p50_us": 13,
+        "p95_us": 37,
+        "p99_us": 63,
+        "runs": [
+          {
+            "reqs": 72423,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 60100.8,
+            "p50_us": 13,
+            "p95_us": 34,
+            "p99_us": 53
+          },
+          {
+            "reqs": 68041,
+            "errs": 0,
+            "elapsed_s": 1.2031,
+            "rps": 56556.5,
+            "p50_us": 13,
+            "p95_us": 37,
+            "p99_us": 63
+          },
+          {
+            "reqs": 63994,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 53106.6,
+            "p50_us": 13,
+            "p95_us": 38,
+            "p99_us": 69
+          }
+        ]
+      },
+      {
+        "target": "purjs-bun",
+        "label": "purjs (JS / Bun 1.4)",
+        "rps_median": 51505.9,
+        "rps_min": 51214.8,
+        "rps_max": 51771.2,
+        "us_per_req": 19.4153,
+        "p50_us": 18,
+        "p95_us": 23,
+        "p99_us": 30,
+        "runs": [
+          {
+            "reqs": 62065,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 51505.9,
+            "p50_us": 18,
+            "p95_us": 23,
+            "p99_us": 31
+          },
+          {
+            "reqs": 62327,
+            "errs": 0,
+            "elapsed_s": 1.2039,
+            "rps": 51771.2,
+            "p50_us": 18,
+            "p95_us": 22,
+            "p99_us": 28
+          },
+          {
+            "reqs": 61626,
+            "errs": 0,
+            "elapsed_s": 1.2033,
+            "rps": 51214.8,
+            "p50_us": 18,
+            "p95_us": 23,
+            "p99_us": 30
+          }
+        ]
+      },
+      {
+        "target": "gopurs",
+        "label": "gopurs (Go)",
+        "rps_median": 50736.0,
+        "rps_min": 45271.9,
+        "rps_max": 51067.4,
+        "us_per_req": 19.7099,
+        "p50_us": 18,
+        "p95_us": 26,
+        "p99_us": 40,
+        "runs": [
+          {
+            "reqs": 61537,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 51067.4,
+            "p50_us": 18,
+            "p95_us": 24,
+            "p99_us": 40
+          },
+          {
+            "reqs": 60884,
+            "errs": 0,
+            "elapsed_s": 1.2,
+            "rps": 50736.0,
+            "p50_us": 19,
+            "p95_us": 26,
+            "p99_us": 38
+          },
+          {
+            "reqs": 54362,
+            "errs": 0,
+            "elapsed_s": 1.2008,
+            "rps": 45271.9,
+            "p50_us": 15,
+            "p95_us": 48,
+            "p99_us": 103
+          }
+        ]
+      },
+      {
+        "target": "purjs",
+        "label": "purjs (JS / Node 24)",
+        "rps_median": 48156.4,
+        "rps_min": 47727.8,
+        "rps_max": 48252.3,
+        "us_per_req": 20.7657,
+        "p50_us": 19,
+        "p95_us": 25,
+        "p99_us": 40,
+        "runs": [
+          {
+            "reqs": 57442,
+            "errs": 0,
+            "elapsed_s": 1.2035,
+            "rps": 47727.8,
+            "p50_us": 18,
+            "p95_us": 34,
+            "p99_us": 58
+          },
+          {
+            "reqs": 58048,
+            "errs": 0,
+            "elapsed_s": 1.203,
+            "rps": 48252.3,
+            "p50_us": 19,
+            "p95_us": 25,
+            "p99_us": 40
+          },
+          {
+            "reqs": 57791,
+            "errs": 0,
+            "elapsed_s": 1.2001,
+            "rps": 48156.4,
+            "p50_us": 19,
+            "p95_us": 24,
+            "p99_us": 29
+          }
+        ]
+      },
+      {
+        "target": "official",
+        "label": "official (JS / Node 24)",
+        "rps_median": 43586.7,
+        "rps_min": 41437.7,
+        "rps_max": 49917.8,
+        "us_per_req": 22.9428,
+        "p50_us": 17,
+        "p95_us": 37,
+        "p99_us": 60,
+        "runs": [
+          {
+            "reqs": 60023,
+            "errs": 0,
+            "elapsed_s": 1.2024,
+            "rps": 49917.8,
+            "p50_us": 17,
+            "p95_us": 28,
+            "p99_us": 56
+          },
+          {
+            "reqs": 52389,
+            "errs": 0,
+            "elapsed_s": 1.2019,
+            "rps": 43586.7,
+            "p50_us": 20,
+            "p95_us": 37,
+            "p99_us": 60
+          },
+          {
+            "reqs": 49785,
+            "errs": 0,
+            "elapsed_s": 1.2014,
+            "rps": 41437.7,
+            "p50_us": 17,
+            "p95_us": 52,
+            "p99_us": 99
+          }
+        ]
+      },
+      {
+        "target": "pypurs",
+        "label": "pypurs (Python 3.13)",
+        "rps_median": 39804.5,
+        "rps_min": 39339.3,
+        "rps_max": 42041.9,
+        "us_per_req": 25.1228,
+        "p50_us": 24,
+        "p95_us": 32,
+        "p99_us": 45,
+        "runs": [
+          {
+            "reqs": 47767,
+            "errs": 0,
+            "elapsed_s": 1.2,
+            "rps": 39804.5,
+            "p50_us": 24,
+            "p95_us": 32,
+            "p99_us": 45
+          },
+          {
+            "reqs": 47325,
+            "errs": 0,
+            "elapsed_s": 1.203,
+            "rps": 39339.3,
+            "p50_us": 24,
+            "p95_us": 32,
+            "p99_us": 51
+          },
+          {
+            "reqs": 50473,
+            "errs": 0,
+            "elapsed_s": 1.2005,
+            "rps": 42041.9,
+            "p50_us": 23,
+            "p95_us": 28,
+            "p99_us": 35
+          }
+        ]
+      }
+    ],
+    "root_32c_ka": [
+      {
+        "target": "phpurs",
+        "label": "phpurs (PHP 8.5 JIT)",
+        "rps_median": 138262.9,
+        "rps_min": 137579.3,
+        "rps_max": 143576.4,
+        "us_per_req": 7.2326,
+        "p50_us": 204,
+        "p95_us": 392,
+        "p99_us": 511,
+        "runs": [
+          {
+            "reqs": 172559,
+            "errs": 0,
+            "elapsed_s": 1.2019,
+            "rps": 143576.4,
+            "p50_us": 204,
+            "p95_us": 381,
+            "p99_us": 511
+          },
+          {
+            "reqs": 165785,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 137579.3,
+            "p50_us": 204,
+            "p95_us": 409,
+            "p99_us": 635
+          },
+          {
+            "reqs": 166609,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 138262.9,
+            "p50_us": 224,
+            "p95_us": 392,
+            "p99_us": 497
+          }
+        ]
+      },
+      {
+        "target": "purjs-bun",
+        "label": "purjs (JS / Bun 1.4)",
+        "rps_median": 117902.1,
+        "rps_min": 110115.9,
+        "rps_max": 119016.2,
+        "us_per_req": 8.4816,
+        "p50_us": 261,
+        "p95_us": 543,
+        "p99_us": 842,
+        "runs": [
+          {
+            "reqs": 142866,
+            "errs": 0,
+            "elapsed_s": 1.2004,
+            "rps": 119016.2,
+            "p50_us": 261,
+            "p95_us": 543,
+            "p99_us": 922
+          },
+          {
+            "reqs": 132633,
+            "errs": 0,
+            "elapsed_s": 1.2045,
+            "rps": 110115.9,
+            "p50_us": 269,
+            "p95_us": 552,
+            "p99_us": 842
+          },
+          {
+            "reqs": 141724,
+            "errs": 0,
+            "elapsed_s": 1.202,
+            "rps": 117902.1,
+            "p50_us": 254,
+            "p95_us": 489,
+            "p99_us": 659
+          }
+        ]
+      },
+      {
+        "target": "purjs",
+        "label": "purjs (JS / Node 24)",
+        "rps_median": 117416.8,
+        "rps_min": 111891.7,
+        "rps_max": 125479.1,
+        "us_per_req": 8.5167,
+        "p50_us": 242,
+        "p95_us": 376,
+        "p99_us": 499,
+        "runs": [
+          {
+            "reqs": 150636,
+            "errs": 0,
+            "elapsed_s": 1.2005,
+            "rps": 125479.1,
+            "p50_us": 237,
+            "p95_us": 348,
+            "p99_us": 499
+          },
+          {
+            "reqs": 134289,
+            "errs": 0,
+            "elapsed_s": 1.2002,
+            "rps": 111891.7,
+            "p50_us": 261,
+            "p95_us": 426,
+            "p99_us": 601
+          },
+          {
+            "reqs": 140992,
+            "errs": 0,
+            "elapsed_s": 1.2008,
+            "rps": 117416.8,
+            "p50_us": 242,
+            "p95_us": 376,
+            "p99_us": 497
+          }
+        ]
+      },
+      {
+        "target": "official",
+        "label": "official (JS / Node 24)",
+        "rps_median": 113252.4,
+        "rps_min": 113042.8,
+        "rps_max": 118105.6,
+        "us_per_req": 8.8298,
+        "p50_us": 258,
+        "p95_us": 417,
+        "p99_us": 580,
+        "runs": [
+          {
+            "reqs": 142319,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 118105.6,
+            "p50_us": 250,
+            "p95_us": 398,
+            "p99_us": 533
+          },
+          {
+            "reqs": 136218,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 113042.8,
+            "p50_us": 259,
+            "p95_us": 439,
+            "p99_us": 581
+          },
+          {
+            "reqs": 136024,
+            "errs": 0,
+            "elapsed_s": 1.2011,
+            "rps": 113252.4,
+            "p50_us": 258,
+            "p95_us": 417,
+            "p99_us": 580
+          }
+        ]
+      },
+      {
+        "target": "purust",
+        "label": "purust (Rust)",
+        "rps_median": 92032.9,
+        "rps_min": 78535.9,
+        "rps_max": 124123.2,
+        "us_per_req": 10.8657,
+        "p50_us": 224,
+        "p95_us": 570,
+        "p99_us": 2428,
+        "runs": [
+          {
+            "reqs": 110565,
+            "errs": 0,
+            "elapsed_s": 1.2014,
+            "rps": 92032.9,
+            "p50_us": 222,
+            "p95_us": 570,
+            "p99_us": 2428
+          },
+          {
+            "reqs": 149000,
+            "errs": 0,
+            "elapsed_s": 1.2004,
+            "rps": 124123.2,
+            "p50_us": 224,
+            "p95_us": 414,
+            "p99_us": 960
+          },
+          {
+            "reqs": 94557,
+            "errs": 0,
+            "elapsed_s": 1.204,
+            "rps": 78535.9,
+            "p50_us": 236,
+            "p95_us": 661,
+            "p99_us": 2779
+          }
+        ]
+      },
+      {
+        "target": "pypurs",
+        "label": "pypurs (Python 3.13)",
+        "rps_median": 89761.2,
+        "rps_min": 88403.9,
+        "rps_max": 90595.7,
+        "us_per_req": 11.1407,
+        "p50_us": 335,
+        "p95_us": 608,
+        "p99_us": 927,
+        "runs": [
+          {
+            "reqs": 109169,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 90595.7,
+            "p50_us": 309,
+            "p95_us": 608,
+            "p99_us": 1002
+          },
+          {
+            "reqs": 107859,
+            "errs": 0,
+            "elapsed_s": 1.2016,
+            "rps": 89761.2,
+            "p50_us": 338,
+            "p95_us": 605,
+            "p99_us": 746
+          },
+          {
+            "reqs": 106530,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 88403.9,
+            "p50_us": 335,
+            "p95_us": 608,
+            "p99_us": 927
+          }
+        ]
+      },
+      {
+        "target": "gopurs",
+        "label": "gopurs (Go)",
+        "rps_median": 84242.9,
+        "rps_min": 72675.7,
+        "rps_max": 108632.2,
+        "us_per_req": 11.8704,
+        "p50_us": 300,
+        "p95_us": 891,
+        "p99_us": 1940,
+        "runs": [
+          {
+            "reqs": 130903,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 108632.2,
+            "p50_us": 276,
+            "p95_us": 578,
+            "p99_us": 901
+          },
+          {
+            "reqs": 101614,
+            "errs": 0,
+            "elapsed_s": 1.2062,
+            "rps": 84242.9,
+            "p50_us": 300,
+            "p95_us": 891,
+            "p99_us": 1940
+          },
+          {
+            "reqs": 87526,
+            "errs": 0,
+            "elapsed_s": 1.2043,
+            "rps": 72675.7,
+            "p50_us": 300,
+            "p95_us": 1001,
+            "p99_us": 3140
+          }
+        ]
+      }
+    ],
+    "root_32c_pipe16": [
+      {
+        "target": "purust",
+        "label": "purust (Rust)",
+        "rps_median": 733811.2,
+        "rps_min": 725076.5,
+        "rps_max": 738372.6,
+        "us_per_req": 1.3627,
+        "p50_us": 696,
+        "p95_us": 806,
+        "p99_us": 1475,
+        "runs": [
+          {
+            "reqs": 1109792,
+            "errs": 0,
+            "elapsed_s": 1.503,
+            "rps": 738372.6,
+            "p50_us": 701,
+            "p95_us": 798,
+            "p99_us": 1083
+          },
+          {
+            "reqs": 1089168,
+            "errs": 0,
+            "elapsed_s": 1.5021,
+            "rps": 725076.5,
+            "p50_us": 696,
+            "p95_us": 950,
+            "p99_us": 1578
+          },
+          {
+            "reqs": 1103456,
+            "errs": 0,
+            "elapsed_s": 1.5037,
+            "rps": 733811.2,
+            "p50_us": 691,
+            "p95_us": 806,
+            "p99_us": 1475
+          }
+        ]
+      },
+      {
+        "target": "phpurs",
+        "label": "phpurs (PHP 8.5 JIT)",
+        "rps_median": 523798.8,
+        "rps_min": 518203.5,
+        "rps_max": 532266.5,
+        "us_per_req": 1.9091,
+        "p50_us": 927,
+        "p95_us": 1356,
+        "p99_us": 1971,
+        "runs": [
+          {
+            "reqs": 779904,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 518203.5,
+            "p50_us": 961,
+            "p95_us": 1356,
+            "p99_us": 1971
+          },
+          {
+            "reqs": 786240,
+            "errs": 0,
+            "elapsed_s": 1.501,
+            "rps": 523798.8,
+            "p50_us": 927,
+            "p95_us": 1234,
+            "p99_us": 1953
+          },
+          {
+            "reqs": 801072,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 532266.5,
+            "p50_us": 903,
+            "p95_us": 1591,
+            "p99_us": 1977
+          }
+        ]
+      },
+      {
+        "target": "pypurs",
+        "label": "pypurs (Python 3.13)",
+        "rps_median": 224656.9,
+        "rps_min": 213781.5,
+        "rps_max": 259824.8,
+        "us_per_req": 4.4512,
+        "p50_us": 1758,
+        "p95_us": 3683,
+        "p99_us": 12306,
+        "runs": [
+          {
+            "reqs": 338112,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 224656.9,
+            "p50_us": 1780,
+            "p95_us": 3683,
+            "p99_us": 19681
+          },
+          {
+            "reqs": 321872,
+            "errs": 0,
+            "elapsed_s": 1.5056,
+            "rps": 213781.5,
+            "p50_us": 1748,
+            "p95_us": 3942,
+            "p99_us": 12306
+          },
+          {
+            "reqs": 391040,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 259824.8,
+            "p50_us": 1758,
+            "p95_us": 3488,
+            "p99_us": 6031
+          }
+        ]
+      },
+      {
+        "target": "gopurs",
+        "label": "gopurs (Go)",
+        "rps_median": 162486.7,
+        "rps_min": 161380.7,
+        "rps_max": 166016.7,
+        "us_per_req": 6.1543,
+        "p50_us": 3084,
+        "p95_us": 5987,
+        "p99_us": 7307,
+        "runs": [
+          {
+            "reqs": 244544,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 162486.7,
+            "p50_us": 3084,
+            "p95_us": 5987,
+            "p99_us": 7393
+          },
+          {
+            "reqs": 249248,
+            "errs": 0,
+            "elapsed_s": 1.5013,
+            "rps": 166016.7,
+            "p50_us": 3034,
+            "p95_us": 5763,
+            "p99_us": 6871
+          },
+          {
+            "reqs": 242880,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 161380.7,
+            "p50_us": 3126,
+            "p95_us": 5995,
+            "p99_us": 7307
+          }
+        ]
+      },
+      {
+        "target": "official",
+        "label": "official (JS / Node 24)",
+        "rps_median": 158818.9,
+        "rps_min": 147267.4,
+        "rps_max": 167408.4,
+        "us_per_req": 6.2965,
+        "p50_us": 3038,
+        "p95_us": 5501,
+        "p99_us": 8144,
+        "runs": [
+          {
+            "reqs": 239024,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 158818.9,
+            "p50_us": 3038,
+            "p95_us": 5501,
+            "p99_us": 8144
+          },
+          {
+            "reqs": 221648,
+            "errs": 0,
+            "elapsed_s": 1.5051,
+            "rps": 147267.4,
+            "p50_us": 3044,
+            "p95_us": 5528,
+            "p99_us": 8281
+          },
+          {
+            "reqs": 251952,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 167408.4,
+            "p50_us": 2957,
+            "p95_us": 3745,
+            "p99_us": 6180
+          }
+        ]
+      },
+      {
+        "target": "purjs",
+        "label": "purjs (JS / Node 24)",
+        "rps_median": 157440.8,
+        "rps_min": 108585.6,
+        "rps_max": 160041.3,
+        "us_per_req": 6.3516,
+        "p50_us": 3116,
+        "p95_us": 4774,
+        "p99_us": 7058,
+        "runs": [
+          {
+            "reqs": 240864,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 160041.3,
+            "p50_us": 3116,
+            "p95_us": 4318,
+            "p99_us": 6358
+          },
+          {
+            "reqs": 236352,
+            "errs": 0,
+            "elapsed_s": 1.5012,
+            "rps": 157440.8,
+            "p50_us": 3034,
+            "p95_us": 4774,
+            "p99_us": 7058
+          },
+          {
+            "reqs": 163424,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 108585.6,
+            "p50_us": 3217,
+            "p95_us": 8772,
+            "p99_us": 39196
+          }
+        ]
+      },
+      {
+        "target": "purjs-bun",
+        "label": "purjs (JS / Bun 1.4)",
+        "rps_median": 141915.2,
+        "rps_min": 140054.7,
+        "rps_max": 161276.2,
+        "us_per_req": 7.0465,
+        "p50_us": 2951,
+        "p95_us": 6003,
+        "p99_us": 13337,
+        "runs": [
+          {
+            "reqs": 213584,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 141915.2,
+            "p50_us": 2995,
+            "p95_us": 6505,
+            "p99_us": 13337
+          },
+          {
+            "reqs": 242672,
+            "errs": 0,
+            "elapsed_s": 1.5047,
+            "rps": 161276.2,
+            "p50_us": 2947,
+            "p95_us": 5388,
+            "p99_us": 9543
+          },
+          {
+            "reqs": 210784,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 140054.7,
+            "p50_us": 2951,
+            "p95_us": 6003,
+            "p99_us": 18111
+          }
+        ]
+      }
+    ],
+    "echo_32c_pipe16": [
+      {
+        "target": "purust",
+        "label": "purust (Rust)",
+        "rps_median": 506604.1,
+        "rps_min": 491053.2,
+        "rps_max": 583644.7,
+        "us_per_req": 1.9739,
+        "p50_us": 761,
+        "p95_us": 1411,
+        "p99_us": 5837,
+        "runs": [
+          {
+            "reqs": 760032,
+            "errs": 0,
+            "elapsed_s": 1.5002,
+            "rps": 506604.1,
+            "p50_us": 757,
+            "p95_us": 1735,
+            "p99_us": 5962
+          },
+          {
+            "reqs": 877904,
+            "errs": 0,
+            "elapsed_s": 1.5042,
+            "rps": 583644.7,
+            "p50_us": 761,
+            "p95_us": 1411,
+            "p99_us": 3764
+          },
+          {
+            "reqs": 739040,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 491053.2,
+            "p50_us": 770,
+            "p95_us": 1347,
+            "p99_us": 5837
+          }
+        ]
+      },
+      {
+        "target": "phpurs",
+        "label": "phpurs (PHP 8.5 JIT)",
+        "rps_median": 463491.5,
+        "rps_min": 441736.8,
+        "rps_max": 470403.5,
+        "us_per_req": 2.1575,
+        "p50_us": 1032,
+        "p95_us": 1618,
+        "p99_us": 2240,
+        "runs": [
+          {
+            "reqs": 662976,
+            "errs": 0,
+            "elapsed_s": 1.5008,
+            "rps": 441736.8,
+            "p50_us": 1032,
+            "p95_us": 1845,
+            "p99_us": 2546
+          },
+          {
+            "reqs": 708032,
+            "errs": 0,
+            "elapsed_s": 1.5052,
+            "rps": 470403.5,
+            "p50_us": 1019,
+            "p95_us": 1337,
+            "p99_us": 2164
+          },
+          {
+            "reqs": 696176,
+            "errs": 0,
+            "elapsed_s": 1.502,
+            "rps": 463491.5,
+            "p50_us": 1033,
+            "p95_us": 1618,
+            "p99_us": 2240
+          }
+        ]
+      },
+      {
+        "target": "pypurs",
+        "label": "pypurs (Python 3.13)",
+        "rps_median": 225996.9,
+        "rps_min": 219153.2,
+        "rps_max": 226571.4,
+        "us_per_req": 4.4248,
+        "p50_us": 2080,
+        "p95_us": 3965,
+        "p99_us": 5845,
+        "runs": [
+          {
+            "reqs": 340128,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 225996.9,
+            "p50_us": 2100,
+            "p95_us": 3873,
+            "p99_us": 4901
+          },
+          {
+            "reqs": 340768,
+            "errs": 0,
+            "elapsed_s": 1.504,
+            "rps": 226571.4,
+            "p50_us": 2057,
+            "p95_us": 3965,
+            "p99_us": 5845
+          },
+          {
+            "reqs": 328736,
+            "errs": 0,
+            "elapsed_s": 1.5,
+            "rps": 219153.2,
+            "p50_us": 2080,
+            "p95_us": 4163,
+            "p99_us": 6887
+          }
+        ]
+      },
+      {
+        "target": "official",
+        "label": "official (JS / Node 24)",
+        "rps_median": 161072.7,
+        "rps_min": 106160.6,
+        "rps_max": 167855.3,
+        "us_per_req": 6.2084,
+        "p50_us": 3098,
+        "p95_us": 3852,
+        "p99_us": 7156,
+        "runs": [
+          {
+            "reqs": 159296,
+            "errs": 0,
+            "elapsed_s": 1.5005,
+            "rps": 106160.6,
+            "p50_us": 3367,
+            "p95_us": 9354,
+            "p99_us": 37986
+          },
+          {
+            "reqs": 242416,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 161072.7,
+            "p50_us": 3098,
+            "p95_us": 3805,
+            "p99_us": 7156
+          },
+          {
+            "reqs": 252624,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 167855.3,
+            "p50_us": 2909,
+            "p95_us": 3852,
+            "p99_us": 6313
+          }
+        ]
+      },
+      {
+        "target": "purjs",
+        "label": "purjs (JS / Node 24)",
+        "rps_median": 149324.9,
+        "rps_min": 148585.5,
+        "rps_max": 150342.1,
+        "us_per_req": 6.6968,
+        "p50_us": 3180,
+        "p95_us": 5672,
+        "p99_us": 8475,
+        "runs": [
+          {
+            "reqs": 225728,
+            "errs": 0,
+            "elapsed_s": 1.5014,
+            "rps": 150342.1,
+            "p50_us": 3180,
+            "p95_us": 5672,
+            "p99_us": 8475
+          },
+          {
+            "reqs": 224736,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 149324.9,
+            "p50_us": 3207,
+            "p95_us": 5700,
+            "p99_us": 8124
+          },
+          {
+            "reqs": 222896,
+            "errs": 0,
+            "elapsed_s": 1.5001,
+            "rps": 148585.5,
+            "p50_us": 3165,
+            "p95_us": 5596,
+            "p99_us": 9484
+          }
+        ]
+      },
+      {
+        "target": "purjs-bun",
+        "label": "purjs (JS / Bun 1.4)",
+        "rps_median": 146795.0,
+        "rps_min": 137780.0,
+        "rps_max": 148069.1,
+        "us_per_req": 6.8122,
+        "p50_us": 3202,
+        "p95_us": 5562,
+        "p99_us": 9408,
+        "runs": [
+          {
+            "reqs": 220928,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 146795.0,
+            "p50_us": 3202,
+            "p95_us": 5562,
+            "p99_us": 10126
+          },
+          {
+            "reqs": 207360,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 137780.0,
+            "p50_us": 3190,
+            "p95_us": 6355,
+            "p99_us": 9408
+          },
+          {
+            "reqs": 222832,
+            "errs": 0,
+            "elapsed_s": 1.5049,
+            "rps": 148069.1,
+            "p50_us": 3229,
+            "p95_us": 5137,
+            "p99_us": 7647
+          }
+        ]
+      },
+      {
+        "target": "gopurs",
+        "label": "gopurs (Go)",
+        "rps_median": 139546.4,
+        "rps_min": 99267.6,
+        "rps_max": 144668.8,
+        "us_per_req": 7.1661,
+        "p50_us": 3504,
+        "p95_us": 6636,
+        "p99_us": 11961,
+        "runs": [
+          {
+            "reqs": 217104,
+            "errs": 0,
+            "elapsed_s": 1.5007,
+            "rps": 144668.8,
+            "p50_us": 3504,
+            "p95_us": 6537,
+            "p99_us": 8076
+          },
+          {
+            "reqs": 209600,
+            "errs": 0,
+            "elapsed_s": 1.502,
+            "rps": 139546.4,
+            "p50_us": 3485,
+            "p95_us": 6636,
+            "p99_us": 11961
+          },
+          {
+            "reqs": 149168,
+            "errs": 0,
+            "elapsed_s": 1.5027,
+            "rps": 99267.6,
+            "p50_us": 3749,
+            "p95_us": 10192,
+            "p99_us": 45329
+          }
+        ]
+      }
+    ],
+    "item_32c_pipe16": [
+      {
+        "target": "purust",
+        "label": "purust (Rust)",
+        "rps_median": 546720.4,
+        "rps_min": 488193.9,
+        "rps_max": 643809.7,
+        "us_per_req": 1.8291,
+        "p50_us": 792,
+        "p95_us": 1360,
+        "p99_us": 2640,
+        "runs": [
+          {
+            "reqs": 967456,
+            "errs": 0,
+            "elapsed_s": 1.5027,
+            "rps": 643809.7,
+            "p50_us": 787,
+            "p95_us": 901,
+            "p99_us": 1314
+          },
+          {
+            "reqs": 820256,
+            "errs": 0,
+            "elapsed_s": 1.5003,
+            "rps": 546720.4,
+            "p50_us": 792,
+            "p95_us": 1360,
+            "p99_us": 2640
+          },
+          {
+            "reqs": 734736,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 488193.9,
+            "p50_us": 802,
+            "p95_us": 1806,
+            "p99_us": 8000
+          }
+        ]
+      },
+      {
+        "target": "phpurs",
+        "label": "phpurs (PHP 8.5 JIT)",
+        "rps_median": 322351.8,
+        "rps_min": 250208.9,
+        "rps_max": 327832.0,
+        "us_per_req": 3.1022,
+        "p50_us": 1326,
+        "p95_us": 2719,
+        "p99_us": 6027,
+        "runs": [
+          {
+            "reqs": 375888,
+            "errs": 0,
+            "elapsed_s": 1.5023,
+            "rps": 250208.9,
+            "p50_us": 1345,
+            "p95_us": 3914,
+            "p99_us": 13364
+          },
+          {
+            "reqs": 483584,
+            "errs": 0,
+            "elapsed_s": 1.5002,
+            "rps": 322351.8,
+            "p50_us": 1326,
+            "p95_us": 2646,
+            "p99_us": 5953
+          },
+          {
+            "reqs": 493392,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 327832.0,
+            "p50_us": 1310,
+            "p95_us": 2719,
+            "p99_us": 6027
+          }
+        ]
+      },
+      {
+        "target": "pypurs",
+        "label": "pypurs (Python 3.13)",
+        "rps_median": 179964.0,
+        "rps_min": 161549.4,
+        "rps_max": 182686.1,
+        "us_per_req": 5.5567,
+        "p50_us": 2677,
+        "p95_us": 4091,
+        "p99_us": 5676,
+        "runs": [
+          {
+            "reqs": 270800,
+            "errs": 0,
+            "elapsed_s": 1.5047,
+            "rps": 179964.0,
+            "p50_us": 2677,
+            "p95_us": 4091,
+            "p99_us": 5676
+          },
+          {
+            "reqs": 274944,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 182686.1,
+            "p50_us": 2672,
+            "p95_us": 3238,
+            "p99_us": 5504
+          },
+          {
+            "reqs": 242880,
+            "errs": 0,
+            "elapsed_s": 1.5034,
+            "rps": 161549.4,
+            "p50_us": 2689,
+            "p95_us": 5307,
+            "p99_us": 15676
+          }
+        ]
+      },
+      {
+        "target": "purjs",
+        "label": "purjs (JS / Node 24)",
+        "rps_median": 145512.5,
+        "rps_min": 142170.4,
+        "rps_max": 151931.1,
+        "us_per_req": 6.8723,
+        "p50_us": 3319,
+        "p95_us": 4486,
+        "p99_us": 7516,
+        "runs": [
+          {
+            "reqs": 213968,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 142170.4,
+            "p50_us": 3336,
+            "p95_us": 4851,
+            "p99_us": 8854
+          },
+          {
+            "reqs": 218912,
+            "errs": 0,
+            "elapsed_s": 1.5044,
+            "rps": 145512.5,
+            "p50_us": 3319,
+            "p95_us": 4486,
+            "p99_us": 7516
+          },
+          {
+            "reqs": 228304,
+            "errs": 0,
+            "elapsed_s": 1.5027,
+            "rps": 151931.1,
+            "p50_us": 3266,
+            "p95_us": 3705,
+            "p99_us": 6728
+          }
+        ]
+      },
+      {
+        "target": "gopurs",
+        "label": "gopurs (Go)",
+        "rps_median": 130853.0,
+        "rps_min": 122912.6,
+        "rps_max": 144249.9,
+        "us_per_req": 7.6422,
+        "p50_us": 3754,
+        "p95_us": 7143,
+        "p99_us": 11711,
+        "runs": [
+          {
+            "reqs": 184624,
+            "errs": 0,
+            "elapsed_s": 1.5021,
+            "rps": 122912.6,
+            "p50_us": 3902,
+            "p95_us": 7812,
+            "p99_us": 14486
+          },
+          {
+            "reqs": 216864,
+            "errs": 0,
+            "elapsed_s": 1.5034,
+            "rps": 144249.9,
+            "p50_us": 3540,
+            "p95_us": 6569,
+            "p99_us": 7179
+          },
+          {
+            "reqs": 196304,
+            "errs": 0,
+            "elapsed_s": 1.5002,
+            "rps": 130853.0,
+            "p50_us": 3754,
+            "p95_us": 7143,
+            "p99_us": 11711
+          }
+        ]
+      },
+      {
+        "target": "purjs-bun",
+        "label": "purjs (JS / Bun 1.4)",
+        "rps_median": 119821.4,
+        "rps_min": 102581.0,
+        "rps_max": 130411.1,
+        "us_per_req": 8.3458,
+        "p50_us": 3456,
+        "p95_us": 7582,
+        "p99_us": 22817,
+        "runs": [
+          {
+            "reqs": 196160,
+            "errs": 0,
+            "elapsed_s": 1.5042,
+            "rps": 130411.1,
+            "p50_us": 3216,
+            "p95_us": 6498,
+            "p99_us": 14705
+          },
+          {
+            "reqs": 179904,
+            "errs": 0,
+            "elapsed_s": 1.5014,
+            "rps": 119821.4,
+            "p50_us": 3456,
+            "p95_us": 7582,
+            "p99_us": 22817
+          },
+          {
+            "reqs": 153888,
+            "errs": 0,
+            "elapsed_s": 1.5002,
+            "rps": 102581.0,
+            "p50_us": 3527,
+            "p95_us": 8901,
+            "p99_us": 38204
+          }
+        ]
+      },
+      {
+        "target": "official",
+        "label": "official (JS / Node 24)",
+        "rps_median": 117143.2,
+        "rps_min": 103595.7,
+        "rps_max": 124715.7,
+        "us_per_req": 8.5366,
+        "p50_us": 3573,
+        "p95_us": 7431,
+        "p99_us": 16132,
+        "runs": [
+          {
+            "reqs": 187216,
+            "errs": 0,
+            "elapsed_s": 1.5011,
+            "rps": 124715.7,
+            "p50_us": 3573,
+            "p95_us": 7565,
+            "p99_us": 12813
+          },
+          {
+            "reqs": 155568,
+            "errs": 0,
+            "elapsed_s": 1.5017,
+            "rps": 103595.7,
+            "p50_us": 3542,
+            "p95_us": 7431,
+            "p99_us": 27253
+          },
+          {
+            "reqs": 176304,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 117143.2,
+            "p50_us": 3706,
+            "p95_us": 7342,
+            "p99_us": 16132
+          }
+        ]
+      }
+    ],
+    "compute_1c": [
+      {
+        "target": "gopurs",
+        "label": "gopurs (Go)",
+        "rps_median": 11563.4,
+        "rps_min": 11136.0,
+        "rps_max": 11826.5,
+        "us_per_req": 86.4798,
+        "p50_us": 2718,
+        "p95_us": 5057,
+        "p99_us": 5603,
+        "runs": [
+          {
+            "reqs": 17349,
+            "errs": 0,
+            "elapsed_s": 1.5003,
+            "rps": 11563.4,
+            "p50_us": 2718,
+            "p95_us": 5057,
+            "p99_us": 5603
+          },
+          {
+            "reqs": 16769,
+            "errs": 0,
+            "elapsed_s": 1.5058,
+            "rps": 11136.0,
+            "p50_us": 2788,
+            "p95_us": 5266,
+            "p99_us": 7481
+          },
+          {
+            "reqs": 17799,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 11826.5,
+            "p50_us": 2694,
+            "p95_us": 5022,
+            "p99_us": 5349
+          }
+        ]
+      },
+      {
+        "target": "purust",
+        "label": "purust (Rust)",
+        "rps_median": 9526.6,
+        "rps_min": 9227.0,
+        "rps_max": 10339.9,
+        "us_per_req": 104.9692,
+        "p50_us": 3026,
+        "p95_us": 4832,
+        "p99_us": 15370,
+        "runs": [
+          {
+            "reqs": 15536,
+            "errs": 0,
+            "elapsed_s": 1.5025,
+            "rps": 10339.9,
+            "p50_us": 3043,
+            "p95_us": 4002,
+            "p99_us": 5677
+          },
+          {
+            "reqs": 13849,
+            "errs": 0,
+            "elapsed_s": 1.5009,
+            "rps": 9227.0,
+            "p50_us": 3025,
+            "p95_us": 5593,
+            "p99_us": 15370
+          },
+          {
+            "reqs": 14333,
+            "errs": 0,
+            "elapsed_s": 1.5045,
+            "rps": 9526.6,
+            "p50_us": 3026,
+            "p95_us": 4832,
+            "p99_us": 15863
+          }
+        ]
+      },
+      {
+        "target": "purjs",
+        "label": "purjs (JS / Node 24)",
+        "rps_median": 7923.7,
+        "rps_min": 6617.2,
+        "rps_max": 8574.0,
+        "us_per_req": 126.2037,
+        "p50_us": 3545,
+        "p95_us": 6828,
+        "p99_us": 16273,
+        "runs": [
+          {
+            "reqs": 11919,
+            "errs": 0,
+            "elapsed_s": 1.5042,
+            "rps": 7923.7,
+            "p50_us": 3536,
+            "p95_us": 6828,
+            "p99_us": 16273
+          },
+          {
+            "reqs": 12904,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 8574.0,
+            "p50_us": 3545,
+            "p95_us": 4494,
+            "p99_us": 7356
+          },
+          {
+            "reqs": 9962,
+            "errs": 0,
+            "elapsed_s": 1.5055,
+            "rps": 6617.2,
+            "p50_us": 3673,
+            "p95_us": 7414,
+            "p99_us": 31531
+          }
+        ]
+      },
+      {
+        "target": "purjs-bun",
+        "label": "purjs (JS / Bun 1.4)",
+        "rps_median": 6657.6,
+        "rps_min": 4358.3,
+        "rps_max": 6907.8,
+        "us_per_req": 150.2043,
+        "p50_us": 4146,
+        "p95_us": 8128,
+        "p99_us": 12616,
+        "runs": [
+          {
+            "reqs": 10007,
+            "errs": 0,
+            "elapsed_s": 1.5031,
+            "rps": 6657.6,
+            "p50_us": 4146,
+            "p95_us": 8128,
+            "p99_us": 12616
+          },
+          {
+            "reqs": 6552,
+            "errs": 0,
+            "elapsed_s": 1.5033,
+            "rps": 4358.3,
+            "p50_us": 4150,
+            "p95_us": 23940,
+            "p99_us": 50000
+          },
+          {
+            "reqs": 10373,
+            "errs": 0,
+            "elapsed_s": 1.5016,
+            "rps": 6907.8,
+            "p50_us": 4086,
+            "p95_us": 7610,
+            "p99_us": 12514
+          }
+        ]
+      },
+      {
+        "target": "official",
+        "label": "official (JS / Node 24)",
+        "rps_median": 5130.8,
+        "rps_min": 3790.2,
+        "rps_max": 5268.4,
+        "us_per_req": 194.9014,
+        "p50_us": 5728,
+        "p95_us": 9858,
+        "p99_us": 21405,
+        "runs": [
+          {
+            "reqs": 5688,
+            "errs": 0,
+            "elapsed_s": 1.5007,
+            "rps": 3790.2,
+            "p50_us": 5802,
+            "p95_us": 20891,
+            "p99_us": 50000
+          },
+          {
+            "reqs": 7703,
+            "errs": 0,
+            "elapsed_s": 1.5013,
+            "rps": 5130.8,
+            "p50_us": 5728,
+            "p95_us": 9858,
+            "p99_us": 21405
+          },
+          {
+            "reqs": 7929,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 5268.4,
+            "p50_us": 5693,
+            "p95_us": 9050,
+            "p99_us": 12385
+          }
+        ]
+      },
+      {
+        "target": "phpurs",
+        "label": "phpurs (PHP 8.5 JIT)",
+        "rps_median": 4741.5,
+        "rps_min": 4093.0,
+        "rps_max": 4803.4,
+        "us_per_req": 210.9037,
+        "p50_us": 6372,
+        "p95_us": 9020,
+        "p99_us": 12843,
+        "runs": [
+          {
+            "reqs": 6160,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 4093.0,
+            "p50_us": 6527,
+            "p95_us": 12899,
+            "p99_us": 21979
+          },
+          {
+            "reqs": 7122,
+            "errs": 0,
+            "elapsed_s": 1.5021,
+            "rps": 4741.5,
+            "p50_us": 6372,
+            "p95_us": 9020,
+            "p99_us": 12843
+          },
+          {
+            "reqs": 7214,
+            "errs": 0,
+            "elapsed_s": 1.5019,
+            "rps": 4803.4,
+            "p50_us": 6348,
+            "p95_us": 7788,
+            "p99_us": 12805
+          }
+        ]
+      },
+      {
+        "target": "pypurs",
+        "label": "pypurs (Python 3.13)",
+        "rps_median": 449.1,
+        "rps_min": 446.0,
+        "rps_max": 456.0,
+        "us_per_req": 2226.6756,
+        "p50_us": 50000,
+        "p95_us": 50000,
+        "p99_us": 50000,
+        "runs": [
+          {
+            "reqs": 671,
+            "errs": 0,
+            "elapsed_s": 1.5045,
+            "rps": 446.0,
+            "p50_us": 50000,
+            "p95_us": 50000,
+            "p99_us": 50000
+          },
+          {
+            "reqs": 674,
+            "errs": 0,
+            "elapsed_s": 1.5007,
+            "rps": 449.1,
+            "p50_us": 50000,
+            "p95_us": 50000,
+            "p99_us": 50000
+          },
+          {
+            "reqs": 684,
+            "errs": 0,
+            "elapsed_s": 1.5001,
+            "rps": 456.0,
+            "p50_us": 50000,
+            "p95_us": 50000,
+            "p99_us": 50000
+          }
+        ]
+      }
+    ],
+    "compute_default": [
+      {
+        "target": "gopurs",
+        "label": "gopurs (Go)",
+        "rps_median": 94269.6,
+        "rps_min": 86608.2,
+        "rps_max": 94769.0,
+        "us_per_req": 10.6079,
+        "p50_us": 285,
+        "p95_us": 765,
+        "p99_us": 1439,
+        "runs": [
+          {
+            "reqs": 129920,
+            "errs": 0,
+            "elapsed_s": 1.5001,
+            "rps": 86608.2,
+            "p50_us": 308,
+            "p95_us": 817,
+            "p99_us": 1471
+          },
+          {
+            "reqs": 142250,
+            "errs": 0,
+            "elapsed_s": 1.501,
+            "rps": 94769.0,
+            "p50_us": 285,
+            "p95_us": 755,
+            "p99_us": 1420
+          },
+          {
+            "reqs": 141471,
+            "errs": 0,
+            "elapsed_s": 1.5007,
+            "rps": 94269.6,
+            "p50_us": 283,
+            "p95_us": 765,
+            "p99_us": 1439
+          }
+        ]
+      },
+      {
+        "target": "purust",
+        "label": "purust (Rust)",
+        "rps_median": 92614.4,
+        "rps_min": 92416.6,
+        "rps_max": 94897.1,
+        "us_per_req": 10.7975,
+        "p50_us": 325,
+        "p95_us": 522,
+        "p99_us": 785,
+        "runs": [
+          {
+            "reqs": 139088,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 92416.6,
+            "p50_us": 325,
+            "p95_us": 535,
+            "p99_us": 785
+          },
+          {
+            "reqs": 139386,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 92614.4,
+            "p50_us": 333,
+            "p95_us": 522,
+            "p99_us": 682
+          },
+          {
+            "reqs": 142821,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 94897.1,
+            "p50_us": 314,
+            "p95_us": 520,
+            "p99_us": 813
+          }
+        ]
+      },
+      {
+        "target": "purjs",
+        "label": "purjs (JS / Node 24)",
+        "rps_median": 7798.7,
+        "rps_min": 7173.4,
+        "rps_max": 7803.1,
+        "us_per_req": 128.2265,
+        "p50_us": 3590,
+        "p95_us": 7007,
+        "p99_us": 10020,
+        "runs": [
+          {
+            "reqs": 11716,
+            "errs": 0,
+            "elapsed_s": 1.5015,
+            "rps": 7803.1,
+            "p50_us": 3612,
+            "p95_us": 7007,
+            "p99_us": 10020
+          },
+          {
+            "reqs": 10796,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 7173.4,
+            "p50_us": 3590,
+            "p95_us": 7071,
+            "p99_us": 24104
+          },
+          {
+            "reqs": 11713,
+            "errs": 0,
+            "elapsed_s": 1.5019,
+            "rps": 7798.7,
+            "p50_us": 3569,
+            "p95_us": 6854,
+            "p99_us": 9196
+          }
+        ]
+      },
+      {
+        "target": "purjs-bun",
+        "label": "purjs (JS / Bun 1.4)",
+        "rps_median": 7766.7,
+        "rps_min": 7682.3,
+        "rps_max": 7823.8,
+        "us_per_req": 128.7548,
+        "p50_us": 3925,
+        "p95_us": 5126,
+        "p99_us": 7912,
+        "runs": [
+          {
+            "reqs": 11562,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 7682.3,
+            "p50_us": 3971,
+            "p95_us": 5977,
+            "p99_us": 7946
+          },
+          {
+            "reqs": 11689,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 7766.7,
+            "p50_us": 3923,
+            "p95_us": 5126,
+            "p99_us": 7910
+          },
+          {
+            "reqs": 11775,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 7823.8,
+            "p50_us": 3925,
+            "p95_us": 4958,
+            "p99_us": 7912
+          }
+        ]
+      },
+      {
+        "target": "official",
+        "label": "official (JS / Node 24)",
+        "rps_median": 5483.0,
+        "rps_min": 5369.4,
+        "rps_max": 5504.9,
+        "us_per_req": 182.3819,
+        "p50_us": 5668,
+        "p95_us": 6137,
+        "p99_us": 11240,
+        "runs": [
+          {
+            "reqs": 8081,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 5369.4,
+            "p50_us": 5743,
+            "p95_us": 7534,
+            "p99_us": 11381
+          },
+          {
+            "reqs": 8252,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 5483.0,
+            "p50_us": 5638,
+            "p95_us": 6137,
+            "p99_us": 11240
+          },
+          {
+            "reqs": 8285,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 5504.9,
+            "p50_us": 5668,
+            "p95_us": 6119,
+            "p99_us": 11232
+          }
+        ]
+      },
+      {
+        "target": "phpurs",
+        "label": "phpurs (PHP 8.5 JIT)",
+        "rps_median": 4787.3,
+        "rps_min": 4758.7,
+        "rps_max": 4841.2,
+        "us_per_req": 208.886,
+        "p50_us": 6436,
+        "p95_us": 6945,
+        "p99_us": 12975,
+        "runs": [
+          {
+            "reqs": 7162,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 4758.7,
+            "p50_us": 6449,
+            "p95_us": 7044,
+            "p99_us": 12975
+          },
+          {
+            "reqs": 7205,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 4787.3,
+            "p50_us": 6436,
+            "p95_us": 6945,
+            "p99_us": 12984
+          },
+          {
+            "reqs": 7286,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 4841.2,
+            "p50_us": 6349,
+            "p95_us": 6828,
+            "p99_us": 12823
+          }
+        ]
+      },
+      {
+        "target": "pypurs",
+        "label": "pypurs (Python 3.13)",
+        "rps_median": 521.8,
+        "rps_min": 521.6,
+        "rps_max": 525.8,
+        "us_per_req": 1916.4431,
+        "p50_us": 50000,
+        "p95_us": 50000,
+        "p99_us": 50000,
+        "runs": [
+          {
+            "reqs": 791,
+            "errs": 0,
+            "elapsed_s": 1.5044,
+            "rps": 525.8,
+            "p50_us": 50000,
+            "p95_us": 50000,
+            "p99_us": 50000
+          },
+          {
+            "reqs": 785,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 521.6,
+            "p50_us": 50000,
+            "p95_us": 50000,
+            "p99_us": 50000
+          },
+          {
+            "reqs": 785,
+            "errs": 0,
+            "elapsed_s": 1.5044,
+            "rps": 521.8,
+            "p50_us": 50000,
+            "p95_us": 50000,
+            "p99_us": 50000
+          }
+        ]
+      }
+    ]
+  }
+}

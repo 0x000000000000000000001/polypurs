@@ -23,6 +23,19 @@
       "ext:string": "2000"
     }
   },
+  "http:server": {
+    "kind": "exact_map",
+    "values": {
+      "compute20000": "200|text/plain|5|16517",
+      "echo": "200|text/plain|19|purescript-http-lab",
+      "item42": "200|application/json|54|{\"id\":42,\"sku\":\"item-42\",\"price\":63.75,\"inStock\":true}",
+      "json": "200|application/json|31|{\"ok\":true,\"lang\":\"purescript\"}",
+      "method": "405|text/plain|18|method not allowed",
+      "missing": "404|text/plain|9|not found",
+      "ping": "200|text/plain|4|pong",
+      "root": "200|text/plain|2|ok"
+    }
+  },
   "rewrite:purs-acorn": {
     "kind": "rewrite_sha256",
     "preview": "selftest:SELFTEST OK nodes=28 digest=13219613\nbench:OK iters=2 src_len=154389 nodes=30589 digest=436956 total_nodes=61178",

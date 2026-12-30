@@ -1,0 +1,19 @@
+package:
+  name: polypurs-http
+  dependencies:
+    - console
+    - effect
+    - integers
+    - maybe
+    - node-buffer
+    - node-event-emitter
+    - node-http
+    - node-net
+    - node-process
+    - node-streams
+    - prelude
+    - strings
+
+workspace:
+  packageSet:
+    registry: 77.10.1

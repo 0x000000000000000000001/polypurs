@@ -53,3 +53,10 @@ rewrites/*/targets/*/.purmeta/
 rewrites/*/targets/*/vendor/
 rewrites/*/targets/*/ext/target/
 rewrites/*/targets/*/ext/build/
+
+# HTTP server benchmark local build caches
+src/http/.spago/
+src/http/build/
+src/http/output/
+src/http/spago.lock
+src/http/.purmeta/

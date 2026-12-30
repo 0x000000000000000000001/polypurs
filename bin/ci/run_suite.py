@@ -639,6 +639,31 @@ def prepare_and_run_target(
         extra_src_dirs = [ROOT / "src/common", ROOT / "src/extended", aux_dir]
         entry_module = "ExtendedCI"
 
+    elif kind == "http_server":
+        (aux_dir / "HttpCI.purs").write_text(
+            "module HttpCI (main) where\n"
+            "import Prelude\n"
+            "import Effect (Effect)\n"
+            "import Effect.Console (log)\n"
+            "import Http (Response, handleRoute)\n"
+            "summarize :: Response -> String\n"
+            "summarize r =\n"
+            "  show r.status <> \"|\" <> r.contentType <> \"|\" <> r.contentLength <> \"|\" <> r.body\n"
+            "main :: Effect Unit\n"
+            "main = do\n"
+            "  log (\"http:root=\" <> summarize (handleRoute \"GET\" \"/\"))\n"
+            "  log (\"http:ping=\" <> summarize (handleRoute \"GET\" \"/ping\"))\n"
+            "  log (\"http:json=\" <> summarize (handleRoute \"GET\" \"/json\"))\n"
+            "  log (\"http:item42=\" <> summarize (handleRoute \"GET\" \"/item/42\"))\n"
+            "  log (\"http:compute20000=\" <> summarize (handleRoute \"GET\" \"/compute/20000\"))\n"
+            "  log (\"http:echo=\" <> summarize (handleRoute \"GET\" \"/echo/purescript-http-lab\"))\n"
+            "  log (\"http:missing=\" <> summarize (handleRoute \"GET\" \"/missing\"))\n"
+            "  log (\"http:method=\" <> summarize (handleRoute \"POST\" \"/\"))\n",
+            encoding="utf-8",
+        )
+        extra_src_dirs = [ROOT / "src/http/src", aux_dir]
+        entry_module = "HttpCI"
+
     elif kind == "scaling_bend2_3tier":
         # Open ScalingBend2's export list in staged copy so CI verifies small+mid checksums quickly on CPU runners.
         b2_src = (ROOT / "src/scaling/bend2/ScalingBend2.purs").read_text(encoding="utf-8")
@@ -865,6 +890,20 @@ def _run_target_workload(target_spec, run_prefix, tdir, run_env):
             if not kv.get(k):
                 raise RuntimeError(f"Extended missing output for {k}: {out}")
         return ms, {"kind": "extended", "values": kv}
+
+    if kind == "http_server":
+        ms, out, _, _ = run_cmd(run_prefix, cwd=tdir, env=run_env, timeout=180)
+        kv = {}
+        for line in out.strip().splitlines():
+            line = line.strip()
+            if line.startswith("http:") and "=" in line:
+                k, v = line[5:].split("=", 1)
+                kv[k] = v
+        exp_map = json.loads((ROOT / "bin/ci/oracles.json").read_text(encoding="utf-8"))["http:server"]["values"]
+        for k, exp in exp_map.items():
+            if kv.get(k) != exp:
+                raise RuntimeError(f"http:server oracle mismatch on {k}: got {kv.get(k)!r}, expected {exp!r}")
+        return ms, {"kind": "exact_map", "values": kv}
 
     if kind == "scaling_bend2_3tier":
         ms, out, _, _ = run_cmd(run_prefix, cwd=tdir, env=run_env, timeout=180)

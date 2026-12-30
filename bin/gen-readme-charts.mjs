@@ -199,6 +199,7 @@ function buildChartSpecs(tables) {
   const scalingSha3T = findTable(tables, "#### SHA3-256 (0-FFI)");
   const scalingLinalgT = findTable(tables, "#### Linear Algebra & Vectors");
   const extT = findTable(tables, "#### Extended Results");
+  const httpT = findTable(tables, "#### HTTP Server Results");
   const appGoT = findTable(tables, "#### Application Results");
   const rwPhpT = findTable(tables, "#### From PHP");
   const rwGoT = findTable(tables, "#### From Go");
@@ -484,6 +485,14 @@ function buildChartSpecs(tables) {
     [5, "gopurs (Go)"],
     [6, "purust (Rust, WIP)"],
     [7, "phpurs (PHP)"],
+  ];
+  const httpCols = [
+    [1, "purs JS"],
+    [2, "purjs (JS)"],
+    [3, "gopurs (Go)"],
+    [4, "purust (Rust)"],
+    [5, "phpurs (PHP JIT)"],
+    [6, "pypurs (Python)"],
   ];
   const appGoCols = [
     [1, "purs (JS)"],
@@ -801,6 +810,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(extT, "ms", extCols),
     },
     ...makeTableRatios("extended", "Extended benchmarks", extT, `${countDataRows(extT)} tests`, extCols, ["/JS"]),
+    {
+      id: "http-server",
+      ariaLabel: "HTTP server benchmarks total time per request across 7 scenarios (lower is better)",
+      unit: "ms",
+      caption: `${countDataRows(httpT)} scenarios`,
+      rows: fromTotals(httpT, "ms", httpCols),
+    },
+    ...makeTableRatios("http-server", "HTTP server benchmarks", httpT, `${countDataRows(httpT)} scenarios`, httpCols, ["/JS"]),
     {
       id: "apps-go",
       ariaLabel: "Application runtime benchmarks: purjs, Go & Rust vs official JS (lower is better)",

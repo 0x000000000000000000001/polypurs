@@ -30,6 +30,8 @@ This project is a **proof of concept** demonstrating the power of abstraction an
   - [Linear algebra & vectors](#linear-algebra--vectors)
 - [Extended (I/O, mutability, async)](#extended-benchmark-results-io-mutability-async)
   - [Extended results](#extended-results)
+- [HTTP Server (multi-runtime network & routing)](#http-server-benchmark-results)
+  - [HTTP Server results](#http-server-results)
 - [Applications (runtime)](#application-runtime-benchmark-results)
   - [Application results](#application-results)
 - [Rewrites](#rewrite-benchmark-results)
@@ -5251,6 +5253,48 @@ Benchmark | Hand-written PureScript<br>↓<br>[official](https://github.com/pure
 
 > [!NOTE]
 > The extended *Parallelism* row compares JavaScript's and PHP's single-thread schedulers (Node.js V8 / PHP NTS + Revolt) with the Go/Rust multicore runtimes. On single-threaded CPython 3.13 without a JIT, `pypurs` measures the 4 I/O, STArray, String, and `asyncio` `Aff` suites (`n=4/5`; `Parallelism` is excluded from the 5-test summary charts).
+
+<a id="http-server-benchmark-results"></a>
+### HTTP Server benchmark results
+
+**HTTP Server benchmarks (`src/http/`)** compile a **100% 0-FFI pure PureScript** HTTP/1.1 server built directly on the standard `purescript-node-http` / `node-net` / `node-streams` / `node-process` ecosystem ([Main.purs](src/http/src/Main.purs), [Http.purs](src/http/src/Http.purs): ADT routing, dynamic `/echo/...` formatting, typed mixed-payload `Record` + `Int` + exact binary-fraction `Number` + `Boolean` + `String` JSON serialization on `/item/42`, and tail-recursive CPU work on `/compute/20000`) across 6 PureScript compilers (`official` `purs` JS, `purjs` JS on Node 24 & Bun 1.4, `gopurs` Go `net/http`, `purust` Rust `purust-node-http`, `phpurs` PHP 8.5 JIT `phpurs-node-http`, and `pypurs` Python 3.13 `pypurs-node-http`). Run with `./bin/http/run`.
+
+#### HTTP Server Results
+
+![HTTP server benchmarks total time per request across 7 scenarios (lower is better)](docs/assets/charts/http-server.svg?v=03337fe5)
+
+![HTTP server benchmarks ratio vs JS (lower is better)](docs/assets/charts/http-server-ratio-js.svg?v=385eace0)
+
+<details>
+<summary>Detailed results</summary>
+
+HTTP Scenario | Hand-written PureScript<br>↓<br>[official](https://github.com/purescript/purescript)<br>↓<br>JS (`node:http`)<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[purjs](https://github.com/0x000000000000000000001/purjs)<br>↓<br>JS (`node:http`)<br>↓<br>V8 JIT | Hand-written PureScript<br>↓<br>[gopurs](https://github.com/0x000000000000000000001/gopurs)<br>↓<br>Go (`net/http`)<br>↓<br>go-build | Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (`node-http`)<br>↓<br>rustc -O3<br>+ thin LTO | Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP 8.5 (`node-http`)<br>↓<br>Zend JIT | Hand-written PureScript<br>↓<br>[pypurs](https://github.com/0x000000000000000000001/pypurs)<br>↓<br>Python 3.13 (`node-http`)<br>↓<br>CPython
+--- | --- | --- | --- | --- | --- | ---
+[GET / (1 conn., latency)](src/http/src/Main.purs) | 22.94 μs | 20.77 μs | 19.71 μs | 17.68 μs | 14.69 μs | 25.12 μs |
+↳ /JS | — | 0.91x | 0.86x | 0.77x | 0.64x | 1.10x |
+[GET / (32 conn., keep-alive)](src/http/src/Main.purs) | 8.83 μs | 8.52 μs | 11.87 μs | 10.87 μs | 7.23 μs | 11.14 μs |
+↳ /JS | — | 0.96x | 1.34x | 1.23x | 0.82x | 1.26x |
+[GET / (32 conn., pipe=16)](src/http/src/Main.purs) | 6.30 μs | 6.35 μs | 6.15 μs | 1.36 μs | 1.91 μs | 4.45 μs |
+↳ /JS | — | 1.01x | 0.98x | 0.22x | 0.30x | 0.71x |
+[GET /echo/... (32 conn., pipe=16)](src/http/src/Main.purs) | 6.21 μs | 6.70 μs | 7.17 μs | 1.97 μs | 2.16 μs | 4.42 μs |
+↳ /JS | — | 1.08x | 1.15x | 0.32x | 0.35x | 0.71x |
+[GET /item/42 (Record+JSON, pipe=16)](src/http/src/Main.purs) | 8.54 μs | 6.87 μs | 7.64 μs | 1.83 μs | 3.10 μs | 5.56 μs |
+↳ /JS | — | 0.81x | 0.90x | 0.21x | 0.36x | 0.65x |
+[GET /compute/20000 (1 core)](src/http/src/Main.purs) | 194.90 μs | 126.20 μs | 86.48 μs | 104.97 μs | 210.90 μs | 2226.68 μs |
+↳ /JS | — | 0.65x | 0.44x | 0.54x | 1.08x | 11.42x |
+[GET /compute/20000 (runtime default)](src/http/src/Main.purs) | 182.38 μs | 128.23 μs | 10.61 μs | 10.80 μs | 208.89 μs | 1916.44 μs |
+↳ /JS | — | 0.70x | 0.058x | 0.059x | 1.15x | 10.51x |
+**Total** | <strong>430.10 μs</strong> | <strong>303.63 μs</strong> | <strong>149.63 μs</strong> | <strong>149.48 μs</strong> | <strong>448.88 μs</strong> | <strong>4193.81 μs</strong> |
+↳ /JS | — | <strong>0.71x</strong> | <strong>0.35x</strong> | <strong>0.35x</strong> | <strong>1.04x</strong> | <strong>9.75x</strong> |
+↳ μ/JS | — | <strong>0.87x</strong> | <strong>0.82x</strong> | <strong>0.48x</strong> | <strong>0.67x</strong> | <strong>3.77x</strong> |
+↳ Q₂/JS | — | <strong>0.91x</strong> | <strong>0.90x</strong> | <strong>0.32x</strong> | <strong>0.64x</strong> | <strong>1.10x</strong> |
+↳ Q₄/JS | — | <strong>1.08x</strong> | <strong>1.34x</strong> | <strong>1.23x</strong> | <strong>1.15x</strong> | <strong>11.42x</strong> |
+↳ G/JS | — | <strong>0.86x</strong> | <strong>0.61x</strong> | <strong>0.33x</strong> | <strong>0.59x</strong> | <strong>1.77x</strong> |
+
+</details>
+
+> [!NOTE]
+> Values report median time per request (`μs/req = 1,000,000 / req/s`, lower is better) over 3 sequential runs with 0 errors and an 8-route bit-exact HTTP/1.1 oracle (raw `req/s`, `p50`/`p95`/`p99` histograms, and Bun 1.4 measurements are saved in [docs/benchmark-results/http-server.json](docs/benchmark-results/http-server.json)). All 6 single-core scenarios enforce symmetric 1-core limits (`GOMAXPROCS=1` for Go, `TOKIO_WORKER_THREADS=1` for Rust). Using standard 0-FFI `Node.HTTP` across all targets, peak pipelined `GET /` (`pipe=16`) throughput reaches **733.8k req/s** (`purust` on Tokio), **523.8k req/s** (`phpurs` JIT), **224.7k req/s** (`pypurs`), **162.5k req/s** (`gopurs` `net/http`), **158.8k req/s** (`purs` official Node 24), and **157.4k req/s** (`purjs` Node 24; **141.9k req/s** on Bun 1.4); note that native `*-node-http` ports coalesce pipelined responses parsed from the same read chunk into a single write syscall, whereas Go `net/http` and Node/Bun `node:http` flush per response. On `/compute/20000` with runtime defaults, both multicore runtimes scale automatically across cores: `gopurs` (Go `net/http` goroutine-per-connection) reaches **94.3k req/s** (`0.058x` JS) and `purust` (Tokio task-per-connection with direct worker dispatch) reaches **92.6k req/s** (`0.059x` JS, `p99 = 785 μs`), while single-threaded event-loop targets reach **7.8k req/s** (`purjs` Node 24; **7.8k req/s** Bun 1.4), **5.5k req/s** (`official`), **4.8k req/s** (`phpurs`), and **522 req/s** (`pypurs`).
 
 <a id="application-benchmark-results"></a>
 ### Application runtime benchmark results

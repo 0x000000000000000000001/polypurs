@@ -149,6 +149,14 @@ TARGET_REGISTRY = {
         "weight": 4,
         "description": "Extended suite (FileOps, STArray, StringOps, AffOperations, Parallelism where measured)",
     },
+    # --- HTTP Server ---
+    "http:server": {
+        "category": "extended",
+        "kind": "http_server",
+        "path": "src/http/src/Http.purs",
+        "weight": 3,
+        "description": "Multi-runtime HTTP/1.1 server (request parsing, routing, mixed Record+JSON, computeWork oracle)",
+    },
     # --- Rewrites (all 19 currently measured + ready for any future rewrite) ---
     "rewrite:purs-symfony-expression-language": {
         "category": "rewrites",
@@ -490,6 +498,15 @@ def _resolve_row(h3, h4, first_cell, core_case_labels):
         src_path = m.group(2).strip() if m else ""
         if label in ("File I/O", "STArray Operations", "String Operations", "Aff Operations", "Parallelism"):
             return "extended:app-x", label, {"source": src_path, "section": f"{h3} / {h4}"}
+        return None, label, {"source": src_path, "section": f"{h3} / {h4}"}
+
+    # 3b. HTTP Server benchmark results
+    if h3.startswith("HTTP Server benchmark"):
+        m = re.match(r"\[([^\]]+)\]\(([^)]+)\)", first_cell)
+        label = m.group(1).strip() if m else _strip_md(first_cell)
+        src_path = m.group(2).strip() if m else ""
+        if src_path.startswith("src/http/"):
+            return "http:server", label, {"source": src_path, "section": f"{h3} / {h4}"}
         return None, label, {"source": src_path, "section": f"{h3} / {h4}"}
 
     # 4. Application runtime benchmark results
