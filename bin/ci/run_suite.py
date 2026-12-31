@@ -6,7 +6,7 @@ Consumes `readme_manifest.py` (single source of truth parsed from polypurs/READM
 conditional Pass-2 paired ABBA escalation), and `oracles.json` (deterministic output
 parity digests, checksums, SHA-256, and HTML5/diagnostic verification).
 
-Works uniformly for: purust, gopurs, purjs, phpurs, pypurs.
+Works uniformly for: purust, gopurs, purjs, phpurs, pypurs, javapurs.
 Zero hardcoded paths to htdocs/ or external repos: resolves PureScript Registry
 packages via a shared cached `.spago/p` and overlays backend FFI packages from
 `--lib-root <dir>`.
@@ -54,6 +54,7 @@ BACKEND_EXT = {
     "purjs": ".js",
     "phpurs": ".php",
     "pypurs": ".py",
+    "javapurs": ".java",
 }
 
 # Full superset of PureScript Registry 77.10.1 packages required across Core,
@@ -349,6 +350,23 @@ class ModuleIndex:
                     pending.append(fmod)
                     if fmod not in ffi_extra_roots:
                         ffi_extra_roots.append(fmod)
+                # Java standalone FFI cross-module imports/references: `ffi.Mod.NameFfi` or same-package `SiblingFfi`
+                if self.backend == "javapurs":
+                    for fm in re.finditer(r"\bffi\.((?:[A-Za-z0-9_]+\.)*[A-Za-z0-9_]+)Ffi\b", ftxt):
+                        fmod = fm.group(1)
+                        if fmod in local_mods:
+                            pending.append(fmod)
+                            if fmod not in ffi_extra_roots:
+                                ffi_extra_roots.append(fmod)
+                    pkg_m = re.search(r"(?m)^\s*package\s+ffi(?:\.([A-Za-z0-9_.]+))?\s*;", ftxt)
+                    if pkg_m:
+                        pkg_prefix = (pkg_m.group(1) + ".") if pkg_m.group(1) else ""
+                        for fm in re.finditer(r"\b([A-Z][A-Za-z0-9_]*)Ffi\b", ftxt):
+                            cand = pkg_prefix + fm.group(1)
+                            if cand != mod and cand in local_mods:
+                                pending.append(cand)
+                                if cand not in ffi_extra_roots:
+                                    ffi_extra_roots.append(cand)
 
         stage_dir = Path(stage_dir)
         if stage_dir.exists():
@@ -492,6 +510,19 @@ def compile_target(
             raise RuntimeError(f"pypurs did not emit {entry_py}")
         art_bytes = dir_size_bytes(out_dir, suffixes={".py"})
         return [sys.executable, "-B", str(entry_py)], art_bytes, ms
+
+    if backend == "javapurs":
+        jar_path = out_dir / "app.jar"
+        cmd = prefix + ["--force", "--no-cache", prof_flag, "--main", entry_module]
+        if extra_roots:
+            cmd += ["--roots", ",".join([entry_module] + list(extra_roots))]
+        cmd += ["--sources", src_glob, "--output", str(out_dir), "-o", str(jar_path)]
+        ms, _, _, _ = run_cmd(cmd, env=env, timeout=timeout)
+        if not jar_path.is_file():
+            raise RuntimeError(f"javapurs did not emit {jar_path}")
+        art_bytes = dir_size_bytes(out_dir / "java", suffixes={".java"})
+        java_bin = os.environ.get("JAVA") or shutil.which("java") or "java"
+        return [java_bin, "-Xss100M", "-jar", str(jar_path)], art_bytes, ms
 
     raise ValueError(f"Unsupported backend for compilation: {backend}")
 
@@ -1222,7 +1253,7 @@ def format_summary_md(report):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Polypurs unified README-driven CI suite runner.")
-    ap.add_argument("--backend", required=True, choices=["purust", "gopurs", "purjs", "phpurs", "pypurs"])
+    ap.add_argument("--backend", required=True, choices=["purust", "gopurs", "purjs", "phpurs", "pypurs", "javapurs"])
     ap.add_argument("--compiler", required=True, help="Path to backend compiler binary or .js bundle.")
     ap.add_argument("--base-compiler", help="Optional baseline compiler for Pass-2 paired ABBA escalation.")
     ap.add_argument("--lib-root", help="Directory containing <backend>-* FFI library checkouts.")
@@ -1259,11 +1290,10 @@ def main(argv=None):
     if args.target:
         wanted = set(args.target)
         by_id = {t["id"]: t for t in targets}
-        if args.record_oracles:
-            from readme_manifest import TARGET_REGISTRY  # noqa: E402
-            for tid in wanted:
-                if tid not in by_id and tid in TARGET_REGISTRY:
-                    by_id[tid] = {"id": tid, **TARGET_REGISTRY[tid]}
+        from readme_manifest import TARGET_REGISTRY  # noqa: E402
+        for tid in wanted:
+            if tid not in by_id and tid in TARGET_REGISTRY:
+                by_id[tid] = {"id": tid, **TARGET_REGISTRY[tid]}
         targets = [by_id[tid] for tid in sorted(wanted) if tid in by_id]
         missing = wanted - set(by_id)
         if missing:

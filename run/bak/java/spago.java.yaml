@@ -2,63 +2,142 @@ package:
   name: ps-java-test
   dependencies:
     - aff
-    - console
-    - effect
-    - prelude
-    - datetime
-    - strings
+    - argonaut-codecs
+    - argonaut-core
+    - arraybuffer-types
     - arrays
-    - partial
-    - st
-    - maybe
+    - avar
+    - catenable-lists
+    - console
+    - control
+    - datetime
+    - effect
     - either
-    - now
+    - enums
+    - exceptions
+    - foldable-traversable
+    - foreign-object
+    - free
+    - functions
+    - integers
     - lazy
+    - lists
+    - maybe
+    - newtype
+    - node-buffer
+    - node-fs
+    - node-process
+    - now
+    - nullable
+    - numbers
+    - ordered-collections
+    - partial
+    - prelude
+    - record
+    - refs
+    - st
+    - strings
+    - tailrec
+    - transformers
+    - tuples
+    - unfoldable
+    - unsafe-coerce
+    - unsafe-reference
+    - uuid
+    - variant
 workspace:
   packageSet:
-    registry: 77.7.0
+    registry: 77.10.1
   extraPackages:
-    prelude:
-      path: "../javapurs/javapurs-prelude"
-    effect:
-      path: "../javapurs/javapurs-effect"
-    console:
-      path: "../javapurs/javapurs-console"
     aff:
       path: "../javapurs/javapurs-aff"
-    now:
-      path: "../javapurs/javapurs-now"
-    datetime:
-      path: "../javapurs/javapurs-datetime"
-    exceptions:
-      path: "../javapurs/javapurs-exceptions"
-    foldable-traversable:
-      path: "../javapurs/javapurs-foldable-traversable"
-    st:
-      path: "../javapurs/javapurs-st"
-    refs:
-      path: "../javapurs/javapurs-refs"
-    unsafe-coerce:
-      path: "../javapurs/javapurs-unsafe-coerce"
-    functions:
-      path: "../javapurs/javapurs-functions"
-    partial:
-      path: "../javapurs/javapurs-partial"
+    argonaut-codecs:
+      path: "../javapurs/javapurs-argonaut-codecs"
+    argonaut-core:
+      path: "../javapurs/javapurs-argonaut-core"
+    arraybuffer-types:
+      path: "../javapurs/javapurs-arraybuffer-types"
     arrays:
       path: "../javapurs/javapurs-arrays"
-    strings:
-      path: "../javapurs/javapurs-strings"
-    integers:
-      path: "../javapurs/javapurs-integers"
-    enums:
-      path: "../javapurs/javapurs-enums"
-    foreign-object:
-      path: "../javapurs/javapurs-foreign-object"
-    numbers:
-      path: "../javapurs/javapurs-numbers"
-    record:
-      path: "../javapurs/javapurs-record"
     assert:
       path: "../javapurs/javapurs-assert"
+    avar:
+      path: "../javapurs/javapurs-avar"
+    catenable-lists:
+      path: "../javapurs/javapurs-catenable-lists"
+    console:
+      path: "../javapurs/javapurs-console"
+    control:
+      path: "../javapurs/javapurs-control"
+    datetime:
+      path: "../javapurs/javapurs-datetime"
+    effect:
+      path: "../javapurs/javapurs-effect"
+    enums:
+      path: "../javapurs/javapurs-enums"
+    exceptions:
+      path: "../javapurs/javapurs-exceptions"
+    float32:
+      path: "../javapurs/javapurs-float32"
+    foldable-traversable:
+      path: "../javapurs/javapurs-foldable-traversable"
+    foreign:
+      path: "../javapurs/javapurs-foreign"
+    foreign-object:
+      path: "../javapurs/javapurs-foreign-object"
+    free:
+      path: "../javapurs/javapurs-free"
+    functions:
+      path: "../javapurs/javapurs-functions"
+    integers:
+      path: "../javapurs/javapurs-integers"
+    js-bigints:
+      path: "../javapurs/javapurs-js-bigints"
     lazy:
       path: "../javapurs/javapurs-lazy"
+    node-buffer:
+      path: "../javapurs/javapurs-node-buffer"
+    node-event-emitter:
+      path: "../javapurs/javapurs-node-event-emitter"
+    node-fs:
+      path: "../javapurs/javapurs-node-fs"
+    node-http:
+      path: "../javapurs/javapurs-node-http"
+    node-net:
+      path: "../javapurs/javapurs-node-net"
+    node-path:
+      path: "../javapurs/javapurs-node-path"
+    node-process:
+      path: "../javapurs/javapurs-node-process"
+    node-streams:
+      path: "../javapurs/javapurs-node-streams"
+    now:
+      path: "../javapurs/javapurs-now"
+    nullable:
+      path: "../javapurs/javapurs-nullable"
+    numbers:
+      path: "../javapurs/javapurs-numbers"
+    ordered-collections:
+      path: "../javapurs/javapurs-ordered-collections"
+    partial:
+      path: "../javapurs/javapurs-partial"
+    prelude:
+      path: "../javapurs/javapurs-prelude"
+    record:
+      path: "../javapurs/javapurs-record"
+    refs:
+      path: "../javapurs/javapurs-refs"
+    st:
+      path: "../javapurs/javapurs-st"
+    strings:
+      path: "../javapurs/javapurs-strings"
+    unfoldable:
+      path: "../javapurs/javapurs-unfoldable"
+    unsafe-coerce:
+      path: "../javapurs/javapurs-unsafe-coerce"
+    unsafe-reference:
+      path: "../javapurs/javapurs-unsafe-reference"
+    uuid:
+      path: "../javapurs/javapurs-uuid"
+    variant:
+      path: "../javapurs/javapurs-variant"

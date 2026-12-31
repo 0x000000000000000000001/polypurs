@@ -86,6 +86,11 @@ def main():
     actions.add_argument('--run-only', action='store_true')
     parser.add_argument('-c', '--clean', action='store_true',
                         help='rebuild javapurs compiler and clean this marked Java workspace')
+    profile_group = parser.add_mutually_exclusive_group()
+    profile_group.add_argument('--dev', action='store_true',
+                               help='compile with javapurs --dev profile')
+    profile_group.add_argument('--release', action='store_true',
+                               help='compile with javapurs --release profile (default)')
     parser.add_argument('--build-dir', type=Path)
     args = parser.parse_args()
     if args.test:
@@ -127,7 +132,9 @@ def main():
     directory = selected.resolve()
     env = os.environ.copy()
     env['PATH'] = str(ROOT / 'run/bak/js/node_modules/.bin') + os.pathsep + env['PATH']
+    compiler_profile = 'dev' if args.dev else 'release'
     profile = {'java': java_tool('java'), 'javac': java_tool('javac'), 'jar': java_tool('jar'),
+               'compiler_profile': compiler_profile,
                'jvm_flags': ['-Xss100M', *shlex.split(env.get('JAVA_OPTS', ''))],
                'javac_flags': shlex.split(env.get('JAVAC_OPTS', '')),
                'inherited_jvm_options': {k: env.get(k, '') for k in ['JAVA_TOOL_OPTIONS', 'JDK_JAVA_OPTIONS', '_JAVA_OPTIONS']}}
@@ -165,23 +172,23 @@ def main():
     # --clean changes compiler artifacts; record fingerprint after rebuilding.
     fingerprint = inputs()
     backend = ROOT.parent / 'javapurs/javapurs/bin/javapurs'
+    profile_flag = '--dev' if args.dev else '--release'
+    jar_out = directory / 'benchmark.jar'
     use_legacy_spago = (env.get('PURS_IRIS') == '1'
                         or env.get('JAVAPURS_LEGACY_SPAGO') == '1'
                         or env.get('JAVAPURS_JS') == '1')
     if use_legacy_spago:
         commands.append(common.logged(['spago', 'build'], directory, logs / 'spago.log', env))
-        commands.append(common.logged([backend, '--main', entry], directory, logs / 'backend.log', env))
+        commands.append(common.logged([backend, profile_flag, '--from-corefn', '--main', entry, '-o', jar_out],
+                                      directory, logs / 'backend.log', env))
     else:
         if not common.spago_cache_ready(directory):
             (directory / 'spago.lock').unlink(missing_ok=True)
             commands.append(common.logged(['spago', 'fetch'], directory, logs / 'spago-fetch.log', env))
-        commands.append(common.logged([backend, '--spago', '--main', entry], directory, logs / 'backend.log', env))
-    if not (generated / 'MainRun.java').is_file():
-        raise RuntimeError('Javapurs did not generate output/java/MainRun.java')
-    commands.append(common.logged([profile['javac'], *profile['javac_flags'], '-d', classes,
-                                   '-sourcepath', generated, generated / 'MainRun.java'], directory, logs / 'javac.log', env))
-    commands.append(common.logged([profile['jar'], 'cfe', directory / 'benchmark.jar', 'MainRun',
-                                   '-C', classes, '.'], directory, logs / 'jar.log', env))
+        commands.append(common.logged([backend, '--spago', profile_flag, '--main', entry, '-o', jar_out],
+                                      directory, logs / 'backend.log', env))
+    if not jar_out.is_file():
+        raise RuntimeError(f'Javapurs did not emit {jar_out}')
     if fingerprint != inputs():
         raise RuntimeError('Sources changed during build; no manifest was accepted')
     toolchain = subprocess.check_output([profile['java'], '-version'], text=True, stderr=subprocess.STDOUT, env=env).strip()
