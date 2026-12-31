@@ -435,7 +435,7 @@ function buildChartSpecs(tables) {
     [3, "F#/C# FFI"],
   ];
   const javaCols = [
-    [1, "javapurs (WIP)"],
+    [1, "javapurs"],
     [2, "Java FFI (FP)"],
     [3, "Java FFI (imp.)"],
   ];
@@ -705,6 +705,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("googoo", totalRowOf(goT)[4]),       value: totalVal(goT, 4, "ms") },
         { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[7]), value: totalVal(jsT, 7, "ms") },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     value: totalVal(rustT, 1, "ms") },
+        { label: withCoverageLabel("javapurs", totalRowOf(javaT)[1]),   value: totalVal(javaT, 1, "ms") },
         { label: withCoverageLabel("purjs", totalRowOf(jsT)[5]),        value: totalVal(jsT, 5, "ms") },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   value: totalVal(jsT, 2, "ms") },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      value: totalVal(phpT, 1, "ms") },
@@ -729,6 +730,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("googoo", totalRowOf(goT)[4]),       ...ratioVal(goT, "/C", 4) },
         { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[7]), ...ratioVal(jsT, "/C", 7) },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     ...ratioVal(rustT, "/C", 1) },
+        { label: withCoverageLabel("javapurs", totalRowOf(javaT)[1]),   ...ratioVal(javaT, "/C", 1) },
         { label: withCoverageLabel("purjs", totalRowOf(jsT)[5]),        ...ratioVal(jsT, "/C", 5) },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   ...ratioVal(jsT, "/C", 2) },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      ...ratioVal(phpT, "/C", 1) },
@@ -753,6 +755,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("googoo", totalRowOf(goT)[4]),       ...ratioVal(goT, "/JS", 4) },
         { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[7]), ...ratioVal(jsT, "/JS", 7) },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     ...ratioVal(rustT, "/JS", 1) },
+        { label: withCoverageLabel("javapurs", totalRowOf(javaT)[1]),   ...ratioVal(javaT, "/JS", 1) },
         { label: withCoverageLabel("purjs", totalRowOf(jsT)[5]),        ...ratioVal(jsT, "/JS", 5) },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   ...ratioVal(jsT, "/JS", 2) },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      ...ratioVal(phpT, "/JS", 1) },
