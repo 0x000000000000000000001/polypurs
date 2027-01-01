@@ -1,3 +1,10 @@
+package ffi.Test.ArrayOps;
+
+import java.util.Arrays;
+
+public final class ArrayOpsFFIFfi {
+    private ArrayOpsFFIFfi() {}
+
     private static Integer[] rangeFromOne(int end) {
         int size = Math.toIntExact(Math.abs((long) end - 1) + 1);
         Integer[] result = new Integer[size];
@@ -6,8 +13,9 @@
         return result;
     }
 
-    public static final java.util.function.Function<Object, Object> runArrayOpsFFI = Bench.nativeBenchmark(input -> {
-        Integer[] values = rangeFromOne((Integer) input);
-        Integer[] evens = java.util.Arrays.stream(values).filter(value -> value % 2 == 0).toArray(Integer[]::new);
-        return java.util.Arrays.stream(evens).reduce(0, (sum, value) -> sum + value);
-    });
+    public static int runArrayOpsFFI(int end) {
+        Integer[] values = rangeFromOne(end);
+        Integer[] evens = Arrays.stream(values).filter(value -> value % 2 == 0).toArray(Integer[]::new);
+        return Arrays.stream(evens).reduce(0, Integer::sum);
+    }
+}

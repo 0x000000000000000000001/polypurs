@@ -1,4 +1,11 @@
-    private record Monoidish<A>(A mempty, java.util.function.Function<A, java.util.function.Function<A, A>> mappend) {}
+package ffi.Test.Polymorphism;
+
+import java.util.function.Function;
+
+public final class PolymorphismFFIFfi {
+    private PolymorphismFFIFfi() {}
+
+    private record Monoidish<A>(A mempty, Function<A, Function<A, A>> mappend) {}
 
     private static <A> A polyLoop(Monoidish<A> dictionary, int count, A initial) {
         A result = initial;
@@ -9,5 +16,7 @@
         return result;
     }
 
-    public static final java.util.function.Function<Object, Object> runPolymorphismFFI = Bench.nativeBenchmark(input ->
-        polyLoop(new Monoidish<>(1, left -> right -> left + right), (Integer) input, 0));
+    public static int runPolymorphismFFI(int count) {
+        return polyLoop(new Monoidish<>(1, left -> right -> left + right), count, 0);
+    }
+}

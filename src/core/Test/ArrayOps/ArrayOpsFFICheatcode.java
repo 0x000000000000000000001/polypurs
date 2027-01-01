@@ -1,5 +1,9 @@
-    public static final java.util.function.Function<Object, Object> runArrayOpsFFICheatcode = Bench.nativeBenchmark(input -> {
-        int end = (Integer) input;
+package ffi.Test.ArrayOps;
+
+public final class ArrayOpsFFICheatcodeFfi {
+    private ArrayOpsFFICheatcodeFfi() {}
+
+    public static int runArrayOpsFFICheatcode(int end) {
         int direction = end >= 1 ? 1 : -1;
         int result = 0;
         int value = 1;
@@ -9,4 +13,5 @@
             value += direction;
         }
         return result;
-    });
+    }
+}

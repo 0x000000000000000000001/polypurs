@@ -1,9 +1,14 @@
-public static final java.util.function.Function<Object, Object> runTCOFFICheatcode = Bench.nativeBenchmark(input -> {
-    int n = ((Number) input).intValue();
-    int acc = 0;
-    while (n > 0) {
-        acc += n % 3;
-        n--;
+package ffi.Test.TCO;
+
+public final class TCOFFICheatcodeFfi {
+    private TCOFFICheatcodeFfi() {}
+
+    public static int runTCOFFICheatcode(int n) {
+        int acc = 0;
+        while (n > 0) {
+            acc += n % 3;
+            n--;
+        }
+        return acc;
     }
-    return acc;
-});
+}

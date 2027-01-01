@@ -1,5 +1,11 @@
+package ffi.Test.RowToList;
+
+public final class RowToListFFIFfi {
+    private RowToListFFIFfi() {}
+
     private record RowNil() {}
     private record RowCons<Head, Tail>(Head head, Tail tail) {}
+
     @FunctionalInterface
     private interface RecordKeys<Row> {
         int keysImpl(Object proxy);
@@ -14,12 +20,13 @@
     }
 
     private static <Row> int keys(RecordKeys<Row> dictionary, Row record) {
-        return dictionary.keysImpl(null);
+        return dictionary.keysImpl(record);
     }
 
-    public static final java.util.function.Function<Object, Object> runRowToListFFI = Bench.nativeBenchmark(input -> {
+    public static int runRowToListFFI(int ignored) {
         // The heterogeneous row type must agree with its recursive dictionary.
         var record = new RowCons<>(1, new RowCons<>("two", new RowCons<>(true,
             new RowCons<>(4.0, new RowCons<>("five", new RowNil())))));
         return keys(keysCons(keysCons(keysCons(keysCons(keysCons(keysNil()))))), record);
-    });
+    }
+}
