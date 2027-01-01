@@ -41,6 +41,7 @@ ALL_TARGETS = [
     "purust",
     "phpurs",
     "pypurs",
+    "javapurs",
 ]
 
 TARGET_META = {
@@ -51,9 +52,10 @@ TARGET_META = {
     "purust": {"label": "purust (Rust)", "compiler": "purust", "runtime": "purust-node-http"},
     "phpurs": {"label": "phpurs (PHP 8.5 JIT)", "compiler": "phpurs", "runtime": "phpurs-node-http (Zend JIT)"},
     "pypurs": {"label": "pypurs (Python 3.13)", "compiler": "pypurs", "runtime": "pypurs-node-http (asyncio)"},
+    "javapurs": {"label": "javapurs (Java 26)", "compiler": "javapurs", "runtime": "javapurs-node-http (JVM)"},
 }
 
-ONE_CORE_ENV = {"GOMAXPROCS": "1", "TOKIO_WORKER_THREADS": "1"}
+ONE_CORE_ENV = {"GOMAXPROCS": "1", "TOKIO_WORKER_THREADS": "1", "JAVAPURS_HTTP_ONE_CORE": "1"}
 
 # Scenarios: (key, label, env_extra, path, conns, expected_body, pipeline, warmup_ms, measure_ms, port_start)
 SCENARIOS = [
@@ -209,6 +211,16 @@ def build_target(target: str) -> None:
             cwd=proj,
             label="pypurs",
         )
+    elif target == "javapurs":
+        proj = setup_backend_spago_project("javapurs", HTDOCS / "javapurs")
+        javapurs_bin = HTDOCS / "javapurs" / "javapurs" / "bin" / "javapurs-native"
+        if not javapurs_bin.exists():
+            javapurs_bin = HTDOCS / "javapurs" / "javapurs" / "bin" / "javapurs"
+        run_cmd(
+            [str(javapurs_bin), "--release", "--main", "Main", "--output", str(BUILD_DIR / "java"), "-o", str(BUILD_DIR / "server-java.jar")],
+            cwd=proj,
+            label="javapurs",
+        )
     else:
         raise ValueError(f"Unknown target: {target}")
     dt = time.monotonic() - t0
@@ -237,14 +249,20 @@ def server_command(target: str) -> list[str]:
     if target == "pypurs":
         py_bin = "/opt/homebrew/bin/python3.13" if os.path.exists("/opt/homebrew/bin/python3.13") else sys.executable
         return [py_bin, str(BUILD_DIR / "py" / "Main" / "main.bundle.py")]
+    if target == "javapurs":
+        java_bin = "/opt/homebrew/opt/openjdk/bin/java" if os.path.exists("/opt/homebrew/opt/openjdk/bin/java") else "java"
+        return [java_bin, "-jar", str(BUILD_DIR / "server-java.jar")]
     raise ValueError(target)
 
 
 def start_server(target: str, port: int, extra_env: dict[str, str] | None = None) -> subprocess.Popen:
     cmd = server_command(target)
+    if target == "javapurs" and extra_env and extra_env.get("JAVAPURS_HTTP_ONE_CORE") == "1":
+        cmd = [cmd[0], "-XX:ActiveProcessorCount=1", *cmd[1:]]
     env = os.environ.copy()
     if extra_env:
         env.update(extra_env)
+    env.pop("JAVAPURS_HTTP_ONE_CORE", None)
     env["HOST"] = "127.0.0.1"
     env["PORT"] = str(port)
     proc = subprocess.Popen(
@@ -398,6 +416,7 @@ def print_readme_table(results: dict, table_targets: list[str]) -> str:
         "purust": "Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (`node-http`)<br>↓<br>rustc -O3<br>+ thin LTO",
         "phpurs": "Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP 8.5 (`node-http`)<br>↓<br>Zend JIT",
         "pypurs": "Hand-written PureScript<br>↓<br>[pypurs](https://github.com/0x000000000000000000001/pypurs)<br>↓<br>Python 3.13 (`node-http`)<br>↓<br>CPython",
+        "javapurs": "Hand-written PureScript<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs)<br>↓<br>Java 26 (`node-http`)<br>↓<br>OpenJDK C2 JIT",
     }
     lines = [
         "HTTP Scenario | " + " | ".join(header_map[c] for c in cols),
@@ -534,7 +553,7 @@ def main() -> None:
     out_path.write_text(json.dumps(results, indent=2) + "\n")
     print(f"\nSaved JSON results to {out_path}", flush=True)
 
-    table_cols = ["official", "purjs", "gopurs", "purust", "phpurs", "pypurs"]
+    table_cols = ["official", "purjs", "gopurs", "purust", "phpurs", "pypurs", "javapurs"]
     md = print_readme_table(results, table_cols)
     if md:
         print("\n=== README Markdown Table ===\n")

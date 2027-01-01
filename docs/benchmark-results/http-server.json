@@ -49,6 +49,11 @@
       "label": "pypurs (Python 3.13)",
       "compiler": "pypurs",
       "runtime": "pypurs-node-http (asyncio)"
+    },
+    "javapurs": {
+      "label": "javapurs (Java 26)",
+      "compiler": "javapurs",
+      "runtime": "javapurs-node-http (JVM)"
     }
   },
   "scenarios": {
@@ -90,6 +95,46 @@
             "p50_us": 14,
             "p95_us": 18,
             "p99_us": 27
+          }
+        ]
+      },
+      {
+        "target": "javapurs",
+        "label": "javapurs (Java 26)",
+        "rps_median": 63434.3,
+        "rps_min": 63142.5,
+        "rps_max": 63541.6,
+        "us_per_req": 15.7643,
+        "p50_us": 15,
+        "p95_us": 19,
+        "p99_us": 21,
+        "runs": [
+          {
+            "reqs": 76403,
+            "errs": 0,
+            "elapsed_s": 1.21,
+            "rps": 63142.5,
+            "p50_us": 15,
+            "p95_us": 19,
+            "p99_us": 21
+          },
+          {
+            "reqs": 76886,
+            "errs": 0,
+            "elapsed_s": 1.21,
+            "rps": 63541.6,
+            "p50_us": 15,
+            "p95_us": 18,
+            "p99_us": 21
+          },
+          {
+            "reqs": 76756,
+            "errs": 0,
+            "elapsed_s": 1.21,
+            "rps": 63434.3,
+            "p50_us": 15,
+            "p95_us": 19,
+            "p99_us": 21
           }
         ]
       },
@@ -335,6 +380,46 @@
       }
     ],
     "root_32c_ka": [
+      {
+        "target": "javapurs",
+        "label": "javapurs (Java 26)",
+        "rps_median": 176679.5,
+        "rps_min": 176413.8,
+        "rps_max": 177926.2,
+        "us_per_req": 5.66,
+        "p50_us": 195,
+        "p95_us": 234,
+        "p99_us": 310,
+        "runs": [
+          {
+            "reqs": 213704,
+            "errs": 0,
+            "elapsed_s": 1.2011,
+            "rps": 177926.2,
+            "p50_us": 195,
+            "p95_us": 234,
+            "p99_us": 294
+          },
+          {
+            "reqs": 212566,
+            "errs": 0,
+            "elapsed_s": 1.2031,
+            "rps": 176679.5,
+            "p50_us": 194,
+            "p95_us": 234,
+            "p99_us": 310
+          },
+          {
+            "reqs": 213462,
+            "errs": 0,
+            "elapsed_s": 1.21,
+            "rps": 176413.8,
+            "p50_us": 195,
+            "p95_us": 238,
+            "p99_us": 321
+          }
+        ]
+      },
       {
         "target": "phpurs",
         "label": "phpurs (PHP 8.5 JIT)",
@@ -618,6 +703,46 @@
     ],
     "root_32c_pipe16": [
       {
+        "target": "javapurs",
+        "label": "javapurs (Java 26)",
+        "rps_median": 1198874.2,
+        "rps_min": 1187139.8,
+        "rps_max": 1226566.1,
+        "us_per_req": 0.8341,
+        "p50_us": 405,
+        "p95_us": 497,
+        "p99_us": 835,
+        "runs": [
+          {
+            "reqs": 1852128,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 1226566.1,
+            "p50_us": 397,
+            "p95_us": 479,
+            "p99_us": 817
+          },
+          {
+            "reqs": 1810320,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 1198874.2,
+            "p50_us": 405,
+            "p95_us": 497,
+            "p99_us": 835
+          },
+          {
+            "reqs": 1792592,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 1187139.8,
+            "p50_us": 408,
+            "p95_us": 564,
+            "p99_us": 853
+          }
+        ]
+      },
+      {
         "target": "purust",
         "label": "purust (Rust)",
         "rps_median": 733811.2,
@@ -900,6 +1025,46 @@
     ],
     "echo_32c_pipe16": [
       {
+        "target": "javapurs",
+        "label": "javapurs (Java 26)",
+        "rps_median": 1136457.8,
+        "rps_min": 1119189.0,
+        "rps_max": 1138335.1,
+        "us_per_req": 0.8799,
+        "p50_us": 431,
+        "p95_us": 494,
+        "p99_us": 886,
+        "runs": [
+          {
+            "reqs": 1716064,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 1136457.8,
+            "p50_us": 431,
+            "p95_us": 494,
+            "p99_us": 886
+          },
+          {
+            "reqs": 1689984,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 1119189.0,
+            "p50_us": 435,
+            "p95_us": 534,
+            "p99_us": 891
+          },
+          {
+            "reqs": 1718896,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 1138335.1,
+            "p50_us": 431,
+            "p95_us": 490,
+            "p99_us": 885
+          }
+        ]
+      },
+      {
         "target": "purust",
         "label": "purust (Rust)",
         "rps_median": 506604.1,
@@ -1181,6 +1346,46 @@
       }
     ],
     "item_32c_pipe16": [
+      {
+        "target": "javapurs",
+        "label": "javapurs (Java 26)",
+        "rps_median": 1006308.5,
+        "rps_min": 986069.4,
+        "rps_max": 1015185.8,
+        "us_per_req": 0.9937,
+        "p50_us": 493,
+        "p95_us": 598,
+        "p99_us": 988,
+        "runs": [
+          {
+            "reqs": 1532448,
+            "errs": 0,
+            "elapsed_s": 1.5095,
+            "rps": 1015185.8,
+            "p50_us": 488,
+            "p95_us": 598,
+            "p99_us": 985
+          },
+          {
+            "reqs": 1488976,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 986069.4,
+            "p50_us": 496,
+            "p95_us": 615,
+            "p99_us": 1000
+          },
+          {
+            "reqs": 1519536,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 1006308.5,
+            "p50_us": 493,
+            "p95_us": 575,
+            "p99_us": 988
+          }
+        ]
+      },
       {
         "target": "purust",
         "label": "purust (Rust)",
@@ -1504,6 +1709,46 @@
         ]
       },
       {
+        "target": "javapurs",
+        "label": "javapurs (Java 26)",
+        "rps_median": 10952.9,
+        "rps_min": 10692.6,
+        "rps_max": 11003.9,
+        "us_per_req": 91.3,
+        "p50_us": 2763,
+        "p95_us": 3144,
+        "p99_us": 5635,
+        "runs": [
+          {
+            "reqs": 16146,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 10692.6,
+            "p50_us": 2897,
+            "p95_us": 3144,
+            "p99_us": 6040
+          },
+          {
+            "reqs": 16539,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 10952.9,
+            "p50_us": 2760,
+            "p95_us": 3216,
+            "p99_us": 5635
+          },
+          {
+            "reqs": 16616,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 11003.9,
+            "p50_us": 2763,
+            "p95_us": 3127,
+            "p99_us": 5626
+          }
+        ]
+      },
+      {
         "target": "purust",
         "label": "purust (Rust)",
         "rps_median": 9526.6,
@@ -1745,6 +1990,46 @@
       }
     ],
     "compute_default": [
+      {
+        "target": "javapurs",
+        "label": "javapurs (Java 26)",
+        "rps_median": 97689.8,
+        "rps_min": 97628.7,
+        "rps_max": 99441.0,
+        "us_per_req": 10.2365,
+        "p50_us": 157,
+        "p95_us": 315,
+        "p99_us": 1725,
+        "runs": [
+          {
+            "reqs": 147513,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 97689.8,
+            "p50_us": 154,
+            "p95_us": 315,
+            "p99_us": 1725
+          },
+          {
+            "reqs": 149650,
+            "errs": 0,
+            "elapsed_s": 1.5049,
+            "rps": 99441.0,
+            "p50_us": 157,
+            "p95_us": 305,
+            "p99_us": 2184
+          },
+          {
+            "reqs": 147035,
+            "errs": 0,
+            "elapsed_s": 1.5061,
+            "rps": 97628.7,
+            "p50_us": 181,
+            "p95_us": 485,
+            "p99_us": 689
+          }
+        ]
+      },
       {
         "target": "gopurs",
         "label": "gopurs (Go)",

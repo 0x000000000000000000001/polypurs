@@ -218,6 +218,7 @@ function buildChartSpecs(tables) {
   const compOctoT = findTable(tables, "#### ... to Multi-tier");
   const compOctoB8xT = findTable(tables, "##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): multi-tier");
   const compPyT = findTable(tables, "#### ... to Python");
+  const compJavaT = findTable(tables, "#### ... to Java");
 
   // Discover the exact common 14-test set measured by Koka (same 14 across all n=14 tables)
   const common14 = new Set();
@@ -485,6 +486,7 @@ function buildChartSpecs(tables) {
     [5, "gopurs (Go)"],
     [6, "purust (Rust, WIP)"],
     [7, "phpurs (PHP)"],
+    [9, "javapurs (Java)"],
   ];
   const httpCols = [
     [1, "purs JS"],
@@ -493,6 +495,7 @@ function buildChartSpecs(tables) {
     [4, "purust (Rust)"],
     [5, "phpurs (PHP JIT)"],
     [6, "pypurs (Python)"],
+    [7, "javapurs (Java)"],
   ];
   const appGoCols = [
     [1, "purs (JS)"],
@@ -629,6 +632,11 @@ function buildChartSpecs(tables) {
     [1, "pypurs JS host"],
     [2, "pypurs Rust host"],
     [3, "pypurs Rust --dev"],
+  ];
+  const compJavaCols = [
+    [1, "javapurs JS host"],
+    [2, "javapurs Rust host"],
+    [3, "javapurs Rust --dev"],
   ];
 
   return [
@@ -949,6 +957,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(compPyT, "s", compPyCols),
     },
     ...makeTableRatios("compile-python", "Python backend cold end-to-end compilation", compPyT, `${countDataRows(compPyT)} projects`, compPyCols, ["/JS"]),
+    {
+      id: "compile-java",
+      ariaLabel: "Java backend cold end-to-end compilation time across projects (lower is better)",
+      unit: "s",
+      caption: `${countDataRows(compJavaT)} projects`,
+      rows: fromTotals(compJavaT, "s", compJavaCols),
+    },
+    ...makeTableRatios("compile-java", "Java backend cold end-to-end compilation", compJavaT, `${countDataRows(compJavaT)} projects`, compJavaCols, ["/JS"]),
     {
       id: "compile-octopurs",
       ariaLabel: "Multi-tier octopurs end-to-end compilation time across projects (lower is better)",

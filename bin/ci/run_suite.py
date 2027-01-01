@@ -350,14 +350,19 @@ class ModuleIndex:
                     pending.append(fmod)
                     if fmod not in ffi_extra_roots:
                         ffi_extra_roots.append(fmod)
-                # Java standalone FFI cross-module imports/references: `ffi.Mod.NameFfi` or same-package `SiblingFfi`
+                # Java standalone FFI cross-module imports/references: `ffi.Mod.Name` (or legacy `NameFfi`)
                 if self.backend == "javapurs":
-                    for fm in re.finditer(r"\bffi\.((?:[A-Za-z0-9_]+\.)*[A-Za-z0-9_]+)Ffi\b", ftxt):
-                        fmod = fm.group(1)
-                        if fmod in local_mods:
-                            pending.append(fmod)
-                            if fmod not in ffi_extra_roots:
-                                ffi_extra_roots.append(fmod)
+                    for fm in re.finditer(r"\bffi\.((?:[A-Za-z0-9_]+\.)*[A-Za-z0-9_]+)\b", ftxt):
+                        raw = fm.group(1)
+                        cands = [raw, raw.replace("_", ".")]
+                        if raw.endswith("Ffi"):
+                            cands += [raw[:-3], raw[:-3].replace("_", ".")]
+                        for fmod in cands:
+                            if fmod != mod and fmod in local_mods:
+                                pending.append(fmod)
+                                if fmod not in ffi_extra_roots:
+                                    ffi_extra_roots.append(fmod)
+                                break
                     pkg_m = re.search(r"(?m)^\s*package\s+ffi(?:\.([A-Za-z0-9_.]+))?\s*;", ftxt)
                     if pkg_m:
                         pkg_prefix = (pkg_m.group(1) + ".") if pkg_m.group(1) else ""
