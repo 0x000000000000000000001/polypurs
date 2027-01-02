@@ -1,0 +1,101 @@
+package:
+  name: ps-cpurs-test
+  dependencies:
+    - console
+    - effect
+    - prelude
+    - datetime
+    - strings
+    - arrays
+    - partial
+    - st
+    - maybe
+    - either
+    - now
+    - lazy
+    - foldable-traversable
+    - refs
+    - enums
+    - tailrec
+    - exceptions
+    - foreign-object
+    - functions
+    - integers
+    - lists
+    - numbers
+    - ordered-collections
+    - record
+    - tuples
+    - unfoldable
+    - transformers
+    - identity
+    - newtype
+    - nonempty
+    - control
+    - argonaut-core
+workspace:
+  packageSet:
+    registry: 77.7.0
+  extraPackages:
+    prelude:
+      path: "../cpurs/cpurs-prelude"
+    effect:
+      path: "../cpurs/cpurs-effect"
+    console:
+      path: "../cpurs/cpurs-console"
+    aff:
+      path: "../cpurs/cpurs-aff"
+    now:
+      path: "../cpurs/cpurs-now"
+    exceptions:
+      path: "../cpurs/cpurs-exceptions"
+    foldable-traversable:
+      path: "../cpurs/cpurs-foldable-traversable"
+    st:
+      path: "../cpurs/cpurs-st"
+    refs:
+      path: "../cpurs/cpurs-refs"
+    unsafe-coerce:
+      path: "../cpurs/cpurs-unsafe-coerce"
+    functions:
+      path: "../cpurs/cpurs-functions"
+    partial:
+      path: "../cpurs/cpurs-partial"
+    arrays:
+      path: "../cpurs/cpurs-arrays"
+    strings:
+      path: "../cpurs/cpurs-strings"
+    integers:
+      path: "../cpurs/cpurs-integers"
+    enums:
+      path: "../cpurs/cpurs-enums"
+    foreign-object:
+      path: "../cpurs/cpurs-foreign-object"
+    numbers:
+      path: "../cpurs/cpurs-numbers"
+    record:
+      path: "../cpurs/cpurs-record"
+    assert:
+      path: "../cpurs/cpurs-assert"
+    lazy:
+      path: "../cpurs/cpurs-lazy"
+    unfoldable:
+      path: "../cpurs/cpurs-unfoldable"
+    ordered-collections:
+      path: "../cpurs/cpurs-ordered-collections"
+    nullable:
+      path: "../cpurs/cpurs-nullable"
+    random:
+      path: "../cpurs/cpurs-random"
+    argonaut-core:
+      path: "../cpurs/cpurs-argonaut-core"
+    node-buffer:
+      path: "../cpurs/cpurs-node-buffer"
+    node-fs:
+      path: "../cpurs/cpurs-node-fs"
+    node-path:
+      path: "../cpurs/cpurs-node-path"
+    node-process:
+      path: "../cpurs/cpurs-node-process"
+    avar:
+      path: "../cpurs/cpurs-avar"

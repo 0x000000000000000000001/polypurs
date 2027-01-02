@@ -1,0 +1,359 @@
+#!/usr/bin/env python3
+"""Build, run, and oracle-validate polypurs Core benchmarks with cpurs."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "bin/benchmark"))
+
+from status_suite import (
+    all_cases,
+    case_for,
+    generate_single_test_module,
+    generate_suite_module,
+    validate_cases_output,
+)
+
+WORKSPACE_MARKER = ".polypurs-cpurs-workspace"
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def write_json(path, value):
+    tmp = path.with_suffix(path.suffix + ".tmp")
+    tmp.write_text(json.dumps(value, indent=2) + "\n")
+    tmp.replace(path)
+
+
+def sync_file(src, dst):
+    """Copy src to dst only when missing or content changed (preserves mtime for incremental builds)."""
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.is_file() and dst.read_bytes() == src.read_bytes():
+        return
+    shutil.copy2(src, dst)
+
+
+def write_text_if_changed(dst, text):
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    if dst.is_file() and dst.read_text() == text:
+        return
+    dst.write_text(text)
+
+
+def sync_core_sources(dest_src, cases, single_case=None):
+    """Populate isolated workspace src/ with common + required pure Core sources (no Bench.Aff)."""
+    expected_rel = set()
+
+    # Copy common sources (.purs and .c), excluding Bench/Aff.purs so Core does not require aff.
+    common_root = ROOT / "src/common"
+    for path in sorted(common_root.rglob("*")):
+        if not path.is_file() or path.suffix not in {".purs", ".c"}:
+            continue
+        rel = path.relative_to(common_root)
+        if rel == Path("Bench/Aff.purs"):
+            continue
+        sync_file(path, dest_src / rel)
+        expected_rel.add(rel)
+
+    # Copy requested benchmark module(s) from src/core/Test/<Short>/.
+    core_root = ROOT / "src/core"
+    target_cases = [single_case] if single_case is not None else cases
+    for case in target_cases:
+        short = case["short"]
+        mod_leaf = case["module"].rsplit(".", 1)[-1]
+        case_dir = core_root / "Test" / short
+        if not case_dir.is_dir():
+            raise ValueError(f"Missing benchmark directory: {case_dir}")
+        for ext in (".purs", ".c"):
+            src_file = case_dir / f"{mod_leaf}{ext}"
+            if src_file.is_file():
+                rel = src_file.relative_to(core_root)
+                sync_file(src_file, dest_src / rel)
+                expected_rel.add(rel)
+
+    return expected_rel
+
+
+def prune_stale_sources(dest_src, expected_rel):
+    """Remove files in dest_src not present in expected_rel."""
+    if not dest_src.is_dir():
+        return
+    for path in sorted(dest_src.rglob("*"), reverse=True):
+        if path.is_file() or path.is_symlink():
+            rel = path.relative_to(dest_src)
+            if rel not in expected_rel:
+                path.unlink()
+        elif path.is_dir():
+            try:
+                path.rmdir()
+            except OSError:
+                pass
+
+
+def prepare_spago_files(directory):
+    """Write isolated spago.yaml, resolved spago.lock, and .spago cache link/copy."""
+    bak = ROOT / "run/bak/cpurs"
+    yaml_src = bak / "spago.cpurs.yaml"
+    if not yaml_src.is_file():
+        raise RuntimeError(f"Missing {yaml_src}")
+
+    yaml_text = re.sub(
+        r'(?m)^(\s*path:\s*)"([^"\n]+)"',
+        lambda m: m.group(1) + json.dumps(str((ROOT / m.group(2)).resolve())),
+        yaml_src.read_text(),
+    )
+    write_text_if_changed(directory / "spago.yaml", yaml_text)
+
+    lock_src = bak / "spago.lock"
+    if lock_src.is_file():
+        lock = json.loads(lock_src.read_text())
+        ws = lock.get("workspace") or {}
+        for entry in (ws.get("extra_packages") or {}).values():
+            if isinstance(entry, dict) and isinstance(entry.get("path"), str):
+                entry["path"] = str((ROOT / entry["path"]).resolve())
+        for entry in (lock.get("packages") or {}).values():
+            if isinstance(entry, dict) and entry.get("type") == "local" and isinstance(entry.get("path"), str):
+                entry["path"] = str((ROOT / entry["path"]).resolve())
+        write_text_if_changed(directory / "spago.lock", json.dumps(lock, indent=2) + "\n")
+
+    cached_spago = (bak / "spago").resolve()
+    target_spago = directory / ".spago"
+    if cached_spago.is_dir():
+        if target_spago.is_symlink():
+            if target_spago.resolve() != cached_spago:
+                target_spago.unlink()
+                target_spago.symlink_to(cached_spago)
+        elif not target_spago.exists():
+            target_spago.symlink_to(cached_spago)
+    elif not target_spago.exists():
+        # Offline cache absent: run spago fetch inside isolated workspace.
+        res = subprocess.run(["spago", "fetch"], cwd=directory, capture_output=True, text=True)
+        if res.returncode != 0:
+            raise RuntimeError(f"spago fetch failed:\n{res.stderr}\n{res.stdout}")
+
+
+def prepare_workspace(directory, args, cases, single_case=None):
+    identity = f"{ROOT}\ncpurs\n"
+    if directory.is_symlink() or directory == ROOT or directory in ROOT.parents:
+        raise ValueError(f"Unsafe workspace directory: {directory}")
+    marker = directory / WORKSPACE_MARKER
+    if directory.exists() and any(directory.iterdir()):
+        if not marker.is_file() or marker.read_text() != identity:
+            raise ValueError(f"Nonempty directory is not a polypurs cpurs workspace: {directory}")
+    if args.clean and directory.exists():
+        shutil.rmtree(directory)
+    directory.mkdir(parents=True, exist_ok=True)
+    marker.write_text(identity)
+
+    dest_src = directory / "src"
+    dest_src.mkdir(exist_ok=True)
+    expected_rel = sync_core_sources(dest_src, cases, single_case=single_case)
+
+    if single_case is not None:
+        entry = "AppX"
+        entry_text = generate_single_test_module(single_case, module_name=entry)
+    else:
+        entry = "AppAll"
+        entry_text = generate_suite_module(cases, module_name=entry, mode="pure")
+
+    entry_rel = Path(f"{entry}.purs")
+    write_text_if_changed(dest_src / entry_rel, entry_text)
+    expected_rel.add(entry_rel)
+    prune_stale_sources(dest_src, expected_rel)
+
+    prepare_spago_files(directory)
+    return entry
+
+
+def resolve_cpurs_cmd(bin_arg):
+    if bin_arg:
+        p = Path(bin_arg)
+        if not p.is_absolute():
+            p = (ROOT / p).resolve()
+    else:
+        p = (ROOT / "../cpurs/cpurs/bin/cpurs.js").resolve()
+    if not p.is_file():
+        raise RuntimeError(f"cpurs binary not found: {p}")
+    if p.suffix == ".js":
+        return ["node", str(p)], p
+    return [str(p)], p
+
+
+def run_build(directory, entry, binary, cpurs_cmd, args):
+    logs = directory / "logs"
+    logs.mkdir(exist_ok=True)
+    build_log = logs / "build.log"
+
+    c_out_dir = directory / "output/cpurs_c"
+    cmd = [
+        *cpurs_cmd,
+        "--main", entry,
+        "-o", str(binary),
+        "--out-dir", str(c_out_dir),
+        "-j", str(args.jobs),
+    ]
+    if args.dev:
+        cmd.append("--dev")
+    if args.sanitize:
+        cmd.append("--sanitize")
+    if args.cc:
+        cmd.extend(["--cc", args.cc])
+    for flag in args.cc_flag:
+        cmd.extend(["--cc-flag", flag])
+    if args.verbose:
+        cmd.append("--verbose")
+
+    print(" ".join(cmd), flush=True)
+    with build_log.open("w") as log_f:
+        log_f.write(json.dumps(cmd) + "\n")
+        log_f.flush()
+        res = subprocess.run(cmd, cwd=directory, stdout=log_f, stderr=subprocess.STDOUT)
+    if res.returncode != 0:
+        tail = "\n".join(build_log.read_text(errors="replace").splitlines()[-50:])
+        print(tail, file=sys.stderr)
+        raise RuntimeError(f"cpurs build failed (exit {res.returncode}); full log: {build_log}")
+    if not binary.is_file():
+        raise RuntimeError(f"cpurs succeeded but binary is missing: {binary}")
+    return cmd
+
+
+def execute_binary(binary, directory, cases, is_single):
+    raw_log = directory / "results.log"
+    chunks = []
+    with raw_log.open("w") as out_f:
+        proc = subprocess.Popen(
+            [str(binary)],
+            cwd=directory,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            text=True,
+            bufsize=1,
+        )
+        assert proc.stdout is not None
+        for line in proc.stdout:
+            print(line, end="", flush=True)
+            out_f.write(line)
+            out_f.flush()
+            chunks.append(line)
+        code = proc.wait()
+    if code != 0:
+        raise RuntimeError(f"Benchmark binary exited {code}; see {raw_log}")
+
+    result = validate_cases_output(
+        "".join(chunks),
+        cases,
+        mode="test" if is_single else "pure",
+        selection="single" if is_single else "all",
+        require_total=not is_single,
+    )
+    write_json(directory / "results.json", result)
+    print(
+        f"[cpurs] validated {len(result['values'])}/{len(cases)} exact oracle match(es)"
+        + (f" (total: {result['total_ms']:.3f} ms)" if result["total_ms"] is not None else ""),
+        flush=True,
+    )
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    selection = parser.add_mutually_exclusive_group()
+    selection.add_argument("--all", action="store_true", help="Run all Core cases in bin/benchmark/cases.json (default)")
+    selection.add_argument("--test", help="Run a single Core case by module name (e.g. Fib, RBTree)")
+    parser.add_argument("--expected", type=int, help="Override expected 32-bit Int oracle for a custom --test")
+    actions = parser.add_mutually_exclusive_group()
+    actions.add_argument("--build-only", action="store_true", help="Compile only without executing")
+    actions.add_argument("--run-only", action="store_true", help="Execute previously built binary without rebuilding")
+    parser.add_argument("--sanitize", action="store_true", help="Pass --sanitize (ASan+UBSan) to cpurs")
+    parser.add_argument("--dev", action="store_true", help="Pass --dev (-O0) to cpurs")
+    parser.add_argument("--cc", help="C11 compiler command (forwarded to cpurs --cc)")
+    parser.add_argument("--cc-flag", action="append", default=[], help="Extra C compiler flag (repeatable)")
+    parser.add_argument("--bin", dest="cpurs_bin", help="Path to cpurs executable/script (default: ../cpurs/cpurs/bin/cpurs.js)")
+    parser.add_argument("-j", "--jobs", type=int, default=4, help="Parallel C compile jobs (default: 4)")
+    parser.add_argument("-c", "--clean", action="store_true", help="Wipe isolated workspace before building")
+    parser.add_argument("--build-dir", type=Path, help="Override isolated workspace directory")
+    parser.add_argument("-v", "--verbose", action="store_true", help="Verbose cpurs compiler output")
+    args = parser.parse_args()
+
+    if args.run_only and args.clean:
+        parser.error("--run-only is incompatible with --clean")
+
+    if args.test:
+        test_name = args.test.removeprefix("Test.")
+        if not re.fullmatch(r"[A-Z][A-Za-z0-9_]*(?:\.[A-Z][A-Za-z0-9_]*)*", test_name):
+            parser.error(f"invalid --test module: {args.test!r}")
+        single_case = case_for(test_name, args.expected)
+        cases = [single_case]
+        key = "test-" + test_name.replace(".", "-")
+    else:
+        if args.expected is not None:
+            parser.error("--expected requires --test")
+        single_case = None
+        cases = all_cases()
+        key = "all"
+
+    if args.dev:
+        key += "-dev"
+    if args.sanitize:
+        key += "-sanitize"
+    if args.cc:
+        safe_cc = re.sub(r"[^A-Za-z0-9_.-]+", "_", Path(args.cc).name)
+        key += f"-cc-{safe_cc}"
+
+    selected_dir = args.build_dir or (ROOT / "run/bak/cpurs/modes" / key)
+    if selected_dir.is_symlink():
+        raise ValueError("Build directory must not be a symlink")
+    directory = selected_dir.resolve()
+    binary = directory / "benchmark"
+    manifest_path = directory / "manifest.json"
+
+    if args.run_only:
+        if not binary.is_file() or not manifest_path.is_file():
+            raise RuntimeError(f"No existing build found in {directory}; run without --run-only first")
+        manifest = json.loads(manifest_path.read_text())
+        if digest(binary) != manifest.get("binary_sha256"):
+            raise RuntimeError("Executable SHA-256 differs from manifest; rebuild required")
+        execute_binary(binary, directory, cases, is_single=(single_case is not None))
+        return
+
+    cpurs_cmd, cpurs_path = resolve_cpurs_cmd(args.cpurs_bin)
+    entry = prepare_workspace(directory, args, cases, single_case=single_case)
+    build_cmd = run_build(directory, entry, binary, cpurs_cmd, args)
+
+    manifest = {
+        "language": "cpurs",
+        "mode": "test" if single_case is not None else "all",
+        "entry": entry,
+        "cases": [c["label"] for c in cases],
+        "cpurs_bin": str(cpurs_path),
+        "dev": bool(args.dev),
+        "sanitize": bool(args.sanitize),
+        "cc": args.cc or "clang",
+        "cc_flags": args.cc_flag,
+        "binary_sha256": digest(binary),
+        "build_command": build_cmd,
+    }
+    write_json(manifest_path, manifest)
+    print(f"[cpurs] built {binary}", flush=True)
+
+    if not args.build_only:
+        execute_binary(binary, directory, cases, is_single=(single_case is not None))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as err:
+        print(f"ERROR: {err}", file=sys.stderr)
+        sys.exit(1)
