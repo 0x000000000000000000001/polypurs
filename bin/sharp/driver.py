@@ -57,6 +57,12 @@ def options():
     actions.add_argument("--run-only", action="store_true")
     parser.add_argument("--artifact", type=Path)
     parser.add_argument("--expected")
+    parser.add_argument("--dev", action="store_true",
+                        help="Build with --dev profile instead of --release")
+    parser.add_argument("--release", action="store_true",
+                        help="Build with --release profile (default)")
+    parser.add_argument("--aot", action="store_true",
+                        help="Build with NativeAOT (--aot)")
     parser.add_argument("-c", "--clean", action="store_true",
                         help="Rebuild sharpurs compiler (all builds already use a fresh directory)")
     args = parser.parse_args()
@@ -100,7 +106,12 @@ def snapshot(work, args, plan=None):
             generate_suite_module(resolved["cases"], module_name=entry, mode=args.mode)
         )
     dependencies = work / ".spago/p"
-    shutil.copytree(ROOT / "run/bak/sharp/spago/p", dependencies)
+    for seed in (ROOT / "run/bak/sharp/spago/p", ROOT / "run/bak/js/spago/p", ROOT / ".spago/p"):
+        if seed.is_dir():
+            shutil.copytree(seed, dependencies)
+            break
+    else:
+        dependencies.mkdir(parents=True, exist_ok=True)
     config = (ROOT / "run/bak/sharp/spago.sharp.yaml").read_text()
     providers = re.findall(r'(?m)^    ([a-z0-9-]+):\n      path: "([^"\n]+)"', config)
     local_targets = {}
@@ -150,6 +161,10 @@ def build(work, args, plan, env, dotnet):
                                                  native_common.compiler_build_env("sharpurs", env)))
     command = HELPERS["command"]
     backend = ROOT.parent / "sharpurs/sharpurs/bin/sharpurs"
+    profile_flag = "--dev" if args.dev else "--release"
+    out_binary = work / ("binary/Program" if args.aot else "binary/Program.dll")
+    out_binary.parent.mkdir(parents=True, exist_ok=True)
+    extra_flags = ["--aot"] if args.aot else []
     use_legacy_purs = (env.get("PURS_IRIS") == "1"
                        or env.get("SHARPURS_LEGACY_PURS") == "1"
                        or env.get("SHARPURS_LEGACY_SPAGO") == "1"
@@ -160,30 +175,32 @@ def build(work, args, plan, env, dotnet):
         typed = json.loads((work / "output" / entry / "corefn.json").read_text())
         if "dataDecls" not in typed or "classDecls" not in typed:
             raise RuntimeError("Sharpurs requires the fork's typed CoreFn; ordinary CoreFn was generated")
-        command([str(backend), "--main", entry], work, env, "sharpurs", commands)
+        command([str(backend), profile_flag, *extra_flags, "--from-corefn", "--main", entry, "-o", str(out_binary)],
+                work, env, "sharpurs", commands)
     else:
         if not native_common.spago_cache_ready(work):
             (work / "spago.lock").unlink(missing_ok=True)
             command(["spago", "fetch"], work, env, "spago-fetch", commands)
-        command([str(backend), "--spago", "--main", entry], work, env, "sharpurs", commands)
-    project = work / "output/Main/Program.fsproj"
+        command([str(backend), profile_flag, *extra_flags, "--spago", "--main", entry, "-o", str(out_binary)],
+                work, env, "sharpurs", commands)
+    project = work / "output/Main/Program.csproj"
     if not project.is_file():
-        raise RuntimeError("Sharpurs did not generate Program.fsproj")
-    command([dotnet, "build", str(project), "-c", "Release", "-p:Optimize=true",
-             "-p:NuGetAudit=false", "--ignore-failed-sources", "-o", str(work / "binary")],
-            work, env, "dotnet", commands)
-    program = work / "binary/Program.dll"
-    if not program.is_file():
-        raise RuntimeError("No compiled Program.dll")
+        project = work / "output/Main/Program.fsproj"
+    if not project.is_file():
+        raise RuntimeError("Sharpurs did not generate Program.csproj")
+    if not out_binary.is_file():
+        raise RuntimeError(f"No compiled artifact at {out_binary}")
     backend_artifact = backend.with_name("sharpurs-native")
     if env.get("SHARPURS_JS") == "1" or not backend_artifact.is_file():
         backend_artifact = backend.with_suffix(".js")
     if oracle_sha != cases_digest():
         raise RuntimeError("Benchmark oracles changed during build; no artifact was accepted")
+    profile_desc = ("Debug" if args.dev else "Release; Optimize=true") + ("; NativeAOT" if args.aot else "")
     manifest = {"mode": args.mode, "selection": plan["selection"], "test": args.test, "expected": args.expected,
+                "aot": bool(args.aot), "dev": bool(args.dev),
                 "entry": entry, "cases": [c["label"] for c in plan["cases"]],
                 "cases_sha256": oracle_sha,
-                "commands": commands, "profile": "Release; Optimize=true",
+                "commands": commands, "profile": profile_desc,
                 "dotnet": subprocess.check_output([dotnet, "--version"], text=True).strip(),
                 "backend_sha256": digest(backend_artifact),
                 "source_sha256": {str(path.relative_to(work)): digest(path)
@@ -211,7 +228,9 @@ def execute(work, args, plan, env, dotnet):
     for path, expected in manifest["binary_sha256"].items():
         if digest(work / path) != expected:
             raise RuntimeError(f"Compiled artifact changed: {path}")
-    result = subprocess.run([dotnet, str(work / "binary/Program.dll")], cwd=work,
+    run_cmd = ([str(work / "binary/Program")] if manifest.get("aot")
+               else [dotnet, str(work / "binary/Program.dll")])
+    result = subprocess.run(run_cmd, cwd=work,
                             env=env, text=True, capture_output=True)
     (work / "run.stdout").write_text(result.stdout)
     (work / "run.stderr").write_text(result.stderr)
@@ -247,6 +266,8 @@ def main():
     env["PATH"] = str(ROOT / "run/bak/js/node_modules/.bin") + os.pathsep + env.get("PATH", "")
     env["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
     env["DOTNET_SKIP_FIRST_TIME_EXPERIENCE"] = "1"
+    env["DOTNET_EnableCrashReport"] = "0"
+    env["DOTNET_EnableDiagnostics"] = "0"
     dotnet = env.get("DOTNET") or shutil.which("dotnet") or str(Path.home() / ".dotnet/dotnet")
     store = ROOT / "run/bak/sharp/output-runs"
     store.mkdir(parents=True, exist_ok=True)

@@ -6,7 +6,7 @@ Consumes `readme_manifest.py` (single source of truth parsed from polypurs/READM
 conditional Pass-2 paired ABBA escalation), and `oracles.json` (deterministic output
 parity digests, checksums, SHA-256, and HTML5/diagnostic verification).
 
-Works uniformly for: purust, gopurs, purjs, phpurs, pypurs, javapurs.
+Works uniformly for: purust, gopurs, purjs, phpurs, pypurs, javapurs, sharpurs.
 Zero hardcoded paths to htdocs/ or external repos: resolves PureScript Registry
 packages via a shared cached `.spago/p` and overlays backend FFI packages from
 `--lib-root <dir>`.
@@ -55,6 +55,11 @@ BACKEND_EXT = {
     "phpurs": ".php",
     "pypurs": ".py",
     "javapurs": ".java",
+    "sharpurs": ".cs",
+}
+
+BACKEND_ALT_EXTS = {
+    "sharpurs": (".fs",),
 }
 
 # Full superset of PureScript Registry 77.10.1 packages required across Core,
@@ -245,6 +250,8 @@ class ModuleIndex:
     def __init__(self, backend, spago_p, lib_root=None, pbo_dir=None):
         self.backend = backend
         self.ext = BACKEND_EXT[backend]
+        self.alt_exts = BACKEND_ALT_EXTS.get(backend, ())
+        self.all_exts = (self.ext,) + self.alt_exts
         self.modules = {}  # module_name -> Path (.purs)
         self.ffi_by_rel = {}  # "Data/Array.rs" -> Path
 
@@ -270,6 +277,9 @@ class ModuleIndex:
             lr = Path(lib_root)
             if lr.is_dir():
                 for pkg_dir in sorted(lr.glob(f"{backend}-*")):
+                    # When explicit --pbo-dir is supplied, do not overwrite it with an older vendored backend-optimizer port.
+                    if pbo_dir and pkg_dir.name == f"{backend}-backend-optimizer":
+                        continue
                     src = pkg_dir / "src"
                     if src.is_dir():
                         self._index_dir(src, overwrite=True)
@@ -284,14 +294,16 @@ class ModuleIndex:
                 if overwrite or mod not in self.modules:
                     self.modules[mod] = f
                 # Index sibling FFI in the same directory
-                sib = f.with_suffix(self.ext)
-                rel = mod.replace(".", "/") + self.ext
-                if sib.is_file() and (overwrite or rel not in self.ffi_by_rel):
-                    self.ffi_by_rel[rel] = sib
-        for f in sorted(src_root.rglob(f"*{self.ext}")):
-            rel = str(f.relative_to(src_root)).replace("\\", "/")
-            if overwrite or rel not in self.ffi_by_rel:
-                self.ffi_by_rel[rel] = f
+                for ext in self.all_exts:
+                    sib = f.with_suffix(ext)
+                    rel = mod.replace(".", "/") + ext
+                    if sib.is_file() and (overwrite or rel not in self.ffi_by_rel):
+                        self.ffi_by_rel[rel] = sib
+        for ext in self.all_exts:
+            for f in sorted(src_root.rglob(f"*{ext}")):
+                rel = str(f.relative_to(src_root)).replace("\\", "/")
+                if overwrite or rel not in self.ffi_by_rel:
+                    self.ffi_by_rel[rel] = f
 
     def stage_reachable(self, entry_modules, extra_src_dirs, stage_dir):
         """Stage only transitively reachable modules + matching FFI files into `stage_dir`."""
@@ -308,13 +320,15 @@ class ModuleIndex:
                 if m:
                     mod = m.group(1)
                     local_mods[mod] = f
-                    sib = f.with_suffix(self.ext)
-                    rel = mod.replace(".", "/") + self.ext
-                    if sib.is_file():
-                        local_ffi[rel] = sib
-            for f in sorted(dp.rglob(f"*{self.ext}")):
-                rel = str(f.relative_to(dp)).replace("\\", "/")
-                local_ffi[rel] = f
+                    for ext in self.all_exts:
+                        sib = f.with_suffix(ext)
+                        rel = mod.replace(".", "/") + ext
+                        if sib.is_file():
+                            local_ffi[rel] = sib
+            for ext in self.all_exts:
+                for f in sorted(dp.rglob(f"*{ext}")):
+                    rel = str(f.relative_to(dp)).replace("\\", "/")
+                    local_ffi[rel] = f
 
         selected = {}
         ffi_extra_roots = []
@@ -384,14 +398,22 @@ class ModuleIndex:
             dst_purs.parent.mkdir(parents=True, exist_ok=True)
             os.symlink(purs_src.resolve(), dst_purs)
 
-            rel_ffi = mod.replace(".", "/") + self.ext
-            ffi_src = purs_src.with_suffix(self.ext)
-            if not ffi_src.is_file():
-                ffi_src = local_ffi.get(rel_ffi)
-            if ffi_src and ffi_src.is_file():
-                dst_ffi = stage_dir / rel_ffi
-                if not dst_ffi.exists():
-                    os.symlink(ffi_src.resolve(), dst_ffi)
+            # Stage primary FFI (.cs) if present; only stage alternate FFI (.fs) when primary is absent
+            staged_primary = False
+            for ext in self.all_exts:
+                rel_ffi = mod.replace(".", "/") + ext
+                ffi_src = purs_src.with_suffix(ext)
+                if not ffi_src.is_file():
+                    ffi_src = local_ffi.get(rel_ffi)
+                if ffi_src and ffi_src.is_file():
+                    dst_ffi = stage_dir / rel_ffi
+                    if not dst_ffi.exists():
+                        os.symlink(ffi_src.resolve(), dst_ffi)
+                    if ext == self.ext:
+                        staged_primary = True
+                        break
+                if staged_primary:
+                    break
 
         return len(selected), ffi_extra_roots
 
@@ -528,6 +550,21 @@ def compile_target(
         art_bytes = dir_size_bytes(out_dir / "java", suffixes={".java"})
         java_bin = os.environ.get("JAVA") or shutil.which("java") or "java"
         return [java_bin, "-Xss100M", "-jar", str(jar_path)], art_bytes, ms
+
+    if backend == "sharpurs":
+        env["DOTNET_CLI_TELEMETRY_OPTOUT"] = "1"
+        env["DOTNET_SKIP_FIRST_TIME_EXPERIENCE"] = "1"
+        env["DOTNET_EnableCrashReport"] = "0"
+        env["DOTNET_EnableDiagnostics"] = "0"
+        cs_out = out_dir / "cs"
+        cs_out.mkdir(parents=True, exist_ok=True)
+        bin_path = out_dir / "app-cs"
+        cmd = prefix + ["--force", "--no-cache", prof_flag, "--main", entry_module, "--sources", src_glob, "--output", str(cs_out), "-o", str(bin_path)]
+        ms, _, _, _ = run_cmd(cmd, env=env, timeout=timeout)
+        if not bin_path.is_file():
+            raise RuntimeError(f"sharpurs did not emit {bin_path}")
+        art_bytes = dir_size_bytes(cs_out, suffixes={".cs", ".fs"})
+        return [str(bin_path)], art_bytes, ms
 
     raise ValueError(f"Unsupported backend for compilation: {backend}")
 
@@ -1258,7 +1295,7 @@ def format_summary_md(report):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Polypurs unified README-driven CI suite runner.")
-    ap.add_argument("--backend", required=True, choices=["purust", "gopurs", "purjs", "phpurs", "pypurs", "javapurs"])
+    ap.add_argument("--backend", required=True, choices=["purust", "gopurs", "purjs", "phpurs", "pypurs", "javapurs", "sharpurs"])
     ap.add_argument("--compiler", required=True, help="Path to backend compiler binary or .js bundle.")
     ap.add_argument("--base-compiler", help="Optional baseline compiler for Pass-2 paired ABBA escalation.")
     ap.add_argument("--lib-root", help="Directory containing <backend>-* FFI library checkouts.")

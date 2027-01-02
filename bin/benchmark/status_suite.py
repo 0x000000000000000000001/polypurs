@@ -34,7 +34,7 @@ FOREIGN_EXTENSIONS = {
     "es": ".js",
     "php": ".php",
     "pypurs": ".py",
-    "sharp": ".fs",
+    "sharp": (".cs", ".fs"),
     "java": ".java",
     "cpp": ".cc",
     "scm": ".ss",
@@ -189,11 +189,12 @@ def has_foreign_source(short, runtime, mode, source_root=None):
     ext = FOREIGN_EXTENSIONS.get(runtime)
     if ext is None:
         raise ValueError(f"No foreign extension configured for runtime: {runtime!r}")
+    exts = (ext,) if isinstance(ext, str) else tuple(ext)
     root = Path(source_root) if source_root is not None else CORE_ROOT
     if (root / "core" / "Test").is_dir():
         root = root / "core"
     suffix = MODE_SUFFIXES[mode]
-    return (root / "Test" / short / f"{short}{suffix}{ext}").is_file()
+    return any((root / "Test" / short / f"{short}{suffix}{e}").is_file() for e in exts)
 
 
 def filter_cases_for_mode(cases, runtime, mode="pure", source_root=None):

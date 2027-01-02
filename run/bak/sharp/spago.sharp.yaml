@@ -16,7 +16,7 @@ package:
     - lazy
 workspace:
   packageSet:
-    registry: 77.7.0
+    registry: 77.10.1
   extraPackages:
     prelude:
       path: "../sharpurs/sharpurs-prelude"
@@ -26,8 +26,18 @@ workspace:
       path: "../sharpurs/sharpurs-console"
     aff:
       path: "../sharpurs/sharpurs-aff"
+    avar:
+      path: "../sharpurs/sharpurs-avar"
+    argonaut-core:
+      path: "../sharpurs/sharpurs-argonaut-core"
+    argonaut-codecs:
+      path: "../sharpurs/sharpurs-argonaut-codecs"
+    arraybuffer-types:
+      path: "../sharpurs/sharpurs-arraybuffer-types"
     now:
       path: "../sharpurs/sharpurs-now"
+    nullable:
+      path: "../sharpurs/sharpurs-nullable"
     datetime:
       path: "../sharpurs/sharpurs-datetime"
     exceptions:
@@ -40,6 +50,8 @@ workspace:
       path: "../sharpurs/sharpurs-refs"
     unsafe-coerce:
       path: "../sharpurs/sharpurs-unsafe-coerce"
+    unsafe-reference:
+      path: "../sharpurs/sharpurs-unsafe-reference"
     functions:
       path: "../sharpurs/sharpurs-functions"
     partial:
@@ -66,7 +78,15 @@ workspace:
       path: "../sharpurs/sharpurs-control"
     unfoldable:
       path: "../sharpurs/sharpurs-unfoldable"
-    unfoldable1:
-      path: "../sharpurs/sharpurs-unfoldable"
+    ordered-collections:
+      path: "../sharpurs/sharpurs-ordered-collections"
+    node-buffer:
+      path: "../sharpurs/sharpurs-node-buffer"
+    node-fs:
+      path: "../sharpurs/sharpurs-node-fs"
+    node-process:
+      path: "../sharpurs/sharpurs-node-process"
+    uuid:
+      path: "../sharpurs/sharpurs-uuid"
   backend:
     cmd: "../sharpurs/sharpurs/bin/sharpurs"

@@ -219,6 +219,7 @@ function buildChartSpecs(tables) {
   const compOctoB8xT = findTable(tables, "##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): multi-tier");
   const compPyT = findTable(tables, "#### ... to Python");
   const compJavaT = findTable(tables, "#### ... to Java");
+  const compFsT = findTable(tables, "#### ... to F#/C#");
 
   // Discover the exact common 14-test set measured by Koka (same 14 across all n=14 tables)
   const common14 = new Set();
@@ -431,9 +432,9 @@ function buildChartSpecs(tables) {
     [5, "Rust FFI (imp.)"],
   ];
   const fsCols = [
-    [1, "sharpurs (WIP)"],
+    [1, "sharpurs"],
     [2, "F#/C# FFI (FP)"],
-    [3, "F#/C# FFI"],
+    [3, "F#/C# FFI (imp.)"],
   ];
   const javaCols = [
     [1, "javapurs"],
@@ -487,6 +488,7 @@ function buildChartSpecs(tables) {
     [6, "purust (Rust, WIP)"],
     [7, "phpurs (PHP)"],
     [9, "javapurs (Java)"],
+    [10, "sharpurs (C#)"],
   ];
   const httpCols = [
     [1, "purs JS"],
@@ -496,6 +498,7 @@ function buildChartSpecs(tables) {
     [5, "phpurs (PHP JIT)"],
     [6, "pypurs (Python)"],
     [7, "javapurs (Java)"],
+    [8, "sharpurs (C#)"],
   ];
   const appGoCols = [
     [1, "purs (JS)"],
@@ -638,6 +641,11 @@ function buildChartSpecs(tables) {
     [2, "javapurs Rust host"],
     [3, "javapurs Rust --dev"],
   ];
+  const compFsCols = [
+    [1, "sharpurs JS host"],
+    [2, "sharpurs Rust host"],
+    [3, "sharpurs Rust --dev"],
+  ];
 
   return [
     ...makeStatusCharts("core-javascript", "JavaScript benchmarks", jsT, jsCols),
@@ -714,6 +722,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[7]), value: totalVal(jsT, 7, "ms") },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     value: totalVal(rustT, 1, "ms") },
         { label: withCoverageLabel("javapurs", totalRowOf(javaT)[1]),   value: totalVal(javaT, 1, "ms") },
+        { label: withCoverageLabel("sharpurs", totalRowOf(fsT)[1]),     value: totalVal(fsT, 1, "ms") },
         { label: withCoverageLabel("purjs", totalRowOf(jsT)[5]),        value: totalVal(jsT, 5, "ms") },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   value: totalVal(jsT, 2, "ms") },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      value: totalVal(phpT, 1, "ms") },
@@ -739,6 +748,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[7]), ...ratioVal(jsT, "/C", 7) },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     ...ratioVal(rustT, "/C", 1) },
         { label: withCoverageLabel("javapurs", totalRowOf(javaT)[1]),   ...ratioVal(javaT, "/C", 1) },
+        { label: withCoverageLabel("sharpurs", totalRowOf(fsT)[1]),     ...ratioVal(fsT, "/C", 1) },
         { label: withCoverageLabel("purjs", totalRowOf(jsT)[5]),        ...ratioVal(jsT, "/C", 5) },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   ...ratioVal(jsT, "/C", 2) },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      ...ratioVal(phpT, "/C", 1) },
@@ -764,6 +774,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("JS FFI (imp.)", totalRowOf(jsT)[7]), ...ratioVal(jsT, "/JS", 7) },
         { label: withCoverageLabel("purust", totalRowOf(rustT)[1]),     ...ratioVal(rustT, "/JS", 1) },
         { label: withCoverageLabel("javapurs", totalRowOf(javaT)[1]),   ...ratioVal(javaT, "/JS", 1) },
+        { label: withCoverageLabel("sharpurs", totalRowOf(fsT)[1]),     ...ratioVal(fsT, "/JS", 1) },
         { label: withCoverageLabel("purjs", totalRowOf(jsT)[5]),        ...ratioVal(jsT, "/JS", 5) },
         { label: withCoverageLabel("backend-es", totalRowOf(jsT)[2]),   ...ratioVal(jsT, "/JS", 2) },
         { label: withCoverageLabel("phpurs", totalRowOf(phpT)[1]),      ...ratioVal(phpT, "/JS", 1) },
@@ -965,6 +976,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(compJavaT, "s", compJavaCols),
     },
     ...makeTableRatios("compile-java", "Java backend cold end-to-end compilation", compJavaT, `${countDataRows(compJavaT)} projects`, compJavaCols, ["/JS"]),
+    {
+      id: "compile-fsharp",
+      ariaLabel: "F#/C# backend cold end-to-end compilation time across projects (lower is better)",
+      unit: "s",
+      caption: `${countDataRows(compFsT)} projects`,
+      rows: fromTotals(compFsT, "s", compFsCols),
+    },
+    ...makeTableRatios("compile-fsharp", "F#/C# backend cold end-to-end compilation", compFsT, `${countDataRows(compFsT)} projects`, compFsCols, ["/JS"]),
     {
       id: "compile-octopurs",
       ariaLabel: "Multi-tier octopurs end-to-end compilation time across projects (lower is better)",

@@ -54,6 +54,11 @@
       "label": "javapurs (Java 26)",
       "compiler": "javapurs",
       "runtime": "javapurs-node-http (JVM)"
+    },
+    "sharpurs": {
+      "label": "sharpurs (C# / .NET 11)",
+      "compiler": "sharpurs",
+      "runtime": "sharpurs-node-http (.NET Kestrel/Sockets)"
     }
   },
   "scenarios": {
@@ -259,6 +264,46 @@
         ]
       },
       {
+        "target": "sharpurs",
+        "label": "sharpurs (C# / .NET 11)",
+        "rps_median": 49374.8,
+        "rps_min": 49314.5,
+        "rps_max": 50074.9,
+        "us_per_req": 20.2532,
+        "p50_us": 19,
+        "p95_us": 23,
+        "p99_us": 25,
+        "runs": [
+          {
+            "reqs": 59484,
+            "errs": 0,
+            "elapsed_s": 1.2047,
+            "rps": 49374.8,
+            "p50_us": 19,
+            "p95_us": 23,
+            "p99_us": 26
+          },
+          {
+            "reqs": 60591,
+            "errs": 0,
+            "elapsed_s": 1.21,
+            "rps": 50074.9,
+            "p50_us": 19,
+            "p95_us": 23,
+            "p99_us": 25
+          },
+          {
+            "reqs": 59671,
+            "errs": 0,
+            "elapsed_s": 1.21,
+            "rps": 49314.5,
+            "p50_us": 20,
+            "p95_us": 23,
+            "p99_us": 25
+          }
+        ]
+      },
+      {
         "target": "purjs",
         "label": "purjs (JS / Node 24)",
         "rps_median": 48156.4,
@@ -417,6 +462,46 @@
             "p50_us": 193,
             "p95_us": 235,
             "p99_us": 321
+          }
+        ]
+      },
+      {
+        "target": "sharpurs",
+        "label": "sharpurs (C# / .NET 11)",
+        "rps_median": 154256.3,
+        "rps_min": 153664.7,
+        "rps_max": 154381.0,
+        "us_per_req": 6.4827,
+        "p50_us": 187,
+        "p95_us": 371,
+        "p99_us": 506,
+        "runs": [
+          {
+            "reqs": 185936,
+            "errs": 0,
+            "elapsed_s": 1.21,
+            "rps": 153664.7,
+            "p50_us": 188,
+            "p95_us": 372,
+            "p99_us": 469
+          },
+          {
+            "reqs": 185439,
+            "errs": 0,
+            "elapsed_s": 1.2012,
+            "rps": 154381.0,
+            "p50_us": 186,
+            "p95_us": 370,
+            "p99_us": 506
+          },
+          {
+            "reqs": 186652,
+            "errs": 0,
+            "elapsed_s": 1.21,
+            "rps": 154256.3,
+            "p50_us": 187,
+            "p95_us": 371,
+            "p99_us": 509
           }
         ]
       },
@@ -823,6 +908,46 @@
         ]
       },
       {
+        "target": "sharpurs",
+        "label": "sharpurs (C# / .NET 11)",
+        "rps_median": 380776.4,
+        "rps_min": 367431.8,
+        "rps_max": 383678.7,
+        "us_per_req": 2.6262,
+        "p50_us": 1198,
+        "p95_us": 1956,
+        "p99_us": 2814,
+        "runs": [
+          {
+            "reqs": 552816,
+            "errs": 0,
+            "elapsed_s": 1.5045,
+            "rps": 367431.8,
+            "p50_us": 1262,
+            "p95_us": 1976,
+            "p99_us": 2963
+          },
+          {
+            "reqs": 579360,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 383678.7,
+            "p50_us": 1182,
+            "p95_us": 1956,
+            "p99_us": 2814
+          },
+          {
+            "reqs": 574976,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 380776.4,
+            "p50_us": 1198,
+            "p95_us": 1878,
+            "p99_us": 2811
+          }
+        ]
+      },
+      {
         "target": "pypurs",
         "label": "pypurs (Python 3.13)",
         "rps_median": 224656.9,
@@ -1141,6 +1266,46 @@
             "p50_us": 1033,
             "p95_us": 1618,
             "p99_us": 2240
+          }
+        ]
+      },
+      {
+        "target": "sharpurs",
+        "label": "sharpurs (C# / .NET 11)",
+        "rps_median": 356723.7,
+        "rps_min": 354900.6,
+        "rps_max": 359478.4,
+        "us_per_req": 2.8033,
+        "p50_us": 1277,
+        "p95_us": 2014,
+        "p99_us": 2991,
+        "runs": [
+          {
+            "reqs": 538656,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 356723.7,
+            "p50_us": 1277,
+            "p95_us": 2014,
+            "p99_us": 2991
+          },
+          {
+            "reqs": 542816,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 359478.4,
+            "p50_us": 1267,
+            "p95_us": 1996,
+            "p99_us": 2989
+          },
+          {
+            "reqs": 535904,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 354900.6,
+            "p50_us": 1282,
+            "p95_us": 2025,
+            "p99_us": 3010
           }
         ]
       },
@@ -1467,6 +1632,46 @@
         ]
       },
       {
+        "target": "sharpurs",
+        "label": "sharpurs (C# / .NET 11)",
+        "rps_median": 321586.9,
+        "rps_min": 319803.9,
+        "rps_max": 322126.1,
+        "us_per_req": 3.1096,
+        "p50_us": 1394,
+        "p95_us": 2389,
+        "p99_us": 3259,
+        "runs": [
+          {
+            "reqs": 482896,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 319803.9,
+            "p50_us": 1394,
+            "p95_us": 2389,
+            "p99_us": 3307
+          },
+          {
+            "reqs": 486416,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 322126.1,
+            "p50_us": 1389,
+            "p95_us": 2434,
+            "p99_us": 3247
+          },
+          {
+            "reqs": 485600,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 321586.9,
+            "p50_us": 1402,
+            "p95_us": 2203,
+            "p99_us": 3259
+          }
+        ]
+      },
+      {
         "target": "pypurs",
         "label": "pypurs (Python 3.13)",
         "rps_median": 179964.0,
@@ -1705,6 +1910,46 @@
             "p50_us": 2694,
             "p95_us": 5022,
             "p99_us": 5349
+          }
+        ]
+      },
+      {
+        "target": "sharpurs",
+        "label": "sharpurs (C# / .NET 11)",
+        "rps_median": 11037.7,
+        "rps_min": 10905.0,
+        "rps_max": 11099.3,
+        "us_per_req": 90.5986,
+        "p50_us": 2772,
+        "p95_us": 3139,
+        "p99_us": 5618,
+        "runs": [
+          {
+            "reqs": 16667,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 11037.7,
+            "p50_us": 2778,
+            "p95_us": 3145,
+            "p99_us": 5618
+          },
+          {
+            "reqs": 16437,
+            "errs": 0,
+            "elapsed_s": 1.5073,
+            "rps": 10905.0,
+            "p50_us": 2772,
+            "p95_us": 3139,
+            "p99_us": 5682
+          },
+          {
+            "reqs": 16760,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 11099.3,
+            "p50_us": 2765,
+            "p95_us": 3126,
+            "p99_us": 5576
           }
         ]
       },
@@ -2067,6 +2312,46 @@
             "p50_us": 314,
             "p95_us": 520,
             "p99_us": 813
+          }
+        ]
+      },
+      {
+        "target": "sharpurs",
+        "label": "sharpurs (C# / .NET 11)",
+        "rps_median": 87352.0,
+        "rps_min": 85963.7,
+        "rps_max": 87633.2,
+        "us_per_req": 11.4479,
+        "p50_us": 148,
+        "p95_us": 237,
+        "p99_us": 669,
+        "runs": [
+          {
+            "reqs": 132328,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 87633.2,
+            "p50_us": 148,
+            "p95_us": 237,
+            "p99_us": 669
+          },
+          {
+            "reqs": 131228,
+            "errs": 0,
+            "elapsed_s": 1.5023,
+            "rps": 87352.0,
+            "p50_us": 145,
+            "p95_us": 234,
+            "p99_us": 659
+          },
+          {
+            "reqs": 129809,
+            "errs": 0,
+            "elapsed_s": 1.51,
+            "rps": 85963.7,
+            "p50_us": 148,
+            "p95_us": 247,
+            "p99_us": 678
           }
         ]
       },
