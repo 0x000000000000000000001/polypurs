@@ -59,6 +59,11 @@
       "label": "sharpurs (C# / .NET 11)",
       "compiler": "sharpurs",
       "runtime": "sharpurs-node-http (.NET Kestrel/Sockets)"
+    },
+    "puruby": {
+      "label": "puruby (Ruby 4.1 YJIT)",
+      "compiler": "puruby",
+      "runtime": "puruby-node-http (YJIT)"
     }
   },
   "scenarios": {
@@ -420,6 +425,46 @@
             "p50_us": 23,
             "p95_us": 28,
             "p99_us": 35
+          }
+        ]
+      },
+      {
+        "target": "puruby",
+        "label": "puruby (Ruby 4.1 YJIT)",
+        "rps_median": 43506.6,
+        "rps_min": 43144.9,
+        "rps_max": 43697.5,
+        "us_per_req": 22.985,
+        "p50_us": 21,
+        "p95_us": 26,
+        "p99_us": 40,
+        "runs": [
+          {
+            "reqs": 51990,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 43144.9,
+            "p50_us": 22,
+            "p95_us": 26,
+            "p99_us": 43
+          },
+          {
+            "reqs": 52426,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 43506.6,
+            "p50_us": 21,
+            "p95_us": 26,
+            "p99_us": 39
+          },
+          {
+            "reqs": 52656,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 43697.5,
+            "p50_us": 21,
+            "p95_us": 26,
+            "p99_us": 40
           }
         ]
       }
@@ -784,6 +829,46 @@
             "p99_us": 3140
           }
         ]
+      },
+      {
+        "target": "puruby",
+        "label": "puruby (Ruby 4.1 YJIT)",
+        "rps_median": 84331.2,
+        "rps_min": 83621.8,
+        "rps_max": 84633.4,
+        "us_per_req": 11.858,
+        "p50_us": 341,
+        "p95_us": 571,
+        "p99_us": 762,
+        "runs": [
+          {
+            "reqs": 100765,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 83621.8,
+            "p50_us": 341,
+            "p95_us": 571,
+            "p99_us": 773
+          },
+          {
+            "reqs": 101620,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 84331.2,
+            "p50_us": 341,
+            "p95_us": 573,
+            "p99_us": 761
+          },
+          {
+            "reqs": 101984,
+            "errs": 0,
+            "elapsed_s": 1.205,
+            "rps": 84633.4,
+            "p50_us": 340,
+            "p95_us": 567,
+            "p99_us": 762
+          }
+        ]
       }
     ],
     "root_32c_pipe16": [
@@ -1144,6 +1229,46 @@
             "p50_us": 2951,
             "p95_us": 6003,
             "p99_us": 18111
+          }
+        ]
+      },
+      {
+        "target": "puruby",
+        "label": "puruby (Ruby 4.1 YJIT)",
+        "rps_median": 175434.7,
+        "rps_min": 173362.3,
+        "rps_max": 182600.2,
+        "us_per_req": 5.7001,
+        "p50_us": 2804,
+        "p95_us": 3581,
+        "p99_us": 5761,
+        "runs": [
+          {
+            "reqs": 260912,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 173362.3,
+            "p50_us": 2843,
+            "p95_us": 3609,
+            "p99_us": 5794
+          },
+          {
+            "reqs": 264032,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 175434.7,
+            "p50_us": 2804,
+            "p95_us": 3581,
+            "p99_us": 5761
+          },
+          {
+            "reqs": 274816,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 182600.2,
+            "p50_us": 2722,
+            "p95_us": 3183,
+            "p99_us": 5546
           }
         ]
       }
@@ -1508,6 +1633,46 @@
             "p99_us": 45329
           }
         ]
+      },
+      {
+        "target": "puruby",
+        "label": "puruby (Ruby 4.1 YJIT)",
+        "rps_median": 168758.3,
+        "rps_min": 168250.5,
+        "rps_max": 172564.4,
+        "us_per_req": 5.9256,
+        "p50_us": 2915,
+        "p95_us": 3500,
+        "p99_us": 6020,
+        "runs": [
+          {
+            "reqs": 252864,
+            "errs": 0,
+            "elapsed_s": 1.5029,
+            "rps": 168250.5,
+            "p50_us": 2944,
+            "p95_us": 3742,
+            "p99_us": 6020
+          },
+          {
+            "reqs": 259712,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 172564.4,
+            "p50_us": 2845,
+            "p95_us": 3429,
+            "p99_us": 5960
+          },
+          {
+            "reqs": 253984,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 168758.3,
+            "p50_us": 2915,
+            "p95_us": 3500,
+            "p99_us": 6040
+          }
+        ]
       }
     ],
     "item_32c_pipe16": [
@@ -1868,6 +2033,46 @@
             "p50_us": 3706,
             "p95_us": 7342,
             "p99_us": 16132
+          }
+        ]
+      },
+      {
+        "target": "puruby",
+        "label": "puruby (Ruby 4.1 YJIT)",
+        "rps_median": 124830.7,
+        "rps_min": 124788.6,
+        "rps_max": 134367.3,
+        "us_per_req": 8.0108,
+        "p50_us": 3971,
+        "p95_us": 4832,
+        "p99_us": 7900,
+        "runs": [
+          {
+            "reqs": 202224,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 134367.3,
+            "p50_us": 3686,
+            "p95_us": 4411,
+            "p99_us": 7653
+          },
+          {
+            "reqs": 187808,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 124788.6,
+            "p50_us": 3971,
+            "p95_us": 4852,
+            "p99_us": 7900
+          },
+          {
+            "reqs": 187872,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 124830.7,
+            "p50_us": 3977,
+            "p95_us": 4832,
+            "p99_us": 7988
           }
         ]
       }
@@ -2232,6 +2437,46 @@
             "p99_us": 50000
           }
         ]
+      },
+      {
+        "target": "puruby",
+        "label": "puruby (Ruby 4.1 YJIT)",
+        "rps_median": 6423.9,
+        "rps_min": 6241.8,
+        "rps_max": 6571.4,
+        "us_per_req": 155.6687,
+        "p50_us": 4751,
+        "p95_us": 5475,
+        "p99_us": 9649,
+        "runs": [
+          {
+            "reqs": 9373,
+            "errs": 0,
+            "elapsed_s": 1.5017,
+            "rps": 6241.8,
+            "p50_us": 4949,
+            "p95_us": 5706,
+            "p99_us": 10124
+          },
+          {
+            "reqs": 9668,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 6423.9,
+            "p50_us": 4751,
+            "p95_us": 5475,
+            "p99_us": 9649
+          },
+          {
+            "reqs": 9890,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 6571.4,
+            "p50_us": 4657,
+            "p95_us": 5189,
+            "p99_us": 9458
+          }
+        ]
       }
     ],
     "compute_default": [
@@ -2592,6 +2837,46 @@
             "p50_us": 50000,
             "p95_us": 50000,
             "p99_us": 50000
+          }
+        ]
+      },
+      {
+        "target": "puruby",
+        "label": "puruby (Ruby 4.1 YJIT)",
+        "rps_median": 6520.8,
+        "rps_min": 6373.4,
+        "rps_max": 6575.4,
+        "us_per_req": 153.3554,
+        "p50_us": 4700,
+        "p95_us": 5252,
+        "p99_us": 9518,
+        "runs": [
+          {
+            "reqs": 9896,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 6575.4,
+            "p50_us": 4662,
+            "p95_us": 5118,
+            "p99_us": 9459
+          },
+          {
+            "reqs": 9800,
+            "errs": 0,
+            "elapsed_s": 1.5029,
+            "rps": 6520.8,
+            "p50_us": 4700,
+            "p95_us": 5252,
+            "p99_us": 9518
+          },
+          {
+            "reqs": 9592,
+            "errs": 0,
+            "elapsed_s": 1.505,
+            "rps": 6373.4,
+            "p50_us": 4766,
+            "p95_us": 5580,
+            "p99_us": 9679
           }
         ]
       }

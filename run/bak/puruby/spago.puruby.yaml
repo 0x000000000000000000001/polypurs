@@ -1,0 +1,155 @@
+package:
+  name: ps-puruby-test
+  dependencies:
+    - aff
+    - argonaut-core
+    - arrays
+    - console
+    - control
+    - datetime
+    - effect
+    - either
+    - enums
+    - exceptions
+    - foldable-traversable
+    - foreign
+    - foreign-object
+    - functions
+    - identity
+    - integers
+    - lazy
+    - lists
+    - maybe
+    - newtype
+    - nonempty
+    - now
+    - nullable
+    - numbers
+    - ordered-collections
+    - partial
+    - prelude
+    - random
+    - record
+    - refs
+    - st
+    - strings
+    - tailrec
+    - transformers
+    - tuples
+    - unfoldable
+workspace:
+  packageSet:
+    registry: 77.10.1
+  extraPackages:
+    prelude:
+      path: "../puruby/puruby-prelude"
+    control:
+      path: "../puruby/puruby-control"
+    debug:
+      path: "../puruby/puruby-debug"
+    effect:
+      path: "../puruby/puruby-effect"
+    console:
+      path: "../puruby/puruby-console"
+    unsafe-coerce:
+      path: "../puruby/puruby-unsafe-coerce"
+    partial:
+      path: "../puruby/puruby-partial"
+    functions:
+      path: "../puruby/puruby-functions"
+    refs:
+      path: "../puruby/puruby-refs"
+    st:
+      path: "../puruby/puruby-st"
+    exceptions:
+      path: "../puruby/puruby-exceptions"
+    assert:
+      path: "../puruby/puruby-assert"
+    arrays:
+      path: "../puruby/puruby-arrays"
+    foldable-traversable:
+      path: "../puruby/puruby-foldable-traversable"
+    unfoldable:
+      path: "../puruby/puruby-unfoldable"
+    strings:
+      path: "../puruby/puruby-strings"
+    integers:
+      path: "../puruby/puruby-integers"
+    numbers:
+      path: "../puruby/puruby-numbers"
+    math:
+      path: "../puruby/puruby-math"
+    enums:
+      path: "../puruby/puruby-enums"
+    lazy:
+      path: "../puruby/puruby-lazy"
+    nullable:
+      path: "../puruby/puruby-nullable"
+    record:
+      path: "../puruby/puruby-record"
+    foreign:
+      path: "../puruby/puruby-foreign"
+    foreign-object:
+      path: "../puruby/puruby-foreign-object"
+    ordered-collections:
+      path: "../puruby/puruby-ordered-collections"
+    catenable-lists:
+      path: "../puruby/puruby-catenable-lists"
+    free:
+      path: "../puruby/puruby-free"
+    random:
+      path: "../puruby/puruby-random"
+    strings-extra:
+      path: "../puruby/puruby-strings-extra"
+    argonaut-core:
+      path: "../puruby/puruby-argonaut-core"
+    datetime:
+      path: "../puruby/puruby-datetime"
+    now:
+      path: "../puruby/puruby-now"
+    aff:
+      path: "../puruby/puruby-aff"
+    avar:
+      path: "../puruby/puruby-avar"
+    js-promise:
+      path: "../puruby/puruby-js-promise"
+    js-promise-aff:
+      path: "../puruby/puruby-js-promise-aff"
+    js-date:
+      path: "../puruby/puruby-js-date"
+    js-bigints:
+      path: "../puruby/puruby-js-bigints"
+    js-uri:
+      path: "../puruby/puruby-js-uri"
+    uuid:
+      path: "../puruby/puruby-uuid"
+    variant:
+      path: "../puruby/puruby-variant"
+    run:
+      path: "../puruby/puruby-run"
+    simple-json:
+      path: "../puruby/puruby-simple-json"
+    yoga-json:
+      path: "../puruby/puruby-yoga-json"
+    arraybuffer-types:
+      path: "../puruby/puruby-arraybuffer-types"
+    node-buffer:
+      path: "../puruby/puruby-node-buffer"
+    node-path:
+      path: "../puruby/puruby-node-path"
+    node-process:
+      path: "../puruby/puruby-node-process"
+    node-event-emitter:
+      path: "../puruby/puruby-node-event-emitter"
+    node-streams:
+      path: "../puruby/puruby-node-streams"
+    node-fs:
+      path: "../puruby/puruby-node-fs"
+    node-net:
+      path: "../puruby/puruby-node-net"
+    node-http:
+      path: "../puruby/puruby-node-http"
+    node-os:
+      path: "../puruby/puruby-node-os"
+    node-child-process:
+      path: "../puruby/puruby-node-child-process"

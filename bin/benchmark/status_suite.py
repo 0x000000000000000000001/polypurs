@@ -23,6 +23,7 @@ SECTION_TITLES = {
     "js": "JavaScript",
     "php": "PHP",
     "pypurs": "Python",
+    "puruby": "Ruby",
     "sharp": "F#/C#",
     "java": "Java",
 }
@@ -34,6 +35,7 @@ FOREIGN_EXTENSIONS = {
     "es": ".js",
     "php": ".php",
     "pypurs": ".py",
+    "puruby": ".rb",
     "sharp": (".cs", ".fs"),
     "java": ".java",
     "cpp": ".cc",

@@ -185,6 +185,7 @@ function buildChartSpecs(tables) {
   const erlT = findTable(tables, "#### Erlang");
   const phpT = findTable(tables, "#### PHP");
   const pyT = findTable(tables, "#### Python");
+  const rbT = findTable(tables, "#### Ruby");
   const rustT = findTable(tables, "#### Rust");
   const fsT = findTable(tables, "#### F#/C#");
   const javaT = findTable(tables, "#### Java");
@@ -218,6 +219,7 @@ function buildChartSpecs(tables) {
   const compOctoT = findTable(tables, "#### ... to Multi-tier");
   const compOctoB8xT = findTable(tables, "##### Focus on [b8x](https://github.com/0x000000000000000000001/b8x.pub): multi-tier");
   const compPyT = findTable(tables, "#### ... to Python");
+  const compRbT = findTable(tables, "#### ... to Ruby");
   const compJavaT = findTable(tables, "#### ... to Java");
   const compFsT = findTable(tables, "#### ... to F#/C#");
 
@@ -424,6 +426,11 @@ function buildChartSpecs(tables) {
     [2, "Python FFI (FP)"],
     [3, "Python FFI (imp.)"],
   ];
+  const rbCols = [
+    [1, "puruby"],
+    [2, "Ruby FFI (FP)"],
+    [3, "Ruby FFI (imp.)"],
+  ];
   const rustCols = [
     [1, "purust"],
     [2, "sharpurs→Fable"],
@@ -487,8 +494,8 @@ function buildChartSpecs(tables) {
     [5, "gopurs (Go)"],
     [6, "purust (Rust, WIP)"],
     [7, "phpurs (PHP)"],
-    [9, "javapurs (Java)"],
-    [10, "sharpurs (C#)"],
+    [10, "javapurs (Java)"],
+    [11, "sharpurs (C#)"],
   ];
   const httpCols = [
     [1, "purs JS"],
@@ -497,8 +504,9 @@ function buildChartSpecs(tables) {
     [4, "purust (Rust)"],
     [5, "phpurs (PHP JIT)"],
     [6, "pypurs (Python)"],
-    [7, "javapurs (Java)"],
-    [8, "sharpurs (C#)"],
+    [7, "puruby (Ruby YJIT)"],
+    [8, "javapurs (Java)"],
+    [9, "sharpurs (C#)"],
   ];
   const appGoCols = [
     [1, "purs (JS)"],
@@ -580,6 +588,9 @@ function buildChartSpecs(tables) {
     [16, "PS → Python, pypurs"],
     [17, "PS → Python, pypurs --dev"],
     [18, "PS → Python, pypurs --dev --daemon"],
+    [19, "PS → Ruby, puruby"],
+    [20, "PS → Ruby, puruby --dev"],
+    [21, "PS → Ruby, puruby --dev --daemon"],
   ];
   // Cold-only (--no-cache) table: keep one-shot Release and --dev only (no daemon, no --tier2).
   const compJsCols = [
@@ -636,6 +647,11 @@ function buildChartSpecs(tables) {
     [2, "pypurs Rust host"],
     [3, "pypurs Rust --dev"],
   ];
+  const compRbCols = [
+    [1, "puruby JS host"],
+    [2, "puruby Rust host"],
+    [3, "puruby Rust --dev"],
+  ];
   const compJavaCols = [
     [1, "javapurs JS host"],
     [2, "javapurs Rust host"],
@@ -654,6 +670,7 @@ function buildChartSpecs(tables) {
     ...makeStatusCharts("core-erlang", "Erlang benchmarks", erlT, erlCols),
     ...makeStatusCharts("core-php", "PHP benchmarks", phpT, phpCols),
     ...makeStatusCharts("core-python", "Python benchmarks", pyT, pyCols),
+    ...makeStatusCharts("core-ruby", "Ruby benchmarks", rbT, rbCols),
     ...makeStatusCharts("core-rust", "Rust benchmarks", rustT, rustCols),
     ...makeStatusCharts("core-fsharp", "F#/C# benchmarks", fsT, fsCols),
     ...makeStatusCharts("core-java", "Java benchmarks", javaT, javaCols),
@@ -729,6 +746,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("bpurs", totalRowOf(jsT)[4]),        value: totalVal(jsT, 4, "ms") },
         { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         value: totalVal(jsT, 3, "ms") },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      value: totalVal(jsT, 1, "ms") },
+        { label: withCoverageLabel("puruby", totalRowOf(rbT)[1]),       value: totalVal(rbT, 1, "ms") },
         { label: withCoverageLabel("pypurs", totalRowOf(pyT)[1]),       value: totalVal(pyT, 1, "ms") },
       ],
     },
@@ -755,6 +773,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("bpurs", totalRowOf(jsT)[4]),        ...ratioVal(jsT, "/C", 4) },
         { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         ...ratioVal(jsT, "/C", 3) },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      ...ratioVal(jsT, "/C", 1) },
+        { label: withCoverageLabel("puruby", totalRowOf(rbT)[1]),       ...ratioVal(rbT, "/C", 1) },
         { label: withCoverageLabel("pypurs", totalRowOf(pyT)[1]),       ...ratioVal(pyT, "/C", 1) },
       ],
     },
@@ -781,6 +800,7 @@ function buildChartSpecs(tables) {
         { label: withCoverageLabel("bpurs", totalRowOf(jsT)[4]),        ...ratioVal(jsT, "/JS", 4) },
         { label: withCoverageLabel("iris", totalRowOf(jsT)[3]),         ...ratioVal(jsT, "/JS", 3) },
         { label: withCoverageLabel("purs JS", totalRowOf(jsT)[1]),      value: 1, display: "1.00x" },
+        { label: withCoverageLabel("puruby", totalRowOf(rbT)[1]),       ...ratioVal(rbT, "/JS", 1) },
         { label: withCoverageLabel("pypurs", totalRowOf(pyT)[1]),       ...ratioVal(pyT, "/JS", 1) },
       ],
     },
@@ -968,6 +988,14 @@ function buildChartSpecs(tables) {
       rows: fromTotals(compPyT, "s", compPyCols),
     },
     ...makeTableRatios("compile-python", "Python backend cold end-to-end compilation", compPyT, `${countDataRows(compPyT)} projects`, compPyCols, ["/JS"]),
+    {
+      id: "compile-ruby",
+      ariaLabel: "Ruby backend cold end-to-end compilation time across projects (lower is better)",
+      unit: "s",
+      caption: `${countDataRows(compRbT)} projects`,
+      rows: fromTotals(compRbT, "s", compRbCols),
+    },
+    ...makeTableRatios("compile-ruby", "Ruby backend cold end-to-end compilation", compRbT, `${countDataRows(compRbT)} projects`, compRbCols, ["/JS"]),
     {
       id: "compile-java",
       ariaLabel: "Java backend cold end-to-end compilation time across projects (lower is better)",

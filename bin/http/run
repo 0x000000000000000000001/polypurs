@@ -41,6 +41,7 @@ ALL_TARGETS = [
     "purust",
     "phpurs",
     "pypurs",
+    "puruby",
     "javapurs",
     "sharpurs",
 ]
@@ -53,6 +54,7 @@ TARGET_META = {
     "purust": {"label": "purust (Rust)", "compiler": "purust", "runtime": "purust-node-http"},
     "phpurs": {"label": "phpurs (PHP 8.5 JIT)", "compiler": "phpurs", "runtime": "phpurs-node-http (Zend JIT)"},
     "pypurs": {"label": "pypurs (Python 3.13)", "compiler": "pypurs", "runtime": "pypurs-node-http (asyncio)"},
+    "puruby": {"label": "puruby (Ruby 4.1 YJIT)", "compiler": "puruby", "runtime": "puruby-node-http (YJIT)"},
     "javapurs": {"label": "javapurs (Java 26)", "compiler": "javapurs", "runtime": "javapurs-node-http (JVM)"},
     "sharpurs": {"label": "sharpurs (C# / .NET 11)", "compiler": "sharpurs", "runtime": "sharpurs-node-http (.NET Sockets)"},
 }
@@ -213,6 +215,16 @@ def build_target(target: str) -> None:
             cwd=proj,
             label="pypurs",
         )
+    elif target == "puruby":
+        proj = setup_backend_spago_project("puruby", HTDOCS / "puruby")
+        puruby_bin = HTDOCS / "puruby" / "puruby" / "bin" / "puruby-native"
+        if not puruby_bin.exists():
+            puruby_bin = HTDOCS / "puruby" / "puruby" / "bin" / "puruby"
+        run_cmd(
+            [str(puruby_bin), "--release", "--main", "Main", "--output", str(BUILD_DIR / "rb"), "--bundle-only"],
+            cwd=proj,
+            label="puruby",
+        )
     elif target == "javapurs":
         proj = setup_backend_spago_project("javapurs", HTDOCS / "javapurs")
         javapurs_bin = HTDOCS / "javapurs" / "javapurs" / "bin" / "javapurs-native"
@@ -265,6 +277,9 @@ def server_command(target: str) -> list[str]:
     if target == "pypurs":
         py_bin = "/opt/homebrew/bin/python3.13" if os.path.exists("/opt/homebrew/bin/python3.13") else sys.executable
         return [py_bin, str(BUILD_DIR / "py" / "Main" / "main.bundle.py")]
+    if target == "puruby":
+        rb_bin = "/opt/homebrew/opt/ruby/bin/ruby" if os.path.exists("/opt/homebrew/opt/ruby/bin/ruby") else "ruby"
+        return [rb_bin, "--yjit", str(BUILD_DIR / "rb" / "Main" / "main.bundle.rb")]
     if target == "javapurs":
         java_bin = "/opt/homebrew/opt/openjdk/bin/java" if os.path.exists("/opt/homebrew/opt/openjdk/bin/java") else "java"
         return [java_bin, "-jar", str(BUILD_DIR / "server-java.jar")]
@@ -436,6 +451,7 @@ def print_readme_table(results: dict, table_targets: list[str]) -> str:
         "purust": "Hand-written PureScript<br>↓<br>[purust](https://github.com/0x000000000000000000001/purust)<br>↓<br>Rust (`node-http`)<br>↓<br>rustc -O3<br>+ thin LTO",
         "phpurs": "Hand-written PureScript<br>↓<br>[phpurs](https://github.com/0x000000000000000000001/phpurs)<br>↓<br>PHP 8.5 (`node-http`)<br>↓<br>Zend JIT",
         "pypurs": "Hand-written PureScript<br>↓<br>[pypurs](https://github.com/0x000000000000000000001/pypurs)<br>↓<br>Python 3.13 (`node-http`)<br>↓<br>CPython",
+        "puruby": "Hand-written PureScript<br>↓<br>[puruby](https://github.com/0x000000000000000000001/puruby)<br>↓<br>Ruby 4.1 (`node-http`)<br>↓<br>YJIT",
         "javapurs": "Hand-written PureScript<br>↓<br>[javapurs](https://github.com/0x000000000000000000001/javapurs)<br>↓<br>Java 26 (`node-http`)<br>↓<br>OpenJDK C2 JIT",
         "sharpurs": "Hand-written PureScript<br>↓<br>[sharpurs](https://github.com/0x000000000000000000001/sharpurs)<br>↓<br>C# (.NET 11 `node-http`)<br>↓<br>CoreCLR JIT",
     }
@@ -574,7 +590,7 @@ def main() -> None:
     out_path.write_text(json.dumps(results, indent=2) + "\n")
     print(f"\nSaved JSON results to {out_path}", flush=True)
 
-    table_cols = ["official", "purjs", "gopurs", "purust", "phpurs", "pypurs", "javapurs", "sharpurs"]
+    table_cols = ["official", "purjs", "gopurs", "purust", "phpurs", "pypurs", "puruby", "javapurs", "sharpurs"]
     md = print_readme_table(results, table_cols)
     if md:
         print("\n=== README Markdown Table ===\n")

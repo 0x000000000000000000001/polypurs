@@ -54,6 +54,7 @@ BACKEND_EXT = {
     "purjs": ".js",
     "phpurs": ".php",
     "pypurs": ".py",
+    "puruby": ".rb",
     "javapurs": ".java",
     "sharpurs": ".cs",
 }
@@ -537,6 +538,16 @@ def compile_target(
             raise RuntimeError(f"pypurs did not emit {entry_py}")
         art_bytes = dir_size_bytes(out_dir, suffixes={".py"})
         return [sys.executable, "-B", str(entry_py)], art_bytes, ms
+
+    if backend == "puruby":
+        cmd = prefix + ["--force", "--no-cache", prof_flag, "--main", entry_module, "--sources", src_glob, "--output", str(out_dir)]
+        ms, _, _, _ = run_cmd(cmd, env=env, timeout=timeout)
+        entry_rb = out_dir / entry_module / "main.rb"
+        if not entry_rb.is_file():
+            raise RuntimeError(f"puruby did not emit {entry_rb}")
+        art_bytes = dir_size_bytes(out_dir, suffixes={".rb"})
+        rb_bin = os.environ.get("PURUBY_RUBY") or ("/opt/homebrew/opt/ruby/bin/ruby" if os.path.exists("/opt/homebrew/opt/ruby/bin/ruby") else (shutil.which("ruby") or "ruby"))
+        return [rb_bin, "--yjit", str(entry_rb)], art_bytes, ms
 
     if backend == "javapurs":
         jar_path = out_dir / "app.jar"
@@ -1295,7 +1306,7 @@ def format_summary_md(report):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Polypurs unified README-driven CI suite runner.")
-    ap.add_argument("--backend", required=True, choices=["purust", "gopurs", "purjs", "phpurs", "pypurs", "javapurs", "sharpurs"])
+    ap.add_argument("--backend", required=True, choices=["purust", "gopurs", "purjs", "phpurs", "pypurs", "puruby", "javapurs", "sharpurs"])
     ap.add_argument("--compiler", required=True, help="Path to backend compiler binary or .js bundle.")
     ap.add_argument("--base-compiler", help="Optional baseline compiler for Pass-2 paired ABBA escalation.")
     ap.add_argument("--lib-root", help="Directory containing <backend>-* FFI library checkouts.")

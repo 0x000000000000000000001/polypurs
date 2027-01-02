@@ -33,6 +33,7 @@ ALL_BACKENDS = [
     "purjs",
     "phpurs",
     "pypurs",
+    "puruby",
     "purwgsl",
     "javapurs",
     "sharpurs",
